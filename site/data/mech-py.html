@@ -1,17 +1,17 @@
 <h2
-id="failure-mechanisms-embedded-and-python-lexical-retrievers">Failure
+id="mech-py-failure-mechanisms-embedded-and-python-lexical-retrievers">Failure
 mechanisms: embedded and Python lexical retrievers</h2>
 <p>Environment: CPython 3.14.6 (<code>unicodedata</code> = Unicode
 16.0.0), SQLite 3.53.4 (stdlib <code>sqlite3</code>), scikit-learn
 1.9.1, rank_bm25 0.2.2, bm25s 0.3.17, tantivy-py 0.27.0, Whoosh 2.7.4,
-langchain-community 0.4.2, regex 2026.12.6 (pip). All repros come from
+langchain-community 0.4.2, regex 2026.12.2 (pip). All repros come from
 <code>mechanisms_repro.py</code>, and its verbatim output is in
 <code>mechanisms_repro.out</code>. Query-side counts over all 40,800
 queries come from <code>query_token_stats.py</code> and are in
 <code>query_token_stats.out</code>.</p>
 <p>Recall figures are recall@10 from <code>tools/evaluate.py</code> (see
 the table at the end).</p>
-<h3 id="example-strings">Example strings</h3>
+<h3 id="mech-py-example-strings">Example strings</h3>
 <table>
 <thead>
 <tr>
@@ -51,15 +51,16 @@ Lo, ी <strong>Mc</strong></td>
 </table>
 <p>14.2% of all queries contain at least one combining mark (gc=M*).</p>
 <hr />
-<h3 id="m1-python-re-w-does-not-match-combining-marks-mnmcme">M1. Python
-<code>re</code>: <code>\w</code> does not match combining marks
+<h3
+id="mech-py-m1-python-re-w-does-not-match-combining-marks-mnmcme">M1.
+Python <code>re</code>: <code>\w</code> does not match combining marks
 (Mn/Mc/Me)</h3>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> re.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, <span class="st">&#39;हिन्दी&#39;</span>)      <span class="co"># [&#39;ह&#39;, &#39;न&#39;, &#39;द&#39;]</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> regex.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, <span class="st">&#39;हिन्दी&#39;</span>)   <span class="co"># [&#39;हिन्दी&#39;]</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> re.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, <span class="st">&#39;किताब&#39;</span>)       <span class="co"># [&#39;क&#39;, &#39;त&#39;, &#39;ब&#39;]</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> [c.isalnum() <span class="cf">for</span> c <span class="kw">in</span> <span class="st">&#39;हिन्दी&#39;</span>]   <span class="co"># [True, False, True, False, True, False]</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> re.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, unicodedata.normalize(<span class="st">&#39;NFD&#39;</span>, <span class="st">&#39;naïve&#39;</span>))  <span class="co"># [&#39;nai&#39;, &#39;ve&#39;]</span></span></code></pre></div>
+<div class="sourceCode" id="mech-py-cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="mech-py-cb1-1"><a href="#mech-py-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> re.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, <span class="st">&#39;हिन्दी&#39;</span>)      <span class="co"># [&#39;ह&#39;, &#39;न&#39;, &#39;द&#39;]</span></span>
+<span id="mech-py-cb1-2"><a href="#mech-py-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> regex.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, <span class="st">&#39;हिन्दी&#39;</span>)   <span class="co"># [&#39;हिन्दी&#39;]</span></span>
+<span id="mech-py-cb1-3"><a href="#mech-py-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> re.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, <span class="st">&#39;किताब&#39;</span>)       <span class="co"># [&#39;क&#39;, &#39;त&#39;, &#39;ब&#39;]</span></span>
+<span id="mech-py-cb1-4"><a href="#mech-py-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> [c.isalnum() <span class="cf">for</span> c <span class="kw">in</span> <span class="st">&#39;हिन्दी&#39;</span>]   <span class="co"># [True, False, True, False, True, False]</span></span>
+<span id="mech-py-cb1-5"><a href="#mech-py-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> re.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, unicodedata.normalize(<span class="st">&#39;NFD&#39;</span>, <span class="st">&#39;naïve&#39;</span>))  <span class="co"># [&#39;nai&#39;, &#39;ve&#39;]</span></span></code></pre></div>
 <p>CPython's <code>re</code> defines Unicode <code>\w</code> as
 <code>str.isalnum()</code> plus <code>_</code>. Spacing marks (Mc: Indic
 vowel signs), nonspacing marks (Mn: virama, Thai/Arabic/Hebrew vowel
@@ -105,18 +106,18 @@ documents, so Hindi recall is 0.589 against 1.000 for the fix. For the
 <code>\w\w+</code> engines the fragments are mostly one character long
 and are deleted outright (M2).</p>
 <h3
-id="m2-ubwwb-scikit-learn-and-bm25s-default-token_pattern-marks-plus-a-2-character-minimum-delete-words">M2.
+id="mech-py-m2-ubwwb-scikit-learn-and-bm25s-default-token_pattern-marks-plus-a-2-character-minimum-delete-words">M2.
 <code>(?u)\b\w\w+\b</code> (scikit-learn and bm25s default
 token_pattern): marks plus a 2-character minimum delete words</h3>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>TfidfVectorizer().build_analyzer()(<span class="st">&#39;हिन्दी&#39;</span>)      <span class="co"># []</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;किताब&#39;</span>)       <span class="co"># []</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;नई दिल्ली&#39;</span>)   <span class="co"># [&#39;नई&#39;]</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;I saw a cat&#39;</span>) <span class="co"># [&#39;saw&#39;, &#39;cat&#39;]</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;我 爱 你&#39;</span>)     <span class="co"># []</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;ở đây có ý&#39;</span>)  <span class="co"># [&#39;đây&#39;, &#39;có&#39;]</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;ฉันกินข้าวแล้ว&#39;</span>) <span class="co"># [&#39;นก&#39;, &#39;นข&#39;, &#39;าวแล&#39;]</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>bm25s.tokenize([<span class="st">&#39;The cat is on the mat&#39;</span>, <span class="st">&#39;हिन्दी&#39;</span>, <span class="st">&#39;it is what it is&#39;</span>])  <span class="co"># [[&#39;cat&#39;,&#39;mat&#39;], [], [&#39;what&#39;]]</span></span></code></pre></div>
+<div class="sourceCode" id="mech-py-cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="mech-py-cb2-1"><a href="#mech-py-cb2-1" aria-hidden="true" tabindex="-1"></a>TfidfVectorizer().build_analyzer()(<span class="st">&#39;हिन्दी&#39;</span>)      <span class="co"># []</span></span>
+<span id="mech-py-cb2-2"><a href="#mech-py-cb2-2" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;किताब&#39;</span>)       <span class="co"># []</span></span>
+<span id="mech-py-cb2-3"><a href="#mech-py-cb2-3" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;नई दिल्ली&#39;</span>)   <span class="co"># [&#39;नई&#39;]</span></span>
+<span id="mech-py-cb2-4"><a href="#mech-py-cb2-4" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;I saw a cat&#39;</span>) <span class="co"># [&#39;saw&#39;, &#39;cat&#39;]</span></span>
+<span id="mech-py-cb2-5"><a href="#mech-py-cb2-5" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;我 爱 你&#39;</span>)     <span class="co"># []</span></span>
+<span id="mech-py-cb2-6"><a href="#mech-py-cb2-6" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;ở đây có ý&#39;</span>)  <span class="co"># [&#39;đây&#39;, &#39;có&#39;]</span></span>
+<span id="mech-py-cb2-7"><a href="#mech-py-cb2-7" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;ฉันกินข้าวแล้ว&#39;</span>) <span class="co"># [&#39;นก&#39;, &#39;นข&#39;, &#39;าวแล&#39;]</span></span>
+<span id="mech-py-cb2-8"><a href="#mech-py-cb2-8" aria-hidden="true" tabindex="-1"></a>bm25s.tokenize([<span class="st">&#39;The cat is on the mat&#39;</span>, <span class="st">&#39;हिन्दी&#39;</span>, <span class="st">&#39;it is what it is&#39;</span>])  <span class="co"># [[&#39;cat&#39;,&#39;mat&#39;], [], [&#39;what&#39;]]</span></span></code></pre></div>
 <p>The pattern compounds two effects. M1 splits a word at each mark, and
 <code>\w\w+</code> then drops every fragment shorter than 2 characters.
 A word whose consonants are all separated by vowel signs or virama (HI,
@@ -158,18 +159,18 @@ href="https://github.com/xhluca/bm25s/issues/34">https://github.com/xhluca/bm25s
 </ul></li>
 </ul>
 <h3
-id="m3-whitespace-splitting-textsplit-rank_bm25-tutorial-and-langchain-bm25retriever-default">M3.
+id="mech-py-m3-whitespace-splitting-textsplit-rank_bm25-tutorial-and-langchain-bm25retriever-default">M3.
 Whitespace splitting (<code>text.split()</code>): rank_bm25 tutorial and
 LangChain <code>BM25Retriever</code> default</h3>
 <p><code>langchain_community/retrievers/bm25.py</code> (0.4.2, verified
 in the installed source):</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> default_preprocessing_func(text: <span class="bu">str</span>) <span class="op">-&gt;</span> List[<span class="bu">str</span>]:</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> text.split()</span></code></pre></div>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;ฉันกินข้าวแล้ว&#39;</span>.split()     <span class="co"># [&#39;ฉันกินข้าวแล้ว&#39;]  - whole sentence is one token</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;The dog barked.&#39;</span>.split()    <span class="co"># [&#39;The&#39;, &#39;dog&#39;, &#39;barked.&#39;]</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;«Bonjour», dit-il.&#39;</span>.split() <span class="co"># [&#39;«Bonjour»,&#39;, &#39;dit-il.&#39;]</span></span></code></pre></div>
+<div class="sourceCode" id="mech-py-cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="mech-py-cb3-1"><a href="#mech-py-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> default_preprocessing_func(text: <span class="bu">str</span>) <span class="op">-&gt;</span> List[<span class="bu">str</span>]:</span>
+<span id="mech-py-cb3-2"><a href="#mech-py-cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> text.split()</span></code></pre></div>
+<div class="sourceCode" id="mech-py-cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="mech-py-cb4-1"><a href="#mech-py-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;ฉันกินข้าวแล้ว&#39;</span>.split()     <span class="co"># [&#39;ฉันกินข้าวแล้ว&#39;]  - whole sentence is one token</span></span>
+<span id="mech-py-cb4-2"><a href="#mech-py-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;The dog barked.&#39;</span>.split()    <span class="co"># [&#39;The&#39;, &#39;dog&#39;, &#39;barked.&#39;]</span></span>
+<span id="mech-py-cb4-3"><a href="#mech-py-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;«Bonjour», dit-il.&#39;</span>.split() <span class="co"># [&#39;«Bonjour»,&#39;, &#39;dit-il.&#39;]</span></span></code></pre></div>
 <p>There are three independent failures:</p>
 <ol type="1">
 <li><strong>Unspaced scripts</strong> (Thai, Lao, Khmer, Burmese, Shan,
@@ -191,7 +192,7 @@ space-delimited, pre-cleaned text. No existing LangChain issue covers
 this (searched <code>BM25Retriever preprocess_func</code> and
 <code>BM25Retriever Chinese</code> in langchain-ai/langchain).</p>
 <h3
-id="m4-sqlite-fts5-unicode61-marks-are-separators-and-remove_diacritics-1-merges-distinct-words">M4.
+id="mech-py-m4-sqlite-fts5-unicode61-marks-are-separators-and-remove_diacritics-1-merges-distinct-words">M4.
 SQLite FTS5 <code>unicode61</code>: marks are separators, and
 <code>remove_diacritics 1</code> merges distinct words</h3>
 <p>Documented defaults (<a
@@ -324,7 +325,7 @@ languages it loses are the 5 unspaced Southeast Asian scripts
 (accidental substring matching is lost) and the 4 dotted-İ languages
 (case-folding side effect).</p>
 <h3
-id="m5-sqlite-fts5-trigram-queries-shorter-than-3-characters-match-nothing">M5.
+id="mech-py-m5-sqlite-fts5-trigram-queries-shorter-than-3-characters-match-nothing">M5.
 SQLite FTS5 <code>trigram</code>: queries shorter than 3 characters
 match nothing</h3>
 <p>Documented (fts5.html, section 4.3.4): "Substrings consisting of
@@ -336,7 +337,7 @@ Korean 46: ICU segments CJK into 1–2 character words. Trigram is
 otherwise script-agnostic and is the only stock SQLite tokenizer that
 handles unspaced scripts (Thai 0.938).</p>
 <h3
-id="m6-sqlite-fts4-simple-every-code-point--128-is-a-token-character-and-folding-is-ascii-only">M6.
+id="mech-py-m6-sqlite-fts4-simple-every-code-point--128-is-a-token-character-and-folding-is-ascii-only">M6.
 SQLite FTS4 <code>simple</code>: every code point ≥ 128 is a token
 character, and folding is ASCII-only</h3>
 <p>Documented: the simple tokenizer treats alphanumeric ASCII and
@@ -352,7 +353,7 @@ word, and non-ASCII capitals are not folded (<code>École</code> stays
 <code>École</code>). Marks are kept, so Indic words survive intact
 (Hindi 0.98). Status: <strong>documented limitation.</strong> FTS4 also
 has no built-in ranking, so results come back in rowid order.</p>
-<h3 id="m7-whoosh-standardanalyzer">M7. Whoosh
+<h3 id="mech-py-m7-whoosh-standardanalyzer">M7. Whoosh
 <code>StandardAnalyzer</code></h3>
 <p><code>RegexTokenizer(r"\w+(\.?\w+)*")</code> on stdlib
 <code>re</code> (M1), then <code>LowercaseFilter</code>, then
@@ -364,8 +365,8 @@ The upstream repo (mchaput/whoosh) has no issue on
 marks/<code>\w</code>; it is unmaintained. Status: <strong>inherited
 CPython bug (M1)</strong>, plus the <strong>documented</strong>
 minsize=2 stop filter.</p>
-<h3 id="m8-tantivy-default-tokenizer-and-query-parser">M8. tantivy
-<code>default</code> tokenizer and query parser</h3>
+<h3 id="mech-py-m8-tantivy-default-tokenizer-and-query-parser">M8.
+tantivy <code>default</code> tokenizer and query parser</h3>
 <p>The <code>default</code> analyzer is <code>SimpleTokenizer</code>
 (splits on chars where Rust <code>char::is_alphanumeric()</code> is
 false), then <code>RemoveLongFilter(40 bytes)</code>, then
@@ -378,16 +379,18 @@ tone marks still split: <code>हिन्दी</code> becomes <code>हिन<
 <code>दी</code> and matches through a phrase query. Hindi recall is
 1.000, much better than the <code>re</code>-based stacks.</p>
 <ul>
-<li><strong>Query-parser failures (genuine usability bug).</strong>
-<code>parse_query</code> raises <code>ValueError: Syntax Error</code> on
-any query containing an apostrophe (<code>l'homme</code>,
-<code>aujourd'hui</code>, <code>don't</code>, <code>it's</code>), on
-<code>a^b</code>, and on an unbalanced <code>"</code>. <code>a:b</code>
-raises "Field does not exist", and <code>-x</code> raises "Only
-excluding terms given". ICU keeps elisions and contractions as a single
-word (French, Italian, Catalan, Occitan and others), so these queries
-return <code>[]</code>. See <code>errors/tantivy-default.json</code> for
-counts. <code>parse_query_lenient</code> exists but is not the
+<li><strong>Query-parser failures (genuine usability bug, but zero
+impact on this dataset).</strong> <code>parse_query</code> raises
+<code>ValueError: Syntax Error</code> on any query containing an
+apostrophe (<code>l'homme</code>, <code>aujourd'hui</code>,
+<code>don't</code>, <code>it's</code>), on <code>a^b</code>, and on an
+unbalanced <code>"</code>. <code>a:b</code> raises "Field does not
+exist", and <code>-x</code> raises "Only excluding terms given". None of
+the 40,800 benchmark queries contains an apostrophe or other trigger:
+parsing every query with <code>parse_query</code> raises 0 errors. So
+this does not affect the recall numbers, but any application passing raw
+user text (French/Italian/Catalan elisions, English contractions) will
+hit it. <code>parse_query_lenient</code> exists but is not the
 getting-started API. Related upstream issues: <a
 href="https://github.com/quickwit-oss/tantivy-py/issues/185">https://github.com/quickwit-oss/tantivy-py/issues/185</a>
 (how to escape quotes, closed), <a
@@ -398,8 +401,8 @@ href="https://github.com/quickwit-oss/tantivy/issues/2637">https://github.com/qu
 <li>Unspaced scripts: a run splits only at non-Alphabetic marks, so word
 queries rarely align (Thai 0.068).</li>
 </ul>
-<h3 id="m9-the-fix-tokenizer-and-its-limits">M9. The fix tokenizer and
-its limits</h3>
+<h3 id="mech-py-m9-the-fix-tokenizer-and-its-limits">M9. The fix
+tokenizer and its limits</h3>
 <p><code>NFC → casefold → regex [\p{L}\p{M}\p{N}\p{Pc}‌‍]+</code> (UTS #18
 <code>\w</code> plus ZWNJ/ZWJ). It repairs M1, M2, M3(2,3), M4 and M6.
 Results are below: Hindi, Tibetan and Indic scripts reach ≈1.0.</p>
@@ -417,5 +420,284 @@ unicode61 table configured as
 tokens contain only those categories, so unicode61 then splits only at
 the inserted spaces and leaves the tokens unchanged.</p>
 <hr />
-<h3 id="results-recall10--zero-hit-rate">Results (recall@10 / zero-hit
-rate)</h3>
+<h3 id="mech-py-results-recall10--zero-hit-rate">Results (recall@10 /
+zero-hit rate)</h3>
+<table>
+<thead>
+<tr>
+<th>engine</th>
+<th>mean</th>
+<th>min</th>
+<th>zero-hit</th>
+<th>eng</th>
+<th>vie</th>
+<th>hin</th>
+<th>tam</th>
+<th>bod</th>
+<th>arb</th>
+<th>tha</th>
+<th>mya</th>
+<th>khm</th>
+<th>zho</th>
+<th>jpn</th>
+<th>fra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sqlite-fts5-unicode61</code></td>
+<td>0.950</td>
+<td>0.027</td>
+<td>0.028</td>
+<td>1.000</td>
+<td>0.944</td>
+<td>0.863</td>
+<td>0.977</td>
+<td>0.647</td>
+<td>1.000</td>
+<td>0.111</td>
+<td>0.703</td>
+<td>0.348</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td><code>sqlite-fts5-porter</code></td>
+<td>0.949</td>
+<td>0.027</td>
+<td>0.028</td>
+<td>0.972</td>
+<td>0.934</td>
+<td>0.863</td>
+<td>0.977</td>
+<td>0.647</td>
+<td>1.000</td>
+<td>0.111</td>
+<td>0.703</td>
+<td>0.348</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>0.975</td>
+</tr>
+<tr>
+<td><code>sqlite-fts5-trigram</code></td>
+<td>0.958</td>
+<td>0.145</td>
+<td>0.027</td>
+<td>0.976</td>
+<td>0.885</td>
+<td>0.975</td>
+<td>0.995</td>
+<td>0.941</td>
+<td>0.986</td>
+<td>0.938</td>
+<td>0.963</td>
+<td>0.952</td>
+<td>0.145</td>
+<td>0.435</td>
+<td>0.989</td>
+</tr>
+<tr>
+<td><code>sqlite-fts4-simple</code></td>
+<td>0.921</td>
+<td>0.000</td>
+<td>0.075</td>
+<td>1.000</td>
+<td>0.991</td>
+<td>0.980</td>
+<td>1.000</td>
+<td>0.003</td>
+<td>0.935</td>
+<td>0.033</td>
+<td>0.067</td>
+<td>0.040</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.978</td>
+</tr>
+<tr>
+<td><code>sklearn-tfidf-default</code></td>
+<td>0.900</td>
+<td>0.026</td>
+<td>0.067</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.453</td>
+<td>0.493</td>
+<td>0.334</td>
+<td>1.000</td>
+<td>0.229</td>
+<td>0.216</td>
+<td>0.226</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td><code>rank-bm25-split</code></td>
+<td>0.653</td>
+<td>0.000</td>
+<td>0.313</td>
+<td>0.611</td>
+<td>0.469</td>
+<td>0.931</td>
+<td>0.793</td>
+<td>0.000</td>
+<td>0.880</td>
+<td>0.029</td>
+<td>0.054</td>
+<td>0.040</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.677</td>
+</tr>
+<tr>
+<td><code>rank-bm25-re-w</code></td>
+<td>0.918</td>
+<td>0.027</td>
+<td>0.021</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.589</td>
+<td>0.626</td>
+<td>0.377</td>
+<td>1.000</td>
+<td>0.261</td>
+<td>0.329</td>
+<td>0.336</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td><code>bm25s-default</code></td>
+<td>0.901</td>
+<td>0.027</td>
+<td>0.068</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.460</td>
+<td>0.512</td>
+<td>0.338</td>
+<td>1.000</td>
+<td>0.233</td>
+<td>0.239</td>
+<td>0.231</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>0.995</td>
+</tr>
+<tr>
+<td><code>tantivy-default</code></td>
+<td>0.959</td>
+<td>0.027</td>
+<td>0.038</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.068</td>
+<td>0.363</td>
+<td>0.260</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td><code>whoosh-default</code></td>
+<td>0.900</td>
+<td>0.027</td>
+<td>0.069</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.458</td>
+<td>0.531</td>
+<td>0.338</td>
+<td>1.000</td>
+<td>0.176</td>
+<td>0.254</td>
+<td>0.221</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>0.995</td>
+</tr>
+<tr>
+<td><code>rank-bm25-unicode</code></td>
+<td>0.958</td>
+<td>0.024</td>
+<td>0.040</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.033</td>
+<td>0.091</td>
+<td>0.240</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td><code>sqlite-fts5-fix</code></td>
+<td>0.958</td>
+<td>0.024</td>
+<td>0.040</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.033</td>
+<td>0.091</td>
+<td>0.240</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td><code>sqlite-fts5-unicode61-categories</code></td>
+<td>0.958</td>
+<td>0.024</td>
+<td>0.041</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.033</td>
+<td>0.091</td>
+<td>0.240</td>
+<td>0.029</td>
+<td>0.045</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table>
+<p>Mean/min are over all 204 languages; zero-hit = share of queries
+returning <code>[]</code>. Generated by <code>make_table.py</code> from
+<code>results/runs/&lt;engine&gt;/</code>. Observations:</p>
+<ul>
+<li>The three fix variants (<code>rank-bm25-unicode</code>,
+<code>sqlite-fts5-fix</code>, one-line
+<code>sqlite-fts5-unicode61-categories</code>) are essentially identical
+(0.958) and reach 1.000 in every space-delimited language shown,
+including Hindi, Tamil and Tibetan.</li>
+<li><code>tantivy-default</code> (0.959) already matches them: Rust
+<code>is_alphanumeric</code> keeps vowel signs (M8).</li>
+<li>The stdlib-<code>re</code> stacks (<code>sklearn</code>,
+<code>bm25s</code>, <code>whoosh</code>, <code>rank-bm25-re-w</code>)
+lose 0.4–0.6 in Indic scripts and Tibetan (M1/M2).
+<code>rank-bm25-split</code> (LangChain default) is worst overall
+(0.653, 31% zero-hit) (M3).</li>
+<li>No word-level tokenizer handles Chinese/Japanese (≈0.03–0.05
+everywhere) or, after the fix, Thai/Burmese/Khmer. Only
+<code>sqlite-fts5-trigram</code> does (Thai 0.938, Burmese 0.963),
+limited for CJK by the 3-character minimum (M5).</li>
+</ul>

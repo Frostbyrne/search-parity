@@ -1,5 +1,5 @@
-<h2 id="why-the-default-js-search-libraries-fail-mechanisms">Why the
-default JS search libraries fail: mechanisms</h2>
+<h2 id="mech-js-why-the-default-js-search-libraries-fail-mechanisms">Why
+the default JS search libraries fail: mechanisms</h2>
 <p>Search Parity, JavaScript client-side / static-site libraries.
 Versions tested (npm latest on 2026-12-06): lunr 2.3.9, minisearch
 7.2.0, flexsearch 0.8.212, @orama/orama 3.1.18, fuse.js 7.5.0, pagefind
@@ -25,7 +25,8 @@ stated intent or its other code paths.</li>
 <li><strong>LIMITATION</strong>: documented, or acknowledged by the
 maintainers as by design.</li>
 </ul>
-<h3 id="1-lunr-239-the-ascii-only-w-trimmer-applied-asymmetrically">1.
+<h3
+id="mech-js-1-lunr-239-the-ascii-only-w-trimmer-applied-asymmetrically">1.
 lunr 2.3.9: the ASCII-only <code>\W</code> trimmer, applied
 asymmetrically</h3>
 <p>Default index pipeline:
@@ -89,13 +90,14 @@ trimmer, and only on the indexing side:</p>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> lunr <span class="op">=</span> <span class="pp">require</span>(<span class="st">&#39;lunr&#39;</span>)<span class="op">;</span> <span class="co">// 2.3.9</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> idx <span class="op">=</span> <span class="fu">lunr</span>(<span class="kw">function</span> () { <span class="kw">this</span><span class="op">.</span><span class="fu">ref</span>(<span class="st">&#39;id&#39;</span>)<span class="op">;</span> <span class="kw">this</span><span class="op">.</span><span class="fu">field</span>(<span class="st">&#39;text&#39;</span>)<span class="op">;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  [<span class="st">&#39;मधुमेह के रोगी&#39;</span><span class="op">,</span> <span class="st">&#39;un café noir&#39;</span><span class="op">,</span> <span class="st">&#39;Привет мир&#39;</span>]<span class="op">.</span><span class="fu">forEach</span>((text<span class="op">,</span> id) <span class="kw">=&gt;</span> <span class="kw">this</span><span class="op">.</span><span class="fu">add</span>({ id<span class="op">,</span> text }))<span class="op">;</span> })<span class="op">;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>idx<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;मधुमेह&#39;</span>)<span class="op">;</span>            <span class="co">// []   (the indexed term is &quot;&quot;)</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>idx<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;café&#39;</span>)<span class="op">;</span>             <span class="co">// []   (indexed &quot;caf&quot;, queried &quot;café&quot;)</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>idx<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;caf&#39;</span>)<span class="op">;</span>              <span class="co">// [ &#39;1&#39; ]</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(idx<span class="op">.</span><span class="at">invertedIndex</span>)<span class="op">;</span> <span class="co">// [ &#39;&#39;, &#39;un&#39;, &#39;caf&#39;, &#39;noir&#39;, &#39;mean&#39;, &#39;word&#39; ] (the whole Hindi and Russian docs collapse to &quot;&quot;)</span></span></code></pre></div>
+<div class="sourceCode" id="mech-js-cb1"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="mech-js-cb1-1"><a href="#mech-js-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> lunr <span class="op">=</span> <span class="pp">require</span>(<span class="st">&#39;lunr&#39;</span>)<span class="op">;</span> <span class="co">// 2.3.9</span></span>
+<span id="mech-js-cb1-2"><a href="#mech-js-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> idx <span class="op">=</span> <span class="fu">lunr</span>(<span class="kw">function</span> () { <span class="kw">this</span><span class="op">.</span><span class="fu">ref</span>(<span class="st">&#39;id&#39;</span>)<span class="op">;</span> <span class="kw">this</span><span class="op">.</span><span class="fu">field</span>(<span class="st">&#39;text&#39;</span>)<span class="op">;</span></span>
+<span id="mech-js-cb1-3"><a href="#mech-js-cb1-3" aria-hidden="true" tabindex="-1"></a>  [<span class="st">&#39;मधुमेह के रोगी&#39;</span><span class="op">,</span> <span class="st">&#39;un café noir&#39;</span><span class="op">,</span> <span class="st">&#39;Привет мир&#39;</span>]<span class="op">.</span><span class="fu">forEach</span>((text<span class="op">,</span> id) <span class="kw">=&gt;</span> <span class="kw">this</span><span class="op">.</span><span class="fu">add</span>({ id<span class="op">,</span> text }))<span class="op">;</span> })<span class="op">;</span></span>
+<span id="mech-js-cb1-4"><a href="#mech-js-cb1-4" aria-hidden="true" tabindex="-1"></a>idx<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;मधुमेह&#39;</span>)<span class="op">;</span>            <span class="co">// []   (the indexed term is &quot;&quot;)</span></span>
+<span id="mech-js-cb1-5"><a href="#mech-js-cb1-5" aria-hidden="true" tabindex="-1"></a>idx<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;café&#39;</span>)<span class="op">;</span>             <span class="co">// []   (indexed &quot;caf&quot;, queried &quot;café&quot;)</span></span>
+<span id="mech-js-cb1-6"><a href="#mech-js-cb1-6" aria-hidden="true" tabindex="-1"></a>idx<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;caf&#39;</span>)<span class="op">;</span>              <span class="co">// [ &#39;1&#39; ]</span></span>
+<span id="mech-js-cb1-7"><a href="#mech-js-cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(idx<span class="op">.</span><span class="at">invertedIndex</span>)<span class="op">;</span> <span class="co">// [ &#39;&#39;, &#39;un&#39;, &#39;caf&#39;, &#39;noir&#39;, &#39;mean&#39;, &#39;word&#39; ] (the whole Hindi and Russian docs collapse to &quot;&quot;)</span></span></code></pre></div>
 <p>Effect at scale: in survival.tsv, <code>lunr_match</code> is 0.000
 for every one of the 77 non-Latin-script tasks. All their tokens become
 the empty string, while the query keeps its letters. For Latin-script
@@ -130,7 +132,7 @@ cover 32 of the 204 FLORES codes; see
 <code>results/runs/lunr-default/CONFIG.md</code>.</li>
 </ul>
 <h3
-id="2-minisearch-720-no-word-segmentation-otherwise-unicode-correct">2.
+id="mech-js-2-minisearch-720-no-word-segmentation-otherwise-unicode-correct">2.
 MiniSearch 7.2.0: no word segmentation, otherwise Unicode-correct</h3>
 <p>Default <code>tokenize = s.split(/[\n\r\p{Z}\p{P}]+/u)</code> and
 <code>processTerm = toLowerCase</code>. Combining marks stay inside
@@ -143,11 +145,11 @@ Burmese, Chinese, Japanese; Tibetan uses the tsheg). A whole clause
 becomes one token, so a word query never equals an indexed term.
 Survival <code>match</code> is 0.03 to 0.06, and that small fraction is
 single-word clauses.
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ms <span class="op">=</span> <span class="kw">new</span> <span class="fu">MiniSearch</span>({ <span class="dt">fields</span><span class="op">:</span> [<span class="st">&#39;text&#39;</span>] })<span class="op">;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ms<span class="op">.</span><span class="fu">addAll</span>([{ <span class="dt">id</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;ฉันชอบกินข้าวผัด&#39;</span> }<span class="op">,</span> { <span class="dt">id</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;我喜欢吃炒饭&#39;</span> }])<span class="op">;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ms<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;ข้าว&#39;</span>)<span class="op">;</span> <span class="co">// []      MiniSearch.getDefault(&#39;tokenize&#39;)(&#39;ฉันชอบกินข้าวผัด&#39;) → [&#39;ฉันชอบกินข้าวผัด&#39;]</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>ms<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;炒饭&#39;</span>)<span class="op">;</span> <span class="co">// []</span></span></code></pre></div></li>
+<div class="sourceCode" id="mech-js-cb2"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="mech-js-cb2-1"><a href="#mech-js-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ms <span class="op">=</span> <span class="kw">new</span> <span class="fu">MiniSearch</span>({ <span class="dt">fields</span><span class="op">:</span> [<span class="st">&#39;text&#39;</span>] })<span class="op">;</span></span>
+<span id="mech-js-cb2-2"><a href="#mech-js-cb2-2" aria-hidden="true" tabindex="-1"></a>ms<span class="op">.</span><span class="fu">addAll</span>([{ <span class="dt">id</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;ฉันชอบกินข้าวผัด&#39;</span> }<span class="op">,</span> { <span class="dt">id</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;我喜欢吃炒饭&#39;</span> }])<span class="op">;</span></span>
+<span id="mech-js-cb2-3"><a href="#mech-js-cb2-3" aria-hidden="true" tabindex="-1"></a>ms<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;ข้าว&#39;</span>)<span class="op">;</span> <span class="co">// []      MiniSearch.getDefault(&#39;tokenize&#39;)(&#39;ฉันชอบกินข้าวผัด&#39;) → [&#39;ฉันชอบกินข้าวผัด&#39;]</span></span>
+<span id="mech-js-cb2-4"><a href="#mech-js-cb2-4" aria-hidden="true" tabindex="-1"></a>ms<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;炒饭&#39;</span>)<span class="op">;</span> <span class="co">// []</span></span></code></pre></div></li>
 <li><strong>Symbols (<code>\p{S}</code>) are not separators.</strong> In
 taq_Tfng (Tamasheq, Tifinagh), the FLORES text uses <code>&lt;</code>
 (U+003C) as an apostrophe-like joiner. <code>ⵜ&lt;ⵔⵎⴰⵙ</code> therefore
@@ -162,7 +164,7 @@ work with any language... it might be necessary to tweak some options".
 Community comments in that issue suggest Intl.Segmenter or jieba: <a
 href="https://github.com/lucaong/minisearch/issues/201">https://github.com/lucaong/minisearch/issues/201</a></p>
 <h3
-id="3-flexsearch-08212-the-default-encoder-splits-words-at-combining-marks">3.
+id="mech-js-3-flexsearch-08212-the-default-encoder-splits-words-at-combining-marks">3.
 FlexSearch 0.8.212: the default Encoder splits words at combining
 marks</h3>
 <p><code>new Index()</code> uses <code>encoder = Charset.Default</code>
@@ -180,12 +182,13 @@ separator</strong>.</li>
 ज़ ड़ ढ़ फ़ य़) into base + U+093C, and then the nukta becomes a separator
 too. Only Latin combining diacritics (U+0300–U+036F) are stripped; every
 other script's marks become split points.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { <span class="bu">Index</span><span class="op">,</span> Encoder } <span class="im">from</span> <span class="st">&#39;flexsearch&#39;</span><span class="op">;</span> <span class="co">// 0.8.212</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;कितने&#39;</span>)<span class="op">;</span>   <span class="co">// [&#39;क&#39;,&#39;तन&#39;]      (vowel signs ि and े are \p{M})</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;मधुमेह&#39;</span>)<span class="op">;</span>  <span class="co">// [&#39;मध&#39;,&#39;म&#39;,&#39;ह&#39;]</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;बाज़ार&#39;</span>)<span class="op">;</span>   <span class="co">// [&#39;ब&#39;,&#39;ज&#39;,&#39;र&#39;]   (NFKD splits off the nukta, then ा and ़ separate)</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;தமிழ்&#39;</span>)<span class="op">;</span>   <span class="co">// [&#39;தம&#39;,&#39;ழ&#39;]</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;می‌خواهم&#39;</span>)<span class="op">;</span> <span class="co">// [&#39;می&#39;,&#39;خواهم&#39;] (ZWNJ U+200C is \p{Cf}, so Persian words split)</span></span></code></pre></div>
+<div class="sourceCode" id="mech-js-cb3"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="mech-js-cb3-1"><a href="#mech-js-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { <span class="bu">Index</span><span class="op">,</span> Encoder } <span class="im">from</span> <span class="st">&#39;flexsearch&#39;</span><span class="op">;</span> <span class="co">// 0.8.212</span></span>
+<span id="mech-js-cb3-2"><a href="#mech-js-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;कितने&#39;</span>)<span class="op">;</span>   <span class="co">// [&#39;क&#39;,&#39;तन&#39;]      (vowel signs ि and े are \p{M})</span></span>
+<span id="mech-js-cb3-3"><a href="#mech-js-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;मधुमेह&#39;</span>)<span class="op">;</span>  <span class="co">// [&#39;मध&#39;,&#39;म&#39;,&#39;ह&#39;]</span></span>
+<span id="mech-js-cb3-4"><a href="#mech-js-cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;बाज़ार&#39;</span>)<span class="op">;</span>   <span class="co">// [&#39;ब&#39;,&#39;ज&#39;,&#39;र&#39;]   (NFKD splits off the nukta, then ा and ़ separate)</span></span>
+<span id="mech-js-cb3-5"><a href="#mech-js-cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;தமிழ்&#39;</span>)<span class="op">;</span>   <span class="co">// [&#39;தம&#39;,&#39;ழ&#39;]</span></span>
+<span id="mech-js-cb3-6"><a href="#mech-js-cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;می‌خواهم&#39;</span>)<span class="op">;</span> <span class="co">// [&#39;می&#39;,&#39;خواهم&#39;] (ZWNJ U+200C is \p{Cf}, so Persian words split)</span></span></code></pre></div>
 <p>A query is encoded the same way and its fragments are intersected
 (AND). Recall is therefore not zero, but each word becomes a bag of one-
 and two-letter fragments, and precision and ranking collapse. Real
@@ -217,7 +220,7 @@ and #129 <a
 href="https://github.com/nextapps-de/flexsearch/issues/129">https://github.com/nextapps-de/flexsearch/issues/129</a>.
 It looks reportable.</p>
 <h3
-id="4-orama-3118-a-per-language-ascii-range-splitter-and-the-default-language-is-english">4.
+id="mech-js-4-orama-3118-a-per-language-ascii-range-splitter-and-the-default-language-is-english">4.
 Orama 3.1.18: a per-language ASCII-range splitter, and the default
 language is English</h3>
 <p><code>create({schema:{text:'string'}})</code> uses
@@ -228,15 +231,16 @@ language is English</h3>
 <strong>Every letter outside that whitelist is a separator.</strong>
 Non-Latin text yields no tokens, and Latin letters outside the list cut
 words in two:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { tokenizer } <span class="im">from</span> <span class="st">&#39;@orama/orama/components&#39;</span><span class="op">;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> t <span class="op">=</span> tokenizer<span class="op">.</span><span class="fu">createTokenizer</span>()<span class="op">;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;कितने&#39;</span>)<span class="op">;</span>  <span class="co">// []</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;Привет&#39;</span>)<span class="op">;</span> <span class="co">// []</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;für&#39;</span>)<span class="op">;</span>    <span class="co">// [&#39;f&#39;,&#39;r&#39;]</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;straße&#39;</span>)<span class="op">;</span> <span class="co">// [&#39;stra&#39;,&#39;e&#39;]</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;tiếng&#39;</span>)<span class="op">;</span>  <span class="co">// [&#39;ti&#39;,&#39;ng&#39;]</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;naïve&#39;</span>)<span class="op">;</span>  <span class="co">// [&#39;na&#39;,&#39;ve&#39;]</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;año&#39;</span>)<span class="op">;</span>    <span class="co">// [&#39;a&#39;,&#39;o&#39;]</span></span></code></pre></div>
+<div class="sourceCode" id="mech-js-cb4"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="mech-js-cb4-1"><a href="#mech-js-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { tokenizer } <span class="im">from</span> <span class="st">&#39;@orama/orama/components&#39;</span><span class="op">;</span></span>
+<span id="mech-js-cb4-2"><a href="#mech-js-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> t <span class="op">=</span> tokenizer<span class="op">.</span><span class="fu">createTokenizer</span>()<span class="op">;</span></span>
+<span id="mech-js-cb4-3"><a href="#mech-js-cb4-3" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;कितने&#39;</span>)<span class="op">;</span>  <span class="co">// []</span></span>
+<span id="mech-js-cb4-4"><a href="#mech-js-cb4-4" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;Привет&#39;</span>)<span class="op">;</span> <span class="co">// []</span></span>
+<span id="mech-js-cb4-5"><a href="#mech-js-cb4-5" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;für&#39;</span>)<span class="op">;</span>    <span class="co">// [&#39;f&#39;,&#39;r&#39;]</span></span>
+<span id="mech-js-cb4-6"><a href="#mech-js-cb4-6" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;straße&#39;</span>)<span class="op">;</span> <span class="co">// [&#39;stra&#39;,&#39;e&#39;]</span></span>
+<span id="mech-js-cb4-7"><a href="#mech-js-cb4-7" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;tiếng&#39;</span>)<span class="op">;</span>  <span class="co">// [&#39;ti&#39;,&#39;ng&#39;]</span></span>
+<span id="mech-js-cb4-8"><a href="#mech-js-cb4-8" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;naïve&#39;</span>)<span class="op">;</span>  <span class="co">// [&#39;na&#39;,&#39;ve&#39;]</span></span>
+<span id="mech-js-cb4-9"><a href="#mech-js-cb4-9" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;año&#39;</span>)<span class="op">;</span>    <span class="co">// [&#39;a&#39;,&#39;o&#39;]</span></span></code></pre></div>
 <p>In the benchmark, a non-Latin query tokenizes to nothing and returns
 0 hits (zero-hit rate 1.0). survival.tsv: <code>orama_empty</code> =
 1.00 for all non-Latin tasks, and <code>orama_frag</code> = 0.14 on
@@ -283,7 +287,8 @@ devanagari, matra, tamil).</li>
 ï and ế. That damages German, Spanish and Vietnamese under defaults,
 which is closer to a bug.</li>
 </ul>
-<h3 id="5-fusejs-750-location-anchored-fuzzy-matching-script-neutral">5.
+<h3
+id="mech-js-5-fusejs-750-location-anchored-fuzzy-matching-script-neutral">5.
 Fuse.js 7.5.0: location-anchored fuzzy matching (script-neutral)</h3>
 <p>Fuse performs Bitap approximate matching of the whole query against
 the whole field string. There is no tokenization. Defaults:
@@ -293,10 +298,11 @@ The score adds a proximity penalty of
 match more than about 60 characters from the start of the string cannot
 pass the threshold. That is the documented "Scoring theory" (<a
 href="https://www.fusejs.io/concepts/scoring-theory.html">https://www.fusejs.io/concepts/scoring-theory.html</a>).</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> pad <span class="op">=</span> <span class="st">&#39;x &#39;</span><span class="op">.</span><span class="fu">repeat</span>(<span class="dv">60</span>)<span class="op">;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Fuse</span>([{<span class="dt">text</span><span class="op">:</span><span class="st">&#39;meaning at the start&#39;</span>}<span class="op">,</span> {<span class="dt">text</span><span class="op">:</span> pad<span class="op">+</span><span class="st">&#39;meaning far away&#39;</span>}<span class="op">,</span> {<span class="dt">text</span><span class="op">:</span><span class="st">&#39;x &#39;</span><span class="op">.</span><span class="fu">repeat</span>(<span class="dv">20</span>)<span class="op">+</span><span class="st">&#39;meaning mid&#39;</span>}]<span class="op">,</span> {<span class="dt">keys</span><span class="op">:</span>[<span class="st">&#39;text&#39;</span>]})</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;meaning&#39;</span>)<span class="op">;</span>          <span class="co">// finds doc 0 and doc 2 only; the word at offset 120 is invisible</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">// with { ignoreLocation: true } the far match is found</span></span></code></pre></div>
+<div class="sourceCode" id="mech-js-cb5"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="mech-js-cb5-1"><a href="#mech-js-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> pad <span class="op">=</span> <span class="st">&#39;x &#39;</span><span class="op">.</span><span class="fu">repeat</span>(<span class="dv">60</span>)<span class="op">;</span></span>
+<span id="mech-js-cb5-2"><a href="#mech-js-cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Fuse</span>([{<span class="dt">text</span><span class="op">:</span><span class="st">&#39;meaning at the start&#39;</span>}<span class="op">,</span> {<span class="dt">text</span><span class="op">:</span> pad<span class="op">+</span><span class="st">&#39;meaning far away&#39;</span>}<span class="op">,</span> {<span class="dt">text</span><span class="op">:</span><span class="st">&#39;x &#39;</span><span class="op">.</span><span class="fu">repeat</span>(<span class="dv">20</span>)<span class="op">+</span><span class="st">&#39;meaning mid&#39;</span>}]<span class="op">,</span> {<span class="dt">keys</span><span class="op">:</span>[<span class="st">&#39;text&#39;</span>]})</span>
+<span id="mech-js-cb5-3"><a href="#mech-js-cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;meaning&#39;</span>)<span class="op">;</span>          <span class="co">// finds doc 0 and doc 2 only; the word at offset 120 is invisible</span></span>
+<span id="mech-js-cb5-4"><a href="#mech-js-cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">// with { ignoreLocation: true } the far match is found</span></span></code></pre></div>
 <p>Measured recall by the character offset of the relevant word
 (eng_Latn / hin_Deva):</p>
 <table>
@@ -331,7 +337,8 @@ string matcher, not a word index. The failure is roughly
 script-independent: sentences are long in every language, and recall
 falls to about 0.3 even for English. Fuzzy threshold 0.6 also floods the
 results with near-matches.</p>
-<h3 id="6-pagefind-160-works-with-residual-segmentation-issues">6.
+<h3
+id="mech-js-6-pagefind-160-works-with-residual-segmentation-issues">6.
 Pagefind 1.6.0: works, with residual segmentation issues</h3>
 <p>The indexer (Rust) uses <code>language</code> (ISO 639-1) to choose
 stemming and segmentation. Our adapter passes the canonical BCP-47
@@ -351,7 +358,7 @@ href="https://github.com/Pagefind/pagefind/issues/1237">https://github.com/Pagef
 href="https://github.com/Pagefind/pagefind/issues/1455">https://github.com/Pagefind/pagefind/issues/1455</a>
 (open)</li>
 </ul>
-<h3 id="summary-of-defects">Summary of defects</h3>
+<h3 id="mech-js-summary-of-defects">Summary of defects</h3>
 <table>
 <thead>
 <tr>

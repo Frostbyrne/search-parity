@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Parity: does search work in your language?</title>
+<meta name="description" content="We measured how well widely used search engines, libraries and regex engines find words in 204 languages, using the same FLORES-200 content. Results, causes, and copy-paste fixes.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Search Parity: does search work in your language?">
+<meta property="og:description" content="Default search configurations, tested on the same content in 204 languages. Many fail entire scripts. Here is why, and how to fix it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23256abf'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  // apply a stored theme before first paint (no flash)
+  try { const t = localStorage.getItem('sp-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Search Parity, back to top">
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="7" fill="var(--accent)"/><circle cx="14" cy="14" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 19l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Search Parity</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="#heatmap">Results</a></li>
+        <li><a href="#language">Your language</a></li>
+        <li><a href="#engine">Your engine</a></li>
+        <li><a href="#regex">Regex</a></li>
+        <li><a href="#why">Why</a></li>
+        <li><a href="#fix">Fix it</a></li>
+        <li><a href="#method">Method</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Color theme: system">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path class="icon-sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="icon-moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="theme-label">Auto</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="eyebrow">Search Parity · 204 languages · same content</p>
+    <h1 id="hero-title">Does search work in your language?</h1>
+    <p class="lead">We indexed the same 1,012 sentences in 204 languages (FLORES-200) with the search tools developers reach for first, kept their out-of-the-box settings, and searched each language for 200 of its own words. The same content gets very different results depending on the language it is written in.</p>
+    <div class="stats" id="hero-stats" aria-live="polite">
+      <p class="loading">Loading results…</p>
+    </div>
+    <p class="hero-actions">
+      <a class="button primary" href="#language">Check your language</a>
+      <a class="button" href="#fix">Get the fix</a>
+    </p>
+  </div>
+</section>
+
+<section id="heatmap" class="section" aria-labelledby="heatmap-title">
+  <div class="wrap">
+    <h2 id="heatmap-title">Every engine, every language</h2>
+    <p class="section-lead">Each cell is one engine on one language: recall@10, the share of relevant sentences found in the top 10 results, averaged over 200 single-word queries. Columns are grouped by script. Pale means the engine works, dark means it misses. The Latin-script languages come first and the unspaced scripts come last, which is where most engines fall over.</p>
+
+    <div class="controls" role="group" aria-label="Heatmap options">
+      <label class="check"><input type="checkbox" id="hm-fixes" checked> Show fixes under their defaults</label>
+      <label class="check"><input type="checkbox" id="hm-partial" checked> Include engines still being run</label>
+      <button type="button" class="button small" id="hm-table-toggle" aria-pressed="false" aria-controls="hm-table-wrap">Show as table</button>
+    </div>
+
+    <div class="legend" id="hm-legend" aria-label="Color legend"></div>
+
+    <figure class="chart-card" id="hm-figure">
+      <div class="hm-scroll" id="hm-scroll">
+        <div id="hm-chart" class="hm-chart"></div>
+      </div>
+      <figcaption class="caption" id="hm-caption">Hover or focus a cell for details. Keyboard: Tab into the chart, move with the arrow keys, and press Enter to open that language below. Blank cells with a dot have not been run yet.</figcaption>
+      <div class="tooltip" id="tooltip" role="status" hidden></div>
+    </figure>
+    <div id="hm-table-wrap" class="table-wrap" hidden></div>
+  </div>
+</section>
+
+<section id="language" class="section alt" aria-labelledby="language-title">
+  <div class="wrap">
+    <h2 id="language-title">Pick your language</h2>
+    <p class="section-lead">Every engine ranked on the same 200 queries in your language. Fixes are labelled; the default configurations are what you get when you follow each project's getting-started guide.</p>
+    <div class="controls">
+      <label class="field" for="lang-select"><span>Language</span>
+        <select id="lang-select"></select>
+      </label>
+      <div class="quick" id="lang-quick" role="group" aria-label="Quick picks"></div>
+    </div>
+    <div id="lang-view" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="engine" class="section" aria-labelledby="engine-title">
+  <div class="wrap">
+    <h2 id="engine-title">Pick your engine</h2>
+    <p class="section-lead">Which languages an engine fails, and how much its fix recovers, when there is one.</p>
+    <div class="controls">
+      <label class="field" for="engine-select"><span>Engine</span>
+        <select id="engine-select"></select>
+      </label>
+    </div>
+    <div id="engine-view" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="regex" class="section alt" aria-labelledby="regex-title">
+  <div class="wrap">
+    <h2 id="regex-title">Regex <code>\w</code>: does a word stay whole?</h2>
+    <p class="section-lead">Most tokenizers are a regular expression. For each language we took real words (ICU word segmentation of the same FLORES text) and checked whether <code>^\w+$</code>, or the character class shown, matches the whole word. A word that fails is cut into pieces, usually at a vowel sign or virama.</p>
+    <div class="controls">
+      <label class="field" for="regex-lang"><span>Add a language column</span>
+        <select id="regex-lang"></select>
+      </label>
+    </div>
+    <div class="table-wrap" id="regex-table"></div>
+    <p class="note" id="regex-note"></p>
+  </div>
+</section>
+
+<section id="why" class="section" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title">Why it breaks</h2>
+    <p class="section-lead">The failures come down to a few root causes. Each engine's write-up below has minimal reproductions, links to upstream issues, and a verdict (bug or documented limitation).</p>
+    <ol class="causes">
+      <li><strong>Combining marks treated as separators.</strong> Hindi <span lang="hi">किताब</span> is <span lang="hi">क</span> + vowel sign <span lang="hi">ि</span> + <span lang="hi">त</span> + <span lang="hi">ा</span> + <span lang="hi">ब</span>. Vowel signs are Unicode category M (mark), not L (letter). Character classes like <code>[\p{L}\p{N}]</code>, Python <code>re</code> <code>\w</code>, SQLite <code>unicode61</code> and FlexSearch's default split all cut the word at every mark.</li>
+      <li><strong>ASCII-only shortcuts.</strong> lunr's trimmer uses <code>\W</code> without the <code>u</code> flag, so it strips every non-ASCII letter from the edges of a word. Whole Hindi, Arabic and Russian words become the empty string. Orama's default splitter is a whitelist of English letters.</li>
+      <li><strong>No word segmentation.</strong> Thai, Lao, Khmer, Burmese, Chinese and Japanese are written without spaces between words. Splitting on spaces and punctuation turns a whole clause into one token, so a one-word query never matches.</li>
+      <li><strong>Minimum token length and English defaults.</strong> scikit-learn's <code>\w\w+</code> drops the 1-character fragments that cause 1 leaves behind, so whole words vanish. English stop words and stemmers also apply to every language unless you turn them off.</li>
+    </ol>
+    <div id="mechanisms"></div>
+  </div>
+</section>
+
+<section id="fix" class="section alt" aria-labelledby="fix-title">
+  <div class="wrap">
+    <h2 id="fix-title">How to fix it</h2>
+    <p class="section-lead">The fix is usually a tokenizer swap. Keep marks inside words with <code>[\p{L}\p{M}\p{N}\p{Pc}\u200C\u200D]+</code> (UTS #18 <code>\w</code> plus the zero-width joiners), and add dictionary segmentation (<code>Intl.Segmenter</code>, ICU) or character n-grams for the unspaced scripts. The fixed configurations below are the ones benchmarked as <code>-fix</code>, <code>-fix-seg</code>, <code>-icu</code> and <code>-categories</code> in the results.</p>
+    <div class="fix-grid" id="fix-grid"></div>
+  </div>
+</section>
+
+<section id="method" class="section" aria-labelledby="method-title">
+  <div class="wrap narrow">
+    <h2 id="method-title">Method and limitations</h2>
+    <dl class="method">
+      <dt>Content</dt>
+      <dd>FLORES-200 devtest: the same 1,012 sentences translated into 204 languages. Each sentence is one document. Doc IDs are aligned across languages, so every language has the same content to find.</dd>
+      <dt>Queries</dt>
+      <dd>200 single words per language, in native script, drawn from the documents themselves (ICU UAX #29 word segmentation, document frequency 1–5). Queries are run verbatim through each engine's normal query API.</dd>
+      <dt>Relevance</dt>
+      <dd>For spaced scripts a document is relevant if it contains the query as a word (ICU segmentation). For unspaced scripts (Thai, Lao, Khmer, Burmese, Chinese, Japanese) a document is relevant if it contains the query as a substring.</dd>
+      <dt>Metric</dt>
+      <dd>Recall@10: the share of relevant documents in the top 10, averaged over queries. We also record the zero-hit rate (queries returning nothing). Because each query has at most 5 relevant documents, a working engine should score close to 100%.</dd>
+      <dt>Configurations</dt>
+      <dd>Defaults are what a developer gets by following each project's getting-started docs, recorded in a <code>CONFIG.md</code> per engine. Fixes are labelled and kept separate.</dd>
+    </dl>
+    <h3>Limitations</h3>
+    <ul class="limits">
+      <li><strong>Gold depends on ICU.</strong> Word boundaries come from ICU segmentation. The <code>-fix-seg</code> variants use <code>Intl.Segmenter</code>, which is also ICU, so they have a built-in advantage. Compare them with the plain <code>-fix</code> variants.</li>
+      <li><strong>Formal text.</strong> FLORES is formal, translated-from-English prose. Real queries are shorter, noisier, often transliterated, and may use different spelling.</li>
+      <li><strong>Defaults only.</strong> Most engines can be configured to do better. The point is what people get without knowing they need to.</li>
+      <li><strong>Recall@10 only, single words.</strong> We do not measure precision, ranking quality, phrases, typos, morphology or speed. An engine can score well here and still rank poorly (FlexSearch's Hindi results are an example; see the mechanisms).</li>
+      <li><strong>Work in progress.</strong> Some engines have only been run on some languages. Those are marked and are left out of the headline numbers.</li>
+    </ul>
+    <p class="note" id="data-stamp"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-footer">Search Parity</p>
+      <p>Code, data and reproduction scripts: <a href="https://github.com/Frostbyrne/search-parity">github.com/Frostbyrne/search-parity</a></p>
+      <p>Code: MIT. Data derived from <a href="https://github.com/facebookresearch/flores/tree/main/flores200">FLORES-200</a> (NLLB Team), CC BY-SA 4.0.</p>
+    </div>
+    <div>
+      <p class="footer-h">Upstream reports</p>
+      <ul>
+        <li><a href="https://github.com/PCRE2Project/pcre2/issues/1145">PCRE2Project/pcre2#1145</a>: UCP <code>\w</code> omits spacing marks</li>
+        <li><a href="https://github.com/python/cpython/issues/56940#issuecomment-7473239965">python/cpython#56940</a>: measured impact of <code>re</code> <code>\w</code> across 204 languages (comment)</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,2 +1,3 @@
-fuse-default ace_Arab zero=0/200 27543ms
-fuse-default ace_Latn zero=0/200 13501ms
+fuse-default ace_Arab zero=0/200 12776ms
+fuse-default ace_Latn zero=0/200 7215ms
+fuse-default acm_Arab zero=0/200 14475ms

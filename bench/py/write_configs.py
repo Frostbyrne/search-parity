@@ -70,8 +70,8 @@ CFG = {
                         "`id` field, in-RAM `Index(schema)`, writer(num_threads=1). Query: "
                         "`index.parse_query(q, ['text'])`, `searcher.search(query, 10)`. Queries that the "
                         "query parser rejects (e.g. containing an apostrophe, `field:`-like colon, `^`, "
-                        "a lone leading `-`) raise ValueError and are recorded as `[]`; counts in "
-                        "`bench/py/errors/tantivy-default.json`.\n"),
+                        "a lone leading `-`) raise ValueError and are recorded as `[]`; none of the 40,800 "
+                        "benchmark queries triggers this (0 parse errors).\n"),
     "whoosh-default": (f"Whoosh {version('Whoosh')} (original PyPI package; installs and runs on CPython {PY}). "
                        "`Schema(id=ID(stored=True), text=TEXT)`; TEXT uses `StandardAnalyzer()` = "
                        "RegexTokenizer(`\\w+(\\.?\\w+)*`, stdlib `re`) + LowercaseFilter + StopFilter "
