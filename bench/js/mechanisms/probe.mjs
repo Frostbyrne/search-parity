@@ -3,7 +3,8 @@ import lunr from 'lunr';
 import MiniSearch from 'minisearch';
 import { Index, Encoder } from 'flexsearch';
 import { create, insert, search } from '@orama/orama';
-import { createTokenizer } from '@orama/orama/components';
+import { tokenizer as oramaTok } from '@orama/orama/components';
+const { createTokenizer } = oramaTok;
 import Fuse from 'fuse.js';
 const show = (label, v) => console.log(label.padEnd(44), JSON.stringify(v));
 
@@ -44,7 +45,7 @@ for (const lang of ['indian']) { const t = createTokenizer({ language: lang }); 
 
 console.log('--- Fuse: location/distance penalise matches far from the start');
 const pad = 'x '.repeat(60);
-const fuse = new Fuse([{ text: 'meaning at the start' }, { text: pad + 'meaning far away' }, { text: 'x '.repeat(20) + 'meaning mid' }], { keys: ['text'] });
-show('fuse search meaning', fuse.search('meaning').map(r => [r.refIndex, +r.score.toFixed(3)]));
-const fuse2 = new Fuse([{ text: pad + 'meaning far away' }], { keys: ['text'], ignoreLocation: true });
+const fuse = new Fuse([{ text: 'meaning at the start' }, { text: pad + 'meaning far away' }, { text: 'x '.repeat(20) + 'meaning mid' }], { keys: ['text'], includeScore: true });
+show('fuse search meaning (includeScore only)', fuse.search('meaning').map(r => [r.refIndex, +r.score.toFixed(3)]));
+const fuse2 = new Fuse([{ text: pad + 'meaning far away' }], { keys: ['text'], ignoreLocation: true, includeScore: true });
 show('fuse ignoreLocation:true', fuse2.search('meaning').map(r => [r.refIndex, +r.score.toFixed(3)]));

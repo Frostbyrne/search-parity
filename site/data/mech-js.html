@@ -1,0 +1,419 @@
+<h2 id="why-the-default-js-search-libraries-fail-mechanisms">Why the
+default JS search libraries fail: mechanisms</h2>
+<p>Search Parity, JavaScript client-side / static-site libraries.
+Versions tested (npm latest on 2026-12-06): lunr 2.3.9, minisearch
+7.2.0, flexsearch 0.8.212, @orama/orama 3.1.18, fuse.js 7.5.0, pagefind
+1.6.0 (lunr-languages 1.24.0 inspected only). Node v22.23.4 (ICU and
+Unicode versions are recorded in each CONFIG.md).</p>
+<p>Repro scripts:</p>
+<ul>
+<li><code>mechanisms/probe.mjs</code>: minimal repros for every claim
+below. Run with
+<code>nice -n 19 taskset -c 6 node mechanisms/probe.mjs</code>.</li>
+<li><code>mechanisms/survival.mjs</code> →
+<code>mechanisms/survival.tsv</code>: analyzer-level measurement over
+all 204 tasks. No ranking is involved. For each gold query word it
+records whether the default analyzer keeps the word as one term that
+also appears among the analyzed terms of a relevant document
+(<code>match</code>), breaks it into pieces (<code>frag</code>), or
+deletes it (<code>empty</code>).</li>
+</ul>
+<p>Classification key:</p>
+<ul>
+<li><strong>BUG</strong>: the behavior contradicts the library's own
+stated intent or its other code paths.</li>
+<li><strong>LIMITATION</strong>: documented, or acknowledged by the
+maintainers as by design.</li>
+</ul>
+<h3 id="1-lunr-239-the-ascii-only-w-trimmer-applied-asymmetrically">1.
+lunr 2.3.9: the ASCII-only <code>\W</code> trimmer, applied
+asymmetrically</h3>
+<p>Default index pipeline:
+<code>trimmer → stopWordFilter → stemmer</code>. Default search
+pipeline: <code>stemmer</code> only. <code>lunr.trimmer</code> runs
+<code>s.replace(/^\W+/, '').replace(/\W+$/, '')</code>. Without the
+<code>u</code> flag, <code>\W</code> means "not
+<code>[A-Za-z0-9_]</code>". The step that breaks words is therefore the
+trimmer, and only on the indexing side:</p>
+<table>
+<thead>
+<tr>
+<th>token</th>
+<th>after tokenizer</th>
+<th>after trimmer (index side)</th>
+<th>query side (no trimmer)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>कितने</code> (Hindi)</td>
+<td><code>कितने</code></td>
+<td><code>""</code></td>
+<td><code>कितने</code></td>
+</tr>
+<tr>
+<td><code>Привет</code></td>
+<td><code>привет</code></td>
+<td><code>""</code></td>
+<td><code>привет</code></td>
+</tr>
+<tr>
+<td><code>مرحبا</code></td>
+<td><code>مرحبا</code></td>
+<td><code>""</code></td>
+<td><code>مرحبا</code></td>
+</tr>
+<tr>
+<td><code>สวัสดีครับ</code></td>
+<td><code>สวัสดีครับ</code></td>
+<td><code>""</code></td>
+<td><code>สวัสดีครับ</code></td>
+</tr>
+<tr>
+<td><code>café</code></td>
+<td><code>café</code></td>
+<td><code>caf</code></td>
+<td><code>café</code></td>
+</tr>
+<tr>
+<td><code>élan</code></td>
+<td><code>élan</code></td>
+<td><code>lan</code></td>
+<td><code>élan</code></td>
+</tr>
+<tr>
+<td><code>naïve</code></td>
+<td><code>naïve</code></td>
+<td><code>naïve</code> (an interior non-ASCII letter survives)</td>
+<td><code>naïve</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> lunr <span class="op">=</span> <span class="pp">require</span>(<span class="st">&#39;lunr&#39;</span>)<span class="op">;</span> <span class="co">// 2.3.9</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> idx <span class="op">=</span> <span class="fu">lunr</span>(<span class="kw">function</span> () { <span class="kw">this</span><span class="op">.</span><span class="fu">ref</span>(<span class="st">&#39;id&#39;</span>)<span class="op">;</span> <span class="kw">this</span><span class="op">.</span><span class="fu">field</span>(<span class="st">&#39;text&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  [<span class="st">&#39;मधुमेह के रोगी&#39;</span><span class="op">,</span> <span class="st">&#39;un café noir&#39;</span><span class="op">,</span> <span class="st">&#39;Привет мир&#39;</span>]<span class="op">.</span><span class="fu">forEach</span>((text<span class="op">,</span> id) <span class="kw">=&gt;</span> <span class="kw">this</span><span class="op">.</span><span class="fu">add</span>({ id<span class="op">,</span> text }))<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>idx<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;मधुमेह&#39;</span>)<span class="op">;</span>            <span class="co">// []   (the indexed term is &quot;&quot;)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>idx<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;café&#39;</span>)<span class="op">;</span>             <span class="co">// []   (indexed &quot;caf&quot;, queried &quot;café&quot;)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>idx<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;caf&#39;</span>)<span class="op">;</span>              <span class="co">// [ &#39;1&#39; ]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(idx<span class="op">.</span><span class="at">invertedIndex</span>)<span class="op">;</span> <span class="co">// [ &#39;&#39;, &#39;un&#39;, &#39;caf&#39;, &#39;noir&#39;, &#39;mean&#39;, &#39;word&#39; ] (the whole Hindi and Russian docs collapse to &quot;&quot;)</span></span></code></pre></div>
+<p>Effect at scale: in survival.tsv, <code>lunr_match</code> is 0.000
+for every one of the 77 non-Latin-script tasks. All their tokens become
+the empty string, while the query keeps its letters. For Latin-script
+languages it is 0.92 on average. The misses are words that begin or end
+with a non-ASCII letter (é, ñ, ā, ə, ŋ, ...) plus English stop words.
+lunr's tokenizer also splits only on <code>/[\s\-]+/</code>, so Thai,
+Lao, Khmer, Burmese and CJK would become one huge token even without the
+trimmer.</p>
+<p>Assessment:</p>
+<ul>
+<li><strong>Trimmer: acknowledged LIMITATION, arguably a BUG.</strong>
+The maintainer explained in olivernn/lunr.js#275 (Arabic/Chinese,
+closed) that the trimmer "uses a regex to find non word characters that
+unfortunately does not play nicely with non-latin languages", and
+directed users to lunr-languages: <a
+href="https://github.com/olivernn/lunr.js/issues/275">https://github.com/olivernn/lunr.js/issues/275</a></li>
+<li><strong>Index/query asymmetry: open BUG report.</strong> The trimmer
+runs at index time but not in the search pipeline, so <code>café</code>,
+<code>élan</code> and every non-Latin word can never match: <a
+href="https://github.com/olivernn/lunr.js/issues/532">https://github.com/olivernn/lunr.js/issues/532</a>
+(open). Accent questions: <a
+href="https://github.com/olivernn/lunr.js/issues/269">https://github.com/olivernn/lunr.js/issues/269</a></li>
+<li><strong>Stop words and stemmer: documented, English-only.</strong>
+Example: <code>among</code> is a stop word and returns [].
+<code>parts</code> is stemmed to <code>part</code>, which then ranks
+other docs above the relevant one. This is why lunr-default gets less
+than 1.0 on eng_Latn.</li>
+<li><strong>lunr-languages: no generic option.</strong>
+<code>lunr.multiLanguage('en','ru',...)</code> only chains the pipelines
+of named languages, and there is no Unicode-generic mode. Its plugins
+cover 32 of the 204 FLORES codes; see
+<code>results/runs/lunr-default/CONFIG.md</code>.</li>
+</ul>
+<h3
+id="2-minisearch-720-no-word-segmentation-otherwise-unicode-correct">2.
+MiniSearch 7.2.0: no word segmentation, otherwise Unicode-correct</h3>
+<p>Default <code>tokenize = s.split(/[\n\r\p{Z}\p{P}]+/u)</code> and
+<code>processTerm = toLowerCase</code>. Combining marks stay inside
+tokens, so every space-delimited script works: survival
+<code>match</code> is 1.00 for Devanagari, Arabic, Cyrillic, Ethiopic,
+Tamil and others. There are two failure mechanisms:</p>
+<ol type="1">
+<li><strong>Scripts written without spaces</strong> (Thai, Lao, Khmer,
+Burmese, Chinese, Japanese; Tibetan uses the tsheg). A whole clause
+becomes one token, so a word query never equals an indexed term.
+Survival <code>match</code> is 0.03 to 0.06, and that small fraction is
+single-word clauses.
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ms <span class="op">=</span> <span class="kw">new</span> <span class="fu">MiniSearch</span>({ <span class="dt">fields</span><span class="op">:</span> [<span class="st">&#39;text&#39;</span>] })<span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ms<span class="op">.</span><span class="fu">addAll</span>([{ <span class="dt">id</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;ฉันชอบกินข้าวผัด&#39;</span> }<span class="op">,</span> { <span class="dt">id</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;我喜欢吃炒饭&#39;</span> }])<span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ms<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;ข้าว&#39;</span>)<span class="op">;</span> <span class="co">// []      MiniSearch.getDefault(&#39;tokenize&#39;)(&#39;ฉันชอบกินข้าวผัด&#39;) → [&#39;ฉันชอบกินข้าวผัด&#39;]</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>ms<span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;炒饭&#39;</span>)<span class="op">;</span> <span class="co">// []</span></span></code></pre></div></li>
+<li><strong>Symbols (<code>\p{S}</code>) are not separators.</strong> In
+taq_Tfng (Tamasheq, Tifinagh), the FLORES text uses <code>&lt;</code>
+(U+003C) as an apostrophe-like joiner. <code>ⵜ&lt;ⵔⵎⴰⵙ</code> therefore
+stays one token and the query <code>ⵔⵎⴰⵙ</code> misses it (survival 0.54
+against 1.00 for the fix tokenizer). This is minor and
+corpus-specific.</li>
+</ol>
+<p>Assessment: <strong>LIMITATION.</strong> The README documents
+<code>tokenize</code> as the extension point. The maintainer's position
+in lucaong/minisearch#201 (open) is that "MiniSearch should be able to
+work with any language... it might be necessary to tweak some options".
+Community comments in that issue suggest Intl.Segmenter or jieba: <a
+href="https://github.com/lucaong/minisearch/issues/201">https://github.com/lucaong/minisearch/issues/201</a></p>
+<h3
+id="3-flexsearch-08212-the-default-encoder-splits-words-at-combining-marks">3.
+FlexSearch 0.8.212: the default Encoder splits words at combining
+marks</h3>
+<p><code>new Index()</code> uses <code>encoder = Charset.Default</code>
+(= <code>Charset.Normalize</code> = <code>new Encoder({})</code>). Its
+pipeline (src/encoder.js) has three steps that matter:</p>
+<ol type="1">
+<li><code>normalize: true</code> →
+<code>str.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()</code></li>
+<li><code>split</code> defaults to <code>/[^\p{L}\p{N}]+/u</code>, so
+<strong>every <code>\p{M}</code> character is a word
+separator</strong>.</li>
+<li><code>dedupe: true</code> collapses repeated characters.</li>
+</ol>
+<p>NFKD makes this worse: it decomposes precomposed nukta letters (क़ ख़ ग़
+ज़ ड़ ढ़ फ़ य़) into base + U+093C, and then the nukta becomes a separator
+too. Only Latin combining diacritics (U+0300–U+036F) are stripped; every
+other script's marks become split points.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { <span class="bu">Index</span><span class="op">,</span> Encoder } <span class="im">from</span> <span class="st">&#39;flexsearch&#39;</span><span class="op">;</span> <span class="co">// 0.8.212</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;कितने&#39;</span>)<span class="op">;</span>   <span class="co">// [&#39;क&#39;,&#39;तन&#39;]      (vowel signs ि and े are \p{M})</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;मधुमेह&#39;</span>)<span class="op">;</span>  <span class="co">// [&#39;मध&#39;,&#39;म&#39;,&#39;ह&#39;]</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;बाज़ार&#39;</span>)<span class="op">;</span>   <span class="co">// [&#39;ब&#39;,&#39;ज&#39;,&#39;र&#39;]   (NFKD splits off the nukta, then ा and ़ separate)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;தமிழ்&#39;</span>)<span class="op">;</span>   <span class="co">// [&#39;தம&#39;,&#39;ழ&#39;]</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Encoder</span>()<span class="op">.</span><span class="fu">encode</span>(<span class="st">&#39;می‌خواهم&#39;</span>)<span class="op">;</span> <span class="co">// [&#39;می&#39;,&#39;خواهم&#39;] (ZWNJ U+200C is \p{Cf}, so Persian words split)</span></span></code></pre></div>
+<p>A query is encoded the same way and its fragments are intersected
+(AND). Recall is therefore not zero, but each word becomes a bag of one-
+and two-letter fragments, and precision and ranking collapse. Real
+example from hin_Deva: the query <code>पालतू</code> ("pet") becomes
+<code>['प','लत']</code>. The top hit is doc 822, which has no form of
+the word, only <code>प्रभावशीलता</code> → <code>प|रभ|वश|लत</code>. Across
+the hin_Deva run, <strong>85.5 % of returned documents do not contain
+the query word at all</strong>. survival.tsv:
+<code>flexsearch_frag</code> = 0.90 (Devanagari), 0.94 (Bengali),
+0.96–0.98 (Kannada, Malayalam, Tamil, Telugu), 0.78 (Tibetan), 0.91
+(Burmese), 0.15 (Arabic script: harakat and ZWNJ). Scripts without
+combining marks (Cyrillic, Greek, Hebrew, Ethiopic, Georgian, Armenian,
+Hangul) are unaffected. It also does no segmentation for Thai, Lao,
+Khmer or CJK. The built-in <code>Charset.CJK</code> preset is opt-in and
+splits into characters.</p>
+<p>Assessment: <strong>BUG.</strong> The default split class omits
+<code>\p{M}</code>. The source keeps a commented-out alternative right
+beside it, <code>// /[\p{Z}\p{S}\p{P}\p{C}]+/u</code>, which would keep
+marks inside words. Leaving out marks breaks the basic orthography of
+the largest non-Latin script group, which contradicts the README's
+"Universal Charset" framing of <code>Charset.Default</code>. No existing
+report found:
+<code>gh issue list -R nextapps-de/flexsearch --search</code> for hindi,
+devanagari, indic, combining, marks, NFKD, tamil and bengali turned up
+nothing relevant. Older Persian/Arabic questions predate the 0.8
+encoder: #112 <a
+href="https://github.com/nextapps-de/flexsearch/issues/112">https://github.com/nextapps-de/flexsearch/issues/112</a>
+and #129 <a
+href="https://github.com/nextapps-de/flexsearch/issues/129">https://github.com/nextapps-de/flexsearch/issues/129</a>.
+It looks reportable.</p>
+<h3
+id="4-orama-3118-a-per-language-ascii-range-splitter-and-the-default-language-is-english">4.
+Orama 3.1.18: a per-language ASCII-range splitter, and the default
+language is English</h3>
+<p><code>create({schema:{text:'string'}})</code> uses
+<code>createTokenizer()</code>, which sets
+<code>language: 'english'</code>. Tokenizing is
+<code>input.toLowerCase().split(SPLITTERS.english)</code>, where
+<code>SPLITTERS.english = /[^A-Za-zàèéìòóù0-9_'-]+/gim</code>.
+<strong>Every letter outside that whitelist is a separator.</strong>
+Non-Latin text yields no tokens, and Latin letters outside the list cut
+words in two:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { tokenizer } <span class="im">from</span> <span class="st">&#39;@orama/orama/components&#39;</span><span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> t <span class="op">=</span> tokenizer<span class="op">.</span><span class="fu">createTokenizer</span>()<span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;कितने&#39;</span>)<span class="op">;</span>  <span class="co">// []</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;Привет&#39;</span>)<span class="op">;</span> <span class="co">// []</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;für&#39;</span>)<span class="op">;</span>    <span class="co">// [&#39;f&#39;,&#39;r&#39;]</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;straße&#39;</span>)<span class="op">;</span> <span class="co">// [&#39;stra&#39;,&#39;e&#39;]</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;tiếng&#39;</span>)<span class="op">;</span>  <span class="co">// [&#39;ti&#39;,&#39;ng&#39;]</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;naïve&#39;</span>)<span class="op">;</span>  <span class="co">// [&#39;na&#39;,&#39;ve&#39;]</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">tokenize</span>(<span class="st">&#39;año&#39;</span>)<span class="op">;</span>    <span class="co">// [&#39;a&#39;,&#39;o&#39;]</span></span></code></pre></div>
+<p>In the benchmark, a non-Latin query tokenizes to nothing and returns
+0 hits (zero-hit rate 1.0). survival.tsv: <code>orama_empty</code> =
+1.00 for all non-Latin tasks, and <code>orama_frag</code> = 0.14 on
+average for Latin-script tasks (0.35–0.67 for Nuer, Azerbaijani,
+Latvian, Kikuyu, Turkish, Czech, Icelandic, Vietnamese and Yoruba).</p>
+<p>The language-specific splitters you get after configuring the "right"
+language are broken in the same way:</p>
+<ul>
+<li><code>indian</code>/<code>nepali</code>:
+<code>/[^a-z0-9अ-ह]+/</code>. <code>अ-ह</code> is U+0905–U+0939 and
+excludes every matra, virama, anusvara and nukta:
+<code>'कितने मधुमेह'</code> → <code>['क','तन','मध','म','ह']</code>. Hindi
+and Nepali still fragment.</li>
+<li><code>tamil</code>: <code>/[^a-z0-9அ-ஹ]+/</code> excludes the vowel
+signs: <code>'தமிழ்'</code> → <code>['தம','ழ']</code>.</li>
+<li><code>arabic</code>: <code>/[^a-z0-9أ-ي]+/</code> excludes آ, ء,
+harakat and the Persian/Urdu letters پ چ ژ ک گ ی: <code>'مُحَمَّد'</code> →
+<code>['م','ح','د']</code>, <code>'پرچم گربه'</code> →
+<code>['ر','م','ربه']</code>.</li>
+<li><code>serbian</code>: <code>/[^a-z0-9čćžšđČĆŽŠĐ]+/</code> is Latin
+only, so Serbian Cyrillic (srp_Cyrl, the FLORES script) yields
+nothing.</li>
+<li><code>sanskrit</code>: an IAST-Latin whitelist only, so Devanagari
+Sanskrit yields nothing.</li>
+</ul>
+<p>Assessment: <strong>BUG.</strong> These are hand-written code-point
+ranges for languages the library advertises as supported.</p>
+<ul>
+<li>The Arabic/Persian part is already reported and open: <a
+href="https://github.com/oramasearch/orama/issues/1043">https://github.com/oramasearch/orama/issues/1043</a></li>
+<li>Related, closed: <a
+href="https://github.com/oramasearch/orama/issues/510">https://github.com/oramasearch/orama/issues/510</a>
+(Danish æøå), <a
+href="https://github.com/oramasearch/orama/issues/1032">https://github.com/oramasearch/orama/issues/1032</a>
+(language-support drift tracking), <a
+href="https://github.com/oramasearch/orama/issues/162">https://github.com/oramasearch/orama/issues/162</a>
+(Tamil support, closed "rewarded", yet the shipped Tamil splitter still
+drops vowel signs).</li>
+<li>No report found for the Hindi/Nepali (<code>indian</code>), Tamil,
+Serbian-Cyrillic or Sanskrit splitters (searched hindi, nepali, indian,
+devanagari, matra, tamil).</li>
+<li>The default-English behavior for non-Latin text is a design choice
+(LIMITATION), but its <code>english</code> splitter also breaks ü, ß, ñ,
+ï and ế. That damages German, Spanish and Vietnamese under defaults,
+which is closer to a bug.</li>
+</ul>
+<h3 id="5-fusejs-750-location-anchored-fuzzy-matching-script-neutral">5.
+Fuse.js 7.5.0: location-anchored fuzzy matching (script-neutral)</h3>
+<p>Fuse performs Bitap approximate matching of the whole query against
+the whole field string. There is no tokenization. Defaults:
+<code>location: 0, distance: 100, threshold: 0.6, ignoreLocation: false</code>.
+The score adds a proximity penalty of
+<code>|matchPos − location| / distance</code>, so with the defaults a
+match more than about 60 characters from the start of the string cannot
+pass the threshold. That is the documented "Scoring theory" (<a
+href="https://www.fusejs.io/concepts/scoring-theory.html">https://www.fusejs.io/concepts/scoring-theory.html</a>).</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> pad <span class="op">=</span> <span class="st">&#39;x &#39;</span><span class="op">.</span><span class="fu">repeat</span>(<span class="dv">60</span>)<span class="op">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Fuse</span>([{<span class="dt">text</span><span class="op">:</span><span class="st">&#39;meaning at the start&#39;</span>}<span class="op">,</span> {<span class="dt">text</span><span class="op">:</span> pad<span class="op">+</span><span class="st">&#39;meaning far away&#39;</span>}<span class="op">,</span> {<span class="dt">text</span><span class="op">:</span><span class="st">&#39;x &#39;</span><span class="op">.</span><span class="fu">repeat</span>(<span class="dv">20</span>)<span class="op">+</span><span class="st">&#39;meaning mid&#39;</span>}]<span class="op">,</span> {<span class="dt">keys</span><span class="op">:</span>[<span class="st">&#39;text&#39;</span>]})</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">search</span>(<span class="st">&#39;meaning&#39;</span>)<span class="op">;</span>          <span class="co">// finds doc 0 and doc 2 only; the word at offset 120 is invisible</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">// with { ignoreLocation: true } the far match is found</span></span></code></pre></div>
+<p>Measured recall by the character offset of the relevant word
+(eng_Latn / hin_Deva):</p>
+<table>
+<thead>
+<tr>
+<th>offset (chars)</th>
+<th>0–24</th>
+<th>25–49</th>
+<th>50–74</th>
+<th>75+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eng</td>
+<td>73/73</td>
+<td>42/68</td>
+<td>5/59</td>
+<td>0/218</td>
+</tr>
+<tr>
+<td>hin</td>
+<td>90/90</td>
+<td>60/72</td>
+<td>6/43</td>
+<td>0/120</td>
+</tr>
+</tbody>
+</table>
+<p>Assessment: <strong>LIMITATION</strong> (documented). Fuse is a fuzzy
+string matcher, not a word index. The failure is roughly
+script-independent: sentences are long in every language, and recall
+falls to about 0.3 even for English. Fuzzy threshold 0.6 also floods the
+results with near-matches.</p>
+<h3 id="6-pagefind-160-works-with-residual-segmentation-issues">6.
+Pagefind 1.6.0: works, with residual segmentation issues</h3>
+<p>The indexer (Rust) uses <code>language</code> (ISO 639-1) to choose
+stemming and segmentation. Our adapter passes the canonical BCP-47
+language subtag. The search runtime runs in Node after one shim, because
+Node's <code>fetch</code> cannot read <code>file:</code> URLs; see
+<code>run.mjs</code>.</p>
+<p>Related reports:</p>
+<ul>
+<li>Thai phrase search: index-time segmentation and query-time
+<code>Intl.Segmenter</code> segmentation disagree, <a
+href="https://github.com/Pagefind/pagefind/issues/1379">https://github.com/Pagefind/pagefind/issues/1379</a>
+(closed)</li>
+<li>The same class of problem for Japanese, <a
+href="https://github.com/Pagefind/pagefind/issues/1237">https://github.com/Pagefind/pagefind/issues/1237</a>
+(closed)</li>
+<li>Android Chinese segmentation, <a
+href="https://github.com/Pagefind/pagefind/issues/1455">https://github.com/Pagefind/pagefind/issues/1455</a>
+(open)</li>
+</ul>
+<h3 id="summary-of-defects">Summary of defects</h3>
+<table>
+<thead>
+<tr>
+<th>library</th>
+<th>broken step</th>
+<th>scripts hit</th>
+<th>class</th>
+<th>existing report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lunr</td>
+<td><code>trimmer</code> ASCII <code>\W</code>, index side only</td>
+<td>all non-Latin; Latin words with non-ASCII first or last letter</td>
+<td>acknowledged limitation / asymmetry bug</td>
+<td>#275 (closed), #532 (open)</td>
+</tr>
+<tr>
+<td>lunr</td>
+<td>whitespace-only tokenizer</td>
+<td>Thai, Lao, Khmer, Burmese, CJK</td>
+<td>limitation</td>
+<td>#173, #476</td>
+</tr>
+<tr>
+<td>MiniSearch</td>
+<td>no segmentation</td>
+<td>Thai, Lao, Khmer, Burmese, CJK, (Tibetan)</td>
+<td>limitation</td>
+<td>#201 (open)</td>
+</tr>
+<tr>
+<td>FlexSearch</td>
+<td>default split <code>[^\p{L}\p{N}]</code> + NFKD</td>
+<td>all abugidas (Indic, Tibetan, Burmese, Khmer, Thai/Lao marks),
+Arabic harakat, ZWNJ</td>
+<td><strong>bug</strong></td>
+<td>none found</td>
+</tr>
+<tr>
+<td>Orama</td>
+<td><code>english</code> splitter whitelist</td>
+<td>all non-Latin; Latin letters outside àèéìòóù</td>
+<td>bug (default)</td>
+<td>#510 (Danish)</td>
+</tr>
+<tr>
+<td>Orama</td>
+<td><code>indian</code>/<code>nepali</code>/<code>tamil</code>/<code>arabic</code>/<code>serbian</code>/<code>sanskrit</code>
+splitters</td>
+<td>Hindi, Nepali, Tamil, Arabic/Persian/Urdu, Serbian Cyrillic,
+Sanskrit</td>
+<td><strong>bug</strong></td>
+<td>Arabic: #1043 (open); others none found</td>
+</tr>
+<tr>
+<td>Fuse.js</td>
+<td>location/distance proximity penalty</td>
+<td>all (script-neutral)</td>
+<td>documented limitation</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>

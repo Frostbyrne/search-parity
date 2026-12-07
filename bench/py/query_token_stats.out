@@ -1,0 +1,9 @@
+queries=40800
+  has_mark           5803 (14.2%)
+  len_lt3            1093 (2.7%)
+  re_w_split         5416 (13.3%)
+  sklearn_empty      1812 (4.4%)
+  sklearn_split      1105 (2.7%)
+re_w_split [('tam_Taml', 197), ('shn_Mymr', 196), ('kan_Knda', 194), ('tel_Telu', 194), ('mal_Mlym', 193), ('ben_Beng', 192), ('mar_Deva', 191), ('san_Deva', 190), ('mni_Beng', 189), ('npi_Deva', 189)]
+sklearn_empty [('shn_Mymr', 158), ('mya_Mymr', 90), ('khm_Khmr', 88), ('bod_Tibt', 86), ('dzo_Tibt', 85), ('bho_Deva', 79), ('hin_Deva', 78), ('knc_Arab', 77), ('mag_Deva', 77), ('hne_Deva', 69)]
+len_lt3 [('zho_Hans', 171), ('yue_Hant', 167), ('zho_Hant', 157), ('jpn_Jpan', 113), ('kor_Hang', 46), ('vie_Latn', 15), ('amh_Ethi', 11), ('dzo_Tibt', 10), ('urd_Arab', 10), ('bod_Tibt', 9)]

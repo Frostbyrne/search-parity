@@ -1,0 +1,73 @@
+python 3.14.6 sqlite 3.53.4 unicodedata 16.0.0 regex 2026.12.2
+
+=== 1. Python re \w vs combining marks
+ह:U+0939:Lo ि:U+093F:Mc न:U+0928:Lo ्:U+094D:Mn द:U+0926:Lo ी:U+0940:Mc
+re.findall(r'\w+', HI)     -> ['ह', 'न', 'द']
+regex.findall(r'\w+', HI)  -> ['हिन्दी']
+re.findall(r'\w+', HI2)    -> ['क', 'त', 'ब']
+re.findall(r'\w+', BO)     -> ['བ', 'ད', 'ས', 'ད']
+str.isalnum per char HI   -> [True, False, True, False, True, False]
+re.findall(r'\w+', 'naïve' NFD) -> ['nai', 've']
+
+=== 2. sklearn / bm25s token_pattern (?u)\b\w\w+\b
+sklearn 1.9.1
+  'हिन्दी'                 -> []
+  'किताब'                  -> []
+  'नई दिल्ली'              -> ['नई']
+  'I saw a cat'            -> ['saw', 'cat']
+  '我 爱 你'                  -> []
+  'ฉันกินข้าวแล้ว'         -> ['นก', 'นข', 'าวแล']
+  'ở đây có ý'             -> ['đây', 'có']
+  bm25s.tokenize defaults -> [['cat', 'mat'], [], ['what']]
+
+=== 3. whitespace split (rank_bm25 / LangChain BM25Retriever default_preprocessing_func)
+  'ฉันกินข้าวแล้ว'         -> ['ฉันกินข้าวแล้ว']
+  'The dog barked.'        -> ['The', 'dog', 'barked.']
+  '«Bonjour», dit-il.'     -> ['«Bonjour»,', 'dit-il.']
+
+=== 4. SQLite FTS5 unicode61 tokens (fts5vocab)
+ tokenize=None
+  'हिन्दी'                     -> ['ह', 'न', 'द']
+  'བོད་སྐད'                    -> ['བ', 'ད', 'ས', 'ད']
+  'ฉันกินข้าวแล้ว'             -> ['ฉ', 'นก', 'นข', 'าวแล', 'ว']
+  'မြန်မာစာ'                   -> ['မ', 'န', 'မ', 'စ']
+  'ma mà má mả mã mạ'          -> ['ma', 'ma', 'ma', 'ma', 'ma', 'ma']
+  'İstanbul'                   -> ['istanbul']
+  'ı i I İ'                    -> ['ı', 'i', 'i', 'i']
+ tokenize=unicode61 remove_diacritics 0 categories 'L* M* N* Co'
+  'हिन्दी'                     -> ['हिन्दी']
+  'བོད་སྐད'                    -> ['བོད', 'སྐད']
+  'ฉันกินข้าวแล้ว'             -> ['ฉันกินข้าวแล้ว']
+  'မြန်မာစာ'                   -> ['မြန်မာစာ']
+  'ma mà má mả mã mạ'          -> ['ma', 'mà', 'má', 'mả', 'mã', 'mạ']
+  'İstanbul'                   -> ['İstanbul']
+  'ı i I İ'                    -> ['ı', 'i', 'i', 'İ']
+ default: 6 distinct Vietnamese words, query 'mà' matches -> [0, 1, 2, 3, 4, 5]
+ rd0+M*:                            query 'mà' matches -> [1]
+ default: query 'हिन्दी' also matches doc 'ह न द' (marks are separators): [0, 1]
+ default: Thai, query 'ข้าว' in unspaced doc -> [] ; rd0+M* -> []
+ default: Thai, query 'กิน' (no marks) in unspaced doc -> []
+ categories +Cf merges across ZWSP U+200B: ['ខ្ញុំ\u200bស្រលាញ់'] vs ['ខ្ញុំ', 'ស្រលាញ់']
+ trigram: 2-char query 'มา' -> [] ; 2-char 'of' -> []
+ porter on Hindi: ['ह', 'न', 'द']
+ Turkish: default 'İstanbul' query vs doc 'İstanbul' -> [0] ; rd0 -> [0]
+
+=== 5. FTS4 default 'simple' tokenizer: every codepoint >= 128 is a token char
+  MATCH 'गया'      -> []
+  MATCH 'Paris'    -> []
+  MATCH 'école'    -> [2]
+  MATCH 'ÉCOLE'    -> [2]
+  terms: ['belle', 'est', '«paris»', 'École', 'école', 'गया।', 'दिल्ली', 'वह']
+
+=== 6. Whoosh StandardAnalyzer
+whoosh 2.7.4
+  'हिन्दी'                 -> []
+  'किताब'                  -> []
+  'I saw a cat'            -> ['saw', 'cat']
+  '我 爱 你'                  -> []
+  'ở đây có ý'             -> ['đây', 'có']
+
+=== 7. tantivy default tokenizer
+  Hindi word: [0] | Thai word inside unspaced run: [] | whole Thai run as query: [0] 42 bytes
+  Thai run of 84 bytes, query = itself: [0]
+  'C++' -> [0] ; 'a:b' -> ERROR ValueError: Field does not exist: 'a' ; "l'homme" -> ERROR ValueError: Syntax Error: l'homme ; '-x' -> ERROR ValueError: Invalid query: Only excluding terms given

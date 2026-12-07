@@ -1,0 +1,421 @@
+<h2
+id="failure-mechanisms-embedded-and-python-lexical-retrievers">Failure
+mechanisms: embedded and Python lexical retrievers</h2>
+<p>Environment: CPython 3.14.6 (<code>unicodedata</code> = Unicode
+16.0.0), SQLite 3.53.4 (stdlib <code>sqlite3</code>), scikit-learn
+1.9.1, rank_bm25 0.2.2, bm25s 0.3.17, tantivy-py 0.27.0, Whoosh 2.7.4,
+langchain-community 0.4.2, regex 2026.12.6 (pip). All repros come from
+<code>mechanisms_repro.py</code>, and its verbatim output is in
+<code>mechanisms_repro.out</code>. Query-side counts over all 40,800
+queries come from <code>query_token_stats.py</code> and are in
+<code>query_token_stats.out</code>.</p>
+<p>Recall figures are recall@10 from <code>tools/evaluate.py</code> (see
+the table at the end).</p>
+<h3 id="example-strings">Example strings</h3>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th>text</th>
+<th>code points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HI</td>
+<td><code>हिन्दी</code> (Hindi)</td>
+<td>ह Lo, ि <strong>Mc</strong>, न Lo, ् <strong>Mn</strong> (virama), द
+Lo, ी <strong>Mc</strong></td>
+</tr>
+<tr>
+<td>HI2</td>
+<td><code>किताब</code> "book"</td>
+<td>क Lo, ि Mc, त Lo, ा Mc, ब Lo</td>
+</tr>
+<tr>
+<td>TH</td>
+<td><code>ฉันกินข้าวแล้ว</code> "I have eaten"</td>
+<td>Thai, no spaces; ั ิ ้ are Mn</td>
+</tr>
+<tr>
+<td>BO</td>
+<td><code>བོད་སྐད</code> (Tibetan)</td>
+<td>ོ Mn, ་ tsheg Po, ྐ subjoined <strong>Mn</strong></td>
+</tr>
+<tr>
+<td>VI</td>
+<td><code>ma mà má mả mã mạ</code></td>
+<td>six distinct Vietnamese words</td>
+</tr>
+</tbody>
+</table>
+<p>14.2% of all queries contain at least one combining mark (gc=M*).</p>
+<hr />
+<h3 id="m1-python-re-w-does-not-match-combining-marks-mnmcme">M1. Python
+<code>re</code>: <code>\w</code> does not match combining marks
+(Mn/Mc/Me)</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> re.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, <span class="st">&#39;हिन्दी&#39;</span>)      <span class="co"># [&#39;ह&#39;, &#39;न&#39;, &#39;द&#39;]</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> regex.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, <span class="st">&#39;हिन्दी&#39;</span>)   <span class="co"># [&#39;हिन्दी&#39;]</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> re.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, <span class="st">&#39;किताब&#39;</span>)       <span class="co"># [&#39;क&#39;, &#39;त&#39;, &#39;ब&#39;]</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> [c.isalnum() <span class="cf">for</span> c <span class="kw">in</span> <span class="st">&#39;हिन्दी&#39;</span>]   <span class="co"># [True, False, True, False, True, False]</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> re.findall(<span class="vs">r&#39;</span><span class="dv">\w</span><span class="op">+</span><span class="vs">&#39;</span>, unicodedata.normalize(<span class="st">&#39;NFD&#39;</span>, <span class="st">&#39;naïve&#39;</span>))  <span class="co"># [&#39;nai&#39;, &#39;ve&#39;]</span></span></code></pre></div>
+<p>CPython's <code>re</code> defines Unicode <code>\w</code> as
+<code>str.isalnum()</code> plus <code>_</code>. Spacing marks (Mc: Indic
+vowel signs), nonspacing marks (Mn: virama, Thai/Arabic/Hebrew vowel
+points, Tibetan subjoined letters) and enclosing marks are not
+alphanumeric, so <code>\w</code> stops at every mark. Every word in an
+abugida that has a vowel sign is cut into consonant fragments, and the
+marks are thrown away. UTS #18 RL1.2a (Annex C) defines <code>\w</code>
+as <code>\p{alpha}\p{gc=Mark}\p{digit}\p{gc=Pc}\p{Join_Control}</code>,
+so <code>re</code> does not conform. The third-party <code>regex</code>
+module does conform.</p>
+<ul>
+<li><code>re.findall(r'\w+', q)</code> splits 13.3% of all queries into
+more than one token. Nearly every query is split in Tamil, Kannada,
+Telugu, Malayalam, Bengali, Marathi and Shan (189–197 of 200).</li>
+<li>Status: <strong>genuine bug / long-standing non-conformance, still
+open.</strong> The behaviour is documented implicitly, because the
+<code>re</code> docs say <code>\w</code> matches characters that are
+"alphanumeric (as defined by <code>str.isalnum()</code>)"; the docs
+clarification was gh-69929 (closed).
+<ul>
+<li><a
+href="https://github.com/python/cpython/issues/56940">https://github.com/python/cpython/issues/56940</a>,
+"python lib re uses obsolete sense of \w in full violation of UTS#18
+RL1.2a" (bpo-12731, Tom Christiansen, 2011). <strong>OPEN.</strong></li>
+<li><a
+href="https://github.com/python/cpython/issues/44795">https://github.com/python/cpython/issues/44795</a>,
+"\w not helpful for non-Roman scripts" (bpo-1693050, 2007). Closed by
+superseding.</li>
+<li><a
+href="https://github.com/python/cpython/issues/69929">https://github.com/python/cpython/issues/69929</a>,
+"[doc] Clarify exactly what \w matches in UNICODE mode". Closed (docs
+only).</li>
+</ul></li>
+<li>Affected engines (all built on stdlib <code>re</code>):
+<code>rank-bm25-re-w</code>, <code>sklearn-tfidf-default</code>,
+<code>bm25s-default</code>, <code>whoosh-default</code>.</li>
+</ul>
+<p><strong>Effect differs by engine.</strong> In
+<code>rank-bm25-re-w</code> the fragments still match, because the query
+is cut into the same fragments and BM25 is an OR over its terms. The
+cost is ranking noise: single-consonant fragments occur in many
+documents, so Hindi recall is 0.589 against 1.000 for the fix. For the
+<code>\w\w+</code> engines the fragments are mostly one character long
+and are deleted outright (M2).</p>
+<h3
+id="m2-ubwwb-scikit-learn-and-bm25s-default-token_pattern-marks-plus-a-2-character-minimum-delete-words">M2.
+<code>(?u)\b\w\w+\b</code> (scikit-learn and bm25s default
+token_pattern): marks plus a 2-character minimum delete words</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>TfidfVectorizer().build_analyzer()(<span class="st">&#39;हिन्दी&#39;</span>)      <span class="co"># []</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;किताब&#39;</span>)       <span class="co"># []</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;नई दिल्ली&#39;</span>)   <span class="co"># [&#39;नई&#39;]</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;I saw a cat&#39;</span>) <span class="co"># [&#39;saw&#39;, &#39;cat&#39;]</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;我 爱 你&#39;</span>)     <span class="co"># []</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;ở đây có ý&#39;</span>)  <span class="co"># [&#39;đây&#39;, &#39;có&#39;]</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                                   (<span class="st">&#39;ฉันกินข้าวแล้ว&#39;</span>) <span class="co"># [&#39;นก&#39;, &#39;นข&#39;, &#39;าวแล&#39;]</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>bm25s.tokenize([<span class="st">&#39;The cat is on the mat&#39;</span>, <span class="st">&#39;हिन्दी&#39;</span>, <span class="st">&#39;it is what it is&#39;</span>])  <span class="co"># [[&#39;cat&#39;,&#39;mat&#39;], [], [&#39;what&#39;]]</span></span></code></pre></div>
+<p>The pattern compounds two effects. M1 splits a word at each mark, and
+<code>\w\w+</code> then drops every fragment shorter than 2 characters.
+A word whose consonants are all separated by vowel signs or virama (HI,
+HI2) produces <strong>no tokens</strong>. The word disappears from the
+index, and as a query it tokenizes to nothing. Single-character words
+(<code>a</code>, <code>I</code>, Vietnamese
+<code>ở</code>/<code>ý</code>, CJK single-character words) are dropped
+by design.</p>
+<ul>
+<li>4.4% of all queries tokenize to nothing under this pattern: Shan
+158/200, Burmese 90, Khmer 88, Tibetan 86, Dzongkha 85, Bhojpuri 79,
+Hindi 78. An empty query returns <code>[]</code>.</li>
+<li>bm25s adds <code>stopwords='english'</code>, which removes English
+function words. That matters little for this query set (df 1–5).</li>
+<li>Status: the 2-character minimum is <strong>documented and
+intentional</strong>: the docstring says "The default regexp select
+tokens of 2 or more alphanumeric characters (punctuation is completely
+ignored and always treated as a token separator)". Losing whole words in
+abugidas is <strong>a genuine bug that comes from M1</strong>, and both
+projects have open issues:
+<ul>
+<li><a
+href="https://github.com/scikit-learn/scikit-learn/issues/30935">https://github.com/scikit-learn/scikit-learn/issues/30935</a>,
+"The default token pattern in CountVectorizer breaks Indic sentences
+into non-sensical tokens" (Telugu). <strong>OPEN</strong>; a maintainer
+identified the Mc/Mn cause in the comments.</li>
+<li><a
+href="https://github.com/scikit-learn/scikit-learn/issues/8587">https://github.com/scikit-learn/scikit-learn/issues/8587</a>,
+"change the default token_pattern". Closed.</li>
+<li><a
+href="https://github.com/xhluca/bm25s/issues/220">https://github.com/xhluca/bm25s/issues/220</a>,
+"Default tokenizer drops Arabic words with diacritics" (harakat are Mn,
+the same mechanism). <strong>OPEN.</strong></li>
+<li><a
+href="https://github.com/xhluca/bm25s/issues/32">https://github.com/xhluca/bm25s/issues/32</a>
+and <a
+href="https://github.com/xhluca/bm25s/issues/34">https://github.com/xhluca/bm25s/issues/34</a>
+(non-English stopwords, Chinese). Closed as usage questions.</li>
+</ul></li>
+</ul>
+<h3
+id="m3-whitespace-splitting-textsplit-rank_bm25-tutorial-and-langchain-bm25retriever-default">M3.
+Whitespace splitting (<code>text.split()</code>): rank_bm25 tutorial and
+LangChain <code>BM25Retriever</code> default</h3>
+<p><code>langchain_community/retrievers/bm25.py</code> (0.4.2, verified
+in the installed source):</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> default_preprocessing_func(text: <span class="bu">str</span>) <span class="op">-&gt;</span> List[<span class="bu">str</span>]:</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> text.split()</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;ฉันกินข้าวแล้ว&#39;</span>.split()     <span class="co"># [&#39;ฉันกินข้าวแล้ว&#39;]  - whole sentence is one token</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;The dog barked.&#39;</span>.split()    <span class="co"># [&#39;The&#39;, &#39;dog&#39;, &#39;barked.&#39;]</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">&#39;«Bonjour», dit-il.&#39;</span>.split() <span class="co"># [&#39;«Bonjour»,&#39;, &#39;dit-il.&#39;]</span></span></code></pre></div>
+<p>There are three independent failures:</p>
+<ol type="1">
+<li><strong>Unspaced scripts</strong> (Thai, Lao, Khmer, Burmese, Shan,
+Chinese, Japanese, Tibetan up to the shad). A whole clause becomes one
+token, so a word query never equals a token. Thai recall is 0.029.</li>
+<li><strong>Attached punctuation</strong>. <code>barked.</code> ≠
+<code>barked</code>, and the same applies to Devanagari danda
+<code>।</code>, Arabic <code>،</code>/<code>؟</code>, CJK and Ethiopic
+punctuation, guillemets and quotes.</li>
+<li><strong>No case folding</strong>. <code>The</code> ≠
+<code>the</code>, which is why English recall drops to 0.61 (queries are
+lowercase word forms).</li>
+</ol>
+<p>Status: <strong>documented limitation and misuse of
+defaults.</strong> It is not a bug in rank_bm25, which takes
+pre-tokenized input, but LangChain ships it as the default
+<code>preprocess_func</code> without saying that it assumes
+space-delimited, pre-cleaned text. No existing LangChain issue covers
+this (searched <code>BM25Retriever preprocess_func</code> and
+<code>BM25Retriever Chinese</code> in langchain-ai/langchain).</p>
+<h3
+id="m4-sqlite-fts5-unicode61-marks-are-separators-and-remove_diacritics-1-merges-distinct-words">M4.
+SQLite FTS5 <code>unicode61</code>: marks are separators, and
+<code>remove_diacritics 1</code> merges distinct words</h3>
+<p>Documented defaults (<a
+href="https://www.sqlite.org/fts5.html">https://www.sqlite.org/fts5.html</a>,
+section 4.3.1): "all unicode characters assigned to a general category
+beginning with "L" or "N" ... or to category "Co" ... are considered
+tokens. All other characters are separators", using Unicode
+<strong>6.1</strong> tables. <code>categories</code> defaults to
+<code>"L* N* Co"</code> and <code>remove_diacritics</code> defaults to
+<code>1</code>.</p>
+<p>Tokens via <code>fts5vocab</code>:</p>
+<pre><code>tokenize=unicode61 (default)
+  &#39;हिन्दी&#39;            -&gt; [&#39;ह&#39;, &#39;न&#39;, &#39;द&#39;]
+  &#39;བོད་སྐད&#39;           -&gt; [&#39;བ&#39;, &#39;ད&#39;, &#39;ས&#39;, &#39;ད&#39;]
+  &#39;ฉันกินข้าวแล้ว&#39;    -&gt; [&#39;ฉ&#39;, &#39;นก&#39;, &#39;นข&#39;, &#39;าวแล&#39;, &#39;ว&#39;]
+  &#39;မြန်မာစာ&#39;          -&gt; [&#39;မ&#39;, &#39;န&#39;, &#39;မ&#39;, &#39;စ&#39;]
+  &#39;ma mà má mả mã mạ&#39; -&gt; [&#39;ma&#39;, &#39;ma&#39;, &#39;ma&#39;, &#39;ma&#39;, &#39;ma&#39;, &#39;ma&#39;]
+tokenize=&quot;unicode61 remove_diacritics 0 categories &#39;L* M* N* Co&#39;&quot;
+  &#39;हिन्दी&#39; -&gt; [&#39;हिन्दी&#39;];  &#39;བོད་སྐད&#39; -&gt; [&#39;བོད&#39;, &#39;སྐད&#39;];  VI -&gt; 6 distinct tokens</code></pre>
+<ul>
+<li><strong>Marks as separators.</strong> Mn/Mc/Me fall outside
+<code>L* N* Co</code>, so they behave like spaces, which is the same
+split as M1. FTS5 turns a multi-token query into a <em>phrase</em>, so
+the query still finds the word. It also finds <strong>false
+positives</strong>: the query <code>हिन्दी</code> matches a document
+containing <code>ह न द</code> (repro: <code>[0, 1]</code>). Every word
+with the same consonant skeleton collides, which pushes relevant
+documents out of the top 10. Hindi recall is 0.863 against 1.000 for the
+config fix, and Tibetan gains +0.35 from the fix.</li>
+<li><strong>remove_diacritics merges words.</strong>
+<code>remove_diacritics 1</code> folds Latin-script diacritics, so the
+six Vietnamese tone variants of <em>ma</em> become one term and the
+query <code>mà</code> returns all six documents. This costs recall in
+Vietnamese (+0.056 with <code>remove_diacritics 0</code>), Yoruba
+(+0.062), Fon, Sango, Dinka, Māori and others: 29 languages improve with
+<code>remove_diacritics 0</code>.</li>
+<li><strong>Side effect on case folding: U+0130 <code>İ</code>.</strong>
+With <code>remove_diacritics 0</code>, unicode61 does not lower-case
+<code>İ</code>. The token stays <code>İstanbul</code>, while the default
+produces <code>istanbul</code>. The dataset's queries are lowercase
+(<code>i̇kinci</code> = i + U+0307), so with rd0 they no longer match
+<code>İkinci</code> in the documents. This is the only reason rd0 loses
+in tur/azj/crh/cym (−0.003 to −0.015). Unicode61 has no full case
+folding: its fold table is simple and diacritic-coupled.</li>
+<li><strong>Unspaced scripts work by accident.</strong> By default,
+marks fragment Thai/Lao/Khmer/Burmese runs into pieces, and a query's
+pieces can match as a phrase inside a document's pieces, giving partial
+substring matching. Thai recall is 0.11, Burmese higher. Making marks
+token characters (<code>categories 'L* M* N* Co'</code>) turns each
+space-delimited run into a single token, and these languages then
+<strong>lose</strong> recall (mya −0.61, shn −0.44, khm −0.11, tha
+−0.08, lao −0.06). Adding <code>Cf</code> to the categories (to keep
+ZWJ/ZWNJ) is worse still for Khmer (−0.31), because U+200B ZERO WIDTH
+SPACE, which Khmer text uses as a word separator, is also Cf.</li>
+<li>Status: <strong>documented behaviour, but arguably a design
+bug.</strong> Treating Mc vowel signs as separators contradicts UAX #29
+and UTS #18. The defaults are frozen for backward compatibility: the
+docs call the rd=1 multi-diacritic gap "technically a bug, but cannot be
+fixed without creating backwards compatibility problems". SQLite has no
+public issue tracker (bugs go to the SQLite forum), so there is no URL
+to cite. The fix is documented and is a one-liner, see below.</li>
+<li><strong><code>porter unicode61</code></strong> gives identical
+results outside English: the Porter stemmer only processes ASCII tokens,
+and its tokens and recall equal unicode61 for every non-Latin
+language.</li>
+</ul>
+<p><strong>Best documented one-line config</strong> (screened over all
+204 languages with <code>screen_categories.py</code>; full numbers in
+<code>screen_categories.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>variant</th>
+<th>mean recall@10</th>
+<th>languages better / worse than default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>default <code>unicode61</code></td>
+<td>0.9505</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>remove_diacritics 0</code></td>
+<td>0.9525</td>
+<td>29 / 4</td>
+</tr>
+<tr>
+<td><code>remove_diacritics 2</code></td>
+<td>0.9498</td>
+<td>0 / 2</td>
+</tr>
+<tr>
+<td><code>categories 'L* M* N* Co'</code></td>
+<td>0.9560</td>
+<td>26 / 5</td>
+</tr>
+<tr>
+<td><strong><code>remove_diacritics 0 categories 'L* M* N* Co'</code></strong></td>
+<td><strong>0.9581</strong></td>
+<td><strong>55 / 9</strong></td>
+</tr>
+<tr>
+<td><code>remove_diacritics 2 categories 'L* M* N* Co'</code></td>
+<td>0.9554</td>
+<td>26 / 7</td>
+</tr>
+<tr>
+<td><code>categories 'L* M* N* Co Cf'</code></td>
+<td>0.9550</td>
+<td>27 / 5</td>
+</tr>
+<tr>
+<td><code>remove_diacritics 0 categories 'L* M* N* Co Cf'</code></td>
+<td>0.9571</td>
+<td>56 / 9</td>
+</tr>
+<tr>
+<td><code>categories 'L* Mc N* Co'</code></td>
+<td>0.9553</td>
+<td>21 / 3</td>
+</tr>
+</tbody>
+</table>
+<p>The winner is
+<code>tokenize="unicode61 remove_diacritics 0 categories 'L* M* N* Co'"</code>,
+benchmarked as <code>sqlite-fts5-unicode61-categories</code>. The 9
+languages it loses are the 5 unspaced Southeast Asian scripts
+(accidental substring matching is lost) and the 4 dotted-İ languages
+(case-folding side effect).</p>
+<h3
+id="m5-sqlite-fts5-trigram-queries-shorter-than-3-characters-match-nothing">M5.
+SQLite FTS5 <code>trigram</code>: queries shorter than 3 characters
+match nothing</h3>
+<p>Documented (fts5.html, section 4.3.4): "Substrings consisting of
+fewer than 3 unicode characters do not match any rows when used with a
+full-text query." This is a <strong>documented limitation</strong>. 2.7%
+of queries (1,093) are shorter than 3 characters, concentrated in
+Chinese (zho_Hans 171/200, yue_Hant 167, zho_Hant 157), Japanese 113 and
+Korean 46: ICU segments CJK into 1–2 character words. Trigram is
+otherwise script-agnostic and is the only stock SQLite tokenizer that
+handles unspaced scripts (Thai 0.938).</p>
+<h3
+id="m6-sqlite-fts4-simple-every-code-point--128-is-a-token-character-and-folding-is-ascii-only">M6.
+SQLite FTS4 <code>simple</code>: every code point ≥ 128 is a token
+character, and folding is ASCII-only</h3>
+<p>Documented: the simple tokenizer treats alphanumeric ASCII and
+<strong>all</strong> code points ≥ 128 as token characters, and folds
+ASCII case only. Terms from <code>fts4aux</code>:</p>
+<pre><code>docs: &#39;वह दिल्ली गया।&#39;, &#39;«Paris» est belle&#39;, &#39;ÉCOLE école&#39;
+terms: [&#39;belle&#39;, &#39;est&#39;, &#39;«paris»&#39;, &#39;École&#39;, &#39;école&#39;, &#39;गया।&#39;, &#39;दिल्ली&#39;, &#39;वह&#39;]
+MATCH &#39;गया&#39; -&gt; []    MATCH &#39;Paris&#39; -&gt; []</code></pre>
+<p>Non-ASCII punctuation (danda <code>।</code>, <code>«»</code>,
+<code>“”</code>, <code>،</code>, <code>؟</code>, <code>。</code>,
+Ethiopic <code>።</code>, ZWSP and others) sticks to the neighbouring
+word, and non-ASCII capitals are not folded (<code>École</code> stays
+<code>École</code>). Marks are kept, so Indic words survive intact
+(Hindi 0.98). Status: <strong>documented limitation.</strong> FTS4 also
+has no built-in ranking, so results come back in rowid order.</p>
+<h3 id="m7-whoosh-standardanalyzer">M7. Whoosh
+<code>StandardAnalyzer</code></h3>
+<p><code>RegexTokenizer(r"\w+(\.?\w+)*")</code> on stdlib
+<code>re</code> (M1), then <code>LowercaseFilter</code>, then
+<code>StopFilter(minsize=2)</code>:</p>
+<pre><code>&#39;हिन्दी&#39; -&gt; []    &#39;किताब&#39; -&gt; []    &#39;ở đây có ý&#39; -&gt; [&#39;đây&#39;, &#39;có&#39;]    &#39;我 爱 你&#39; -&gt; []</code></pre>
+<p>This is M1 plus a 1-character minimum, the same failure as M2. Whoosh
+2.7.4 (last release in 2016) still installs and runs on CPython 3.14.
+The upstream repo (mchaput/whoosh) has no issue on
+marks/<code>\w</code>; it is unmaintained. Status: <strong>inherited
+CPython bug (M1)</strong>, plus the <strong>documented</strong>
+minsize=2 stop filter.</p>
+<h3 id="m8-tantivy-default-tokenizer-and-query-parser">M8. tantivy
+<code>default</code> tokenizer and query parser</h3>
+<p>The <code>default</code> analyzer is <code>SimpleTokenizer</code>
+(splits on chars where Rust <code>char::is_alphanumeric()</code> is
+false), then <code>RemoveLongFilter(40 bytes)</code>, then
+<code>LowerCaser</code>. Rust's <code>is_alphanumeric</code> is
+<code>Alphabetic || Numeric</code>, and Unicode
+<strong>Alphabetic</strong> includes <code>Other_Alphabetic</code>,
+which covers most Indic <strong>vowel signs</strong> (Mc and some Mn).
+Matras are therefore kept, but virama (U+094D, not Alphabetic) and Thai
+tone marks still split: <code>हिन्दी</code> becomes <code>हिन</code>,
+<code>दी</code> and matches through a phrase query. Hindi recall is
+1.000, much better than the <code>re</code>-based stacks.</p>
+<ul>
+<li><strong>Query-parser failures (genuine usability bug).</strong>
+<code>parse_query</code> raises <code>ValueError: Syntax Error</code> on
+any query containing an apostrophe (<code>l'homme</code>,
+<code>aujourd'hui</code>, <code>don't</code>, <code>it's</code>), on
+<code>a^b</code>, and on an unbalanced <code>"</code>. <code>a:b</code>
+raises "Field does not exist", and <code>-x</code> raises "Only
+excluding terms given". ICU keeps elisions and contractions as a single
+word (French, Italian, Catalan, Occitan and others), so these queries
+return <code>[]</code>. See <code>errors/tantivy-default.json</code> for
+counts. <code>parse_query_lenient</code> exists but is not the
+getting-started API. Related upstream issues: <a
+href="https://github.com/quickwit-oss/tantivy-py/issues/185">https://github.com/quickwit-oss/tantivy-py/issues/185</a>
+(how to escape quotes, closed), <a
+href="https://github.com/quickwit-oss/tantivy/issues/2415">https://github.com/quickwit-oss/tantivy/issues/2415</a>
+(allow escape outside quotes, closed), <a
+href="https://github.com/quickwit-oss/tantivy/issues/2637">https://github.com/quickwit-oss/tantivy/issues/2637</a>
+("What is valid Tantivy Syntax?", open).</li>
+<li>Unspaced scripts: a run splits only at non-Alphabetic marks, so word
+queries rarely align (Thai 0.068).</li>
+</ul>
+<h3 id="m9-the-fix-tokenizer-and-its-limits">M9. The fix tokenizer and
+its limits</h3>
+<p><code>NFC → casefold → regex [\p{L}\p{M}\p{N}\p{Pc}‌‍]+</code> (UTS #18
+<code>\w</code> plus ZWNJ/ZWJ). It repairs M1, M2, M3(2,3), M4 and M6.
+Results are below: Hindi, Tibetan and Indic scripts reach ≈1.0.</p>
+<p>It does <strong>not</strong> segment unspaced scripts. Thai, Lao,
+Khmer, Burmese, Shan, Chinese and Japanese runs stay whole, so word
+queries cannot match (Thai 0.033), and here it does worse than the
+accidental fragment matching of the broken tokenizers. Those languages
+need dictionary or ICU word segmentation (e.g. ICU
+<code>BreakIterator</code> through PyICU, which the query builder itself
+used) or a character n-gram index (FTS5 <code>trigram</code>, plus a
+fallback for queries shorter than 3 characters).</p>
+<p><code>sqlite-fts5-fix</code> stores the pre-tokenized text in a
+unicode61 table configured as
+<code>remove_diacritics 0 categories 'L* M* N* Pc Cf Co'</code>. The
+tokens contain only those categories, so unicode61 then splits only at
+the inserted spaces and leaves the tokens unchanged.</p>
+<hr />
+<h3 id="results-recall10--zero-hit-rate">Results (recall@10 / zero-hit
+rate)</h3>
