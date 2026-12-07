@@ -21,3 +21,5 @@
 * **Title:** Show HN: Search Parity – default search configs fail dozens of languages (204-language benchmark)
 * **URL:** https://frostbyrne.github.io/search-parity/
 * **Text:** "Same 1,012 sentences in 204 languages; 33 search configs (lunr, MiniSearch, FlexSearch, Orama, Pagefind, SQLite FTS5, Postgres, MySQL, Elasticsearch, Meilisearch, Typesense, Tantivy, sklearn, LangChain BM25…). Lunr's default (MkDocs) returns nothing for all 77 non-Latin languages; Python's re \w keeps 12% of Hindi words intact; most defaults score ~0.03 on Thai/Burmese/Chinese/Japanese. A 20-line tokenizer gets 0.995 everywhere. Filed upstream issues for the genuine bugs (PCRE2, FlexSearch, Orama, Meilisearch)."
+
+- 2026-12-07: charabia #388: olastephen (YellowMIST maintainer) offered to run their Thai/Lao/Khmer/Burmese segmenter on the bench. Replied with the BENCH.md adapter contract and invited a PR to search-parity (AI disclosed).
