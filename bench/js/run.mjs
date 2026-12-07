@@ -149,7 +149,7 @@ const ENGINES = {
   'flexsearch-fix-seg': { build: makeFlex(tokenizeSegmenter), conf: () => [`flexsearch ${V.flexsearch}`, FIXNOTE_B,
     'Otherwise identical to flexsearch-fix.'] },
   'orama-default': { build: makeOrama, conf: () => [`@orama/orama ${V.orama}`,
-    "`const db = create({ schema: { text: 'string' } })`, `insert(db, { id, text })` per doc, `search(db, { term: q, limit: 10 })`. Default tokenizer: language 'english', split regex /[^A-Za-zàèéìòóù0-9_'-]+/gim, lowercase, replaceDiacritics (U+00C0-U+017F), no stemming, no stop words; default tolerance 0, threshold 1. NOTE: a query that tokenizes to nothing (any non-Latin word) is answered with arbitrary documents (Orama treats an empty term as 'match all'); those ids are recorded as returned."] },
+    "`const db = create({ schema: { text: 'string' } })`, `insert(db, { id, text })` per doc, `search(db, { term: q, limit: 10 })`. Default tokenizer: language 'english', split regex /[^A-Za-zàèéìòóù0-9_'-]+/gim, lowercase, replaceDiacritics (U+00C0-U+017F), no stemming, no stop words; default tolerance 0, threshold 1. A non-Latin query tokenizes to nothing and returns 0 hits."] },
   'fuse-default': { build: makeFuse, conf: () => [`fuse.js ${V.fuse}`,
     "`new Fuse(docs, { keys: ['text'] })`, `fuse.search(q)`, top 10 refIndex. Defaults: threshold 0.6, location 0, distance 100, ignoreLocation false, isCaseSensitive false, ignoreDiacritics false, minMatchCharLength 1, useExtendedSearch false (Bitap fuzzy match of the whole pattern against each field string; no tokenization)."] },
   'pagefind-default': { build: makePagefind, perLang: true, conf: () => [`pagefind ${V.pagefind} (Node indexing API + browser search runtime pagefind.js/wasm executed in Node)`,
