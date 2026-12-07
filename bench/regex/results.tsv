@@ -1,0 +1,3876 @@
+ace_Arab	python-re \w	7908	7909
+ace_Arab	python-regex \w	7909	7909
+ace_Latn	python-re \w	8011	8011
+ace_Latn	python-regex \w	8011	8011
+acm_Arab	python-re \w	7188	7344
+acm_Arab	python-regex \w	7344	7344
+acq_Arab	python-re \w	7298	7556
+acq_Arab	python-regex \w	7556	7556
+aeb_Arab	python-re \w	7037	7462
+aeb_Arab	python-regex \w	7462	7462
+afr_Latn	python-re \w	9183	9183
+afr_Latn	python-regex \w	9183	9183
+ajp_Arab	python-re \w	7090	7158
+ajp_Arab	python-regex \w	7158	7158
+aka_Latn	python-re \w	10280	10280
+aka_Latn	python-regex \w	10280	10280
+als_Latn	python-re \w	9713	9713
+als_Latn	python-regex \w	9713	9713
+amh_Ethi	python-re \w	6691	6691
+amh_Ethi	python-regex \w	6691	6691
+apc_Arab	python-re \w	6861	7059
+apc_Arab	python-regex \w	7059	7059
+arb_Arab	python-re \w	7310	7725
+arb_Arab	python-regex \w	7725	7725
+arb_Latn	python-re \w	9864	9864
+arb_Latn	python-regex \w	9864	9864
+ars_Arab	python-re \w	7300	7719
+ars_Arab	python-regex \w	7719	7719
+ary_Arab	python-re \w	7442	7595
+ary_Arab	python-regex \w	7595	7595
+arz_Arab	python-re \w	7630	7661
+arz_Arab	python-regex \w	7661	7661
+asm_Beng	python-re \w	573	7454
+asm_Beng	python-regex \w	7454	7454
+ast_Latn	python-re \w	8207	8207
+ast_Latn	python-regex \w	8207	8207
+awa_Deva	python-re \w	1527	9750
+awa_Deva	python-regex \w	9750	9750
+ayr_Latn	python-re \w	5959	5959
+ayr_Latn	python-regex \w	5959	5959
+azb_Arab	python-re \w	5177	5226
+azb_Arab	python-regex \w	5226	5226
+azj_Latn	python-re \w	7637	7637
+azj_Latn	python-regex \w	7637	7637
+bak_Cyrl	python-re \w	7142	7142
+bak_Cyrl	python-regex \w	7142	7142
+bam_Latn	python-re \w	8814	8814
+bam_Latn	python-regex \w	8814	8814
+ban_Latn	python-re \w	8101	8101
+ban_Latn	python-regex \w	8101	8101
+bel_Cyrl	python-re \w	8346	8346
+bel_Cyrl	python-regex \w	8346	8346
+bem_Latn	python-re \w	8858	8858
+bem_Latn	python-regex \w	8858	8858
+ben_Beng	python-re \w	617	7697
+ben_Beng	python-regex \w	7697	7697
+bho_Deva	python-re \w	1838	10458
+bho_Deva	python-regex \w	10458	10458
+bjn_Arab	python-re \w	7686	7687
+bjn_Arab	python-regex \w	7687	7687
+bjn_Latn	python-re \w	7557	7557
+bjn_Latn	python-regex \w	7557	7557
+bod_Tibt	python-re \w	4161	14448
+bod_Tibt	python-regex \w	14448	14448
+bos_Latn	python-re \w	8174	8174
+bos_Latn	python-regex \w	8174	8174
+bug_Latn	python-re \w	7343	7343
+bug_Latn	python-regex \w	7343	7343
+bul_Cyrl	python-re \w	8442	8442
+bul_Cyrl	python-regex \w	8442	8442
+cat_Latn	python-re \w	9193	9193
+cat_Latn	python-regex \w	9193	9193
+ceb_Latn	python-re \w	10436	10436
+ceb_Latn	python-regex \w	10436	10436
+ces_Latn	python-re \w	7508	7508
+ces_Latn	python-regex \w	7508	7508
+cjk_Latn	python-re \w	8089	8089
+cjk_Latn	python-regex \w	8089	8089
+ckb_Arab	python-re \w	7760	7760
+ckb_Arab	python-regex \w	7760	7760
+crh_Latn	python-re \w	7014	7014
+crh_Latn	python-regex \w	7014	7014
+cym_Latn	python-re \w	8926	8926
+cym_Latn	python-regex \w	8926	8926
+dan_Latn	python-re \w	8350	8350
+dan_Latn	python-regex \w	8350	8350
+deu_Latn	python-re \w	8648	8648
+deu_Latn	python-regex \w	8648	8648
+dik_Latn	python-re \w	9370	9792
+dik_Latn	python-regex \w	9792	9792
+dyu_Latn	python-re \w	9582	9582
+dyu_Latn	python-regex \w	9582	9582
+dzo_Tibt	python-re \w	4477	16765
+dzo_Tibt	python-regex \w	16765	16765
+ell_Grek	python-re \w	9326	9326
+ell_Grek	python-regex \w	9326	9326
+eng_Latn	python-re \w	8438	8438
+eng_Latn	python-regex \w	8438	8438
+epo_Latn	python-re \w	8197	8197
+epo_Latn	python-regex \w	8197	8197
+est_Latn	python-re \w	6526	6526
+est_Latn	python-regex \w	6526	6526
+eus_Latn	python-re \w	7413	7413
+eus_Latn	python-regex \w	7413	7413
+ewe_Latn	python-re \w	8977	9044
+ewe_Latn	python-regex \w	9044	9044
+fao_Latn	python-re \w	8240	8240
+fao_Latn	python-regex \w	8240	8240
+fij_Latn	python-re \w	11832	11832
+fij_Latn	python-regex \w	11832	11832
+fin_Latn	python-re \w	6306	6306
+fin_Latn	python-regex \w	6306	6306
+fon_Latn	python-re \w	10825	12011
+fon_Latn	python-regex \w	12011	12011
+fra_Latn	python-re \w	9422	9422
+fra_Latn	python-regex \w	9422	9422
+fur_Latn	python-re \w	10425	10425
+fur_Latn	python-regex \w	10425	10425
+fuv_Latn	python-re \w	8723	8723
+fuv_Latn	python-regex \w	8723	8723
+gaz_Latn	python-re \w	7206	7206
+gaz_Latn	python-regex \w	7206	7206
+gla_Latn	python-re \w	10864	10864
+gla_Latn	python-regex \w	10864	10864
+gle_Latn	python-re \w	9947	9947
+gle_Latn	python-regex \w	9947	9947
+glg_Latn	python-re \w	9248	9248
+glg_Latn	python-regex \w	9248	9248
+grn_Latn	python-re \w	6378	6445
+grn_Latn	python-regex \w	6445	6445
+guj_Gujr	python-re \w	687	8209
+guj_Gujr	python-regex \w	8209	8209
+hat_Latn	python-re \w	9088	9088
+hat_Latn	python-regex \w	9088	9088
+hau_Latn	python-re \w	9799	9799
+hau_Latn	python-regex \w	9799	9799
+heb_Hebr	python-re \w	6842	6842
+heb_Hebr	python-regex \w	6842	6842
+hin_Deva	python-re \w	1246	10024
+hin_Deva	python-regex \w	10024	10024
+hne_Deva	python-re \w	2330	10026
+hne_Deva	python-regex \w	10026	10026
+hrv_Latn	python-re \w	7863	7863
+hrv_Latn	python-regex \w	7863	7863
+hun_Latn	python-re \w	7430	7430
+hun_Latn	python-regex \w	7430	7430
+hye_Armn	python-re \w	7649	7649
+hye_Armn	python-regex \w	7649	7649
+ibo_Latn	python-re \w	9428	9430
+ibo_Latn	python-regex \w	9430	9430
+ilo_Latn	python-re \w	10244	10244
+ilo_Latn	python-regex \w	10244	10244
+ind_Latn	python-re \w	7799	7799
+ind_Latn	python-regex \w	7799	7799
+isl_Latn	python-re \w	8007	8007
+isl_Latn	python-regex \w	8007	8007
+ita_Latn	python-re \w	9314	9314
+ita_Latn	python-regex \w	9314	9314
+jav_Latn	python-re \w	7845	7845
+jav_Latn	python-regex \w	7845	7845
+jpn_Jpan	python-re \w	11794	11794
+jpn_Jpan	python-regex \w	11794	11794
+kab_Latn	python-re \w	9334	9334
+kab_Latn	python-regex \w	9334	9334
+kac_Latn	python-re \w	14135	14135
+kac_Latn	python-regex \w	14135	14135
+kam_Latn	python-re \w	8088	8088
+kam_Latn	python-regex \w	8088	8088
+kan_Knda	python-re \w	432	6283
+kan_Knda	python-regex \w	6283	6283
+kas_Arab	python-re \w	5343	8952
+kas_Arab	python-regex \w	8952	8952
+kas_Deva	python-re \w	1713	9569
+kas_Deva	python-regex \w	9569	9569
+kat_Geor	python-re \w	6863	6863
+kat_Geor	python-regex \w	6863	6863
+kaz_Cyrl	python-re \w	6952	6952
+kaz_Cyrl	python-regex \w	6952	6952
+kbp_Latn	python-re \w	10615	10615
+kbp_Latn	python-regex \w	10615	10615
+kea_Latn	python-re \w	8888	8888
+kea_Latn	python-regex \w	8888	8888
+khk_Cyrl	python-re \w	7702	7702
+khk_Cyrl	python-regex \w	7702	7702
+khm_Khmr	python-re \w	1075	12258
+khm_Khmr	python-regex \w	12258	12258
+kik_Latn	python-re \w	9433	9433
+kik_Latn	python-regex \w	9433	9433
+kin_Latn	python-re \w	7304	7304
+kin_Latn	python-regex \w	7304	7304
+kir_Cyrl	python-re \w	6902	6902
+kir_Cyrl	python-regex \w	6902	6902
+kmb_Latn	python-re \w	9038	9038
+kmb_Latn	python-regex \w	9038	9038
+kmr_Latn	python-re \w	8919	8919
+kmr_Latn	python-regex \w	8919	8919
+knc_Arab	python-re \w	816	7601
+knc_Arab	python-regex \w	7601	7601
+knc_Latn	python-re \w	9711	9711
+knc_Latn	python-regex \w	9711	9711
+kon_Latn	python-re \w	10700	10700
+kon_Latn	python-regex \w	10700	10700
+kor_Hang	python-re \w	6390	6390
+kor_Hang	python-regex \w	6390	6390
+lao_Laoo	python-re \w	4008	11213
+lao_Laoo	python-regex \w	11213	11213
+lij_Latn	python-re \w	9725	9725
+lij_Latn	python-regex \w	9725	9725
+lim_Latn	python-re \w	8966	8966
+lim_Latn	python-regex \w	8966	8966
+lin_Latn	python-re \w	9351	9351
+lin_Latn	python-regex \w	9351	9351
+lit_Latn	python-re \w	6832	6832
+lit_Latn	python-regex \w	6832	6832
+lmo_Latn	python-re \w	10990	10990
+lmo_Latn	python-regex \w	10990	10990
+ltg_Latn	python-re \w	7048	7048
+ltg_Latn	python-regex \w	7048	7048
+ltz_Latn	python-re \w	8357	8357
+ltz_Latn	python-regex \w	8357	8357
+lua_Latn	python-re \w	8808	8808
+lua_Latn	python-regex \w	8808	8808
+lug_Latn	python-re \w	6635	6635
+lug_Latn	python-regex \w	6635	6635
+luo_Latn	python-re \w	9436	9436
+luo_Latn	python-regex \w	9436	9436
+lus_Latn	python-re \w	10622	10622
+lus_Latn	python-regex \w	10622	10622
+lvs_Latn	python-re \w	7286	7286
+lvs_Latn	python-regex \w	7286	7286
+mag_Deva	python-re \w	1912	9780
+mag_Deva	python-regex \w	9780	9780
+mai_Deva	python-re \w	1785	9513
+mai_Deva	python-regex \w	9513	9513
+mal_Mlym	python-re \w	321	5769
+mal_Mlym	python-regex \w	5769	5769
+mar_Deva	python-re \w	460	7493
+mar_Deva	python-regex \w	7493	7493
+min_Arab	python-re \w	7997	7998
+min_Arab	python-regex \w	7998	7998
+min_Latn	python-re \w	8019	8019
+min_Latn	python-regex \w	8019	8019
+mkd_Cyrl	python-re \w	8523	8523
+mkd_Cyrl	python-regex \w	8523	8523
+mlt_Latn	python-re \w	9111	9111
+mlt_Latn	python-regex \w	9111	9111
+mni_Beng	python-re \w	316	7558
+mni_Beng	python-regex \w	7558	7558
+mos_Latn	python-re \w	9973	9973
+mos_Latn	python-regex \w	9973	9973
+mri_Latn	python-re \w	11880	11880
+mri_Latn	python-regex \w	11880	11880
+mya_Mymr	python-re \w	1116	13734
+mya_Mymr	python-regex \w	13734	13734
+nld_Latn	python-re \w	9110	9110
+nld_Latn	python-regex \w	9110	9110
+nno_Latn	python-re \w	8518	8518
+nno_Latn	python-regex \w	8518	8518
+nob_Latn	python-re \w	8379	8379
+nob_Latn	python-regex \w	8379	8379
+npi_Deva	python-re \w	837	7364
+npi_Deva	python-regex \w	7364	7364
+nso_Latn	python-re \w	11114	11114
+nso_Latn	python-regex \w	11114	11114
+nus_Latn	python-re \w	8678	11373
+nus_Latn	python-regex \w	11373	11373
+nya_Latn	python-re \w	7660	7660
+nya_Latn	python-regex \w	7660	7660
+oci_Latn	python-re \w	8996	8996
+oci_Latn	python-regex \w	8996	8996
+ory_Orya	python-re \w	642	7612
+ory_Orya	python-regex \w	7612	7612
+pag_Latn	python-re \w	8979	8979
+pag_Latn	python-regex \w	8979	8979
+pan_Guru	python-re \w	1049	10155
+pan_Guru	python-regex \w	10155	10155
+pap_Latn	python-re \w	9952	9952
+pap_Latn	python-regex \w	9952	9952
+pbt_Arab	python-re \w	10427	10436
+pbt_Arab	python-regex \w	10436	10436
+pes_Arab	python-re \w	8692	8722
+pes_Arab	python-regex \w	8722	8722
+plt_Latn	python-re \w	8266	8266
+plt_Latn	python-regex \w	8266	8266
+pol_Latn	python-re \w	7680	7680
+pol_Latn	python-regex \w	7680	7680
+por_Latn	python-re \w	9201	9201
+por_Latn	python-regex \w	9201	9201
+prs_Arab	python-re \w	9255	9302
+prs_Arab	python-regex \w	9302	9302
+quy_Latn	python-re \w	6315	6315
+quy_Latn	python-regex \w	6315	6315
+ron_Latn	python-re \w	9551	9551
+ron_Latn	python-regex \w	9551	9551
+run_Latn	python-re \w	7459	7459
+run_Latn	python-regex \w	7459	7459
+rus_Cyrl	python-re \w	7863	7863
+rus_Cyrl	python-regex \w	7863	7863
+sag_Latn	python-re \w	12912	12912
+sag_Latn	python-regex \w	12912	12912
+san_Deva	python-re \w	528	6226
+san_Deva	python-regex \w	6226	6226
+sat_Olck	python-re \w	9523	9523
+sat_Olck	python-regex \w	9523	9523
+scn_Latn	python-re \w	8329	8329
+scn_Latn	python-regex \w	8329	8329
+shn_Mymr	python-re \w	1878	17246
+shn_Mymr	python-regex \w	17246	17246
+sin_Sinh	python-re \w	1304	7650
+sin_Sinh	python-regex \w	7650	7650
+slk_Latn	python-re \w	7641	7641
+slk_Latn	python-regex \w	7641	7641
+slv_Latn	python-re \w	8060	8060
+slv_Latn	python-regex \w	8060	8060
+smo_Latn	python-re \w	11657	11657
+smo_Latn	python-regex \w	11657	11657
+sna_Latn	python-re \w	6812	6812
+sna_Latn	python-regex \w	6812	6812
+snd_Arab	python-re \w	9114	9318
+snd_Arab	python-regex \w	9318	9318
+som_Latn	python-re \w	9066	9066
+som_Latn	python-regex \w	9066	9066
+sot_Latn	python-re \w	11165	11165
+sot_Latn	python-regex \w	11165	11165
+spa_Latn	python-re \w	10205	10205
+spa_Latn	python-regex \w	10205	10205
+srd_Latn	python-re \w	9538	9538
+srd_Latn	python-regex \w	9538	9538
+srp_Cyrl	python-re \w	8254	8254
+srp_Cyrl	python-regex \w	8254	8254
+ssw_Latn	python-re \w	6441	6441
+ssw_Latn	python-regex \w	6441	6441
+sun_Latn	python-re \w	7770	7770
+sun_Latn	python-regex \w	7770	7770
+swe_Latn	python-re \w	7907	7907
+swe_Latn	python-regex \w	7907	7907
+swh_Latn	python-re \w	8285	8285
+swh_Latn	python-regex \w	8285	8285
+szl_Latn	python-re \w	7617	7617
+szl_Latn	python-regex \w	7617	7617
+tam_Taml	python-re \w	259	6612
+tam_Taml	python-regex \w	6612	6612
+taq_Latn	python-re \w	8841	8841
+taq_Latn	python-regex \w	8841	8841
+taq_Tfng	python-re \w	10381	10412
+taq_Tfng	python-regex \w	10412	10412
+tat_Cyrl	python-re \w	6979	6979
+tat_Cyrl	python-regex \w	6979	6979
+tel_Telu	python-re \w	571	6557
+tel_Telu	python-regex \w	6557	6557
+tgk_Cyrl	python-re \w	8820	8820
+tgk_Cyrl	python-regex \w	8820	8820
+tgl_Latn	python-re \w	10475	10475
+tgl_Latn	python-regex \w	10475	10475
+tha_Thai	python-re \w	4847	12355
+tha_Thai	python-regex \w	12355	12355
+tir_Ethi	python-re \w	7488	7489
+tir_Ethi	python-regex \w	7489	7489
+tpi_Latn	python-re \w	12680	12680
+tpi_Latn	python-regex \w	12680	12680
+tsn_Latn	python-re \w	11864	11864
+tsn_Latn	python-regex \w	11864	11864
+tso_Latn	python-re \w	10419	10419
+tso_Latn	python-regex \w	10419	10419
+tuk_Latn	python-re \w	7395	7395
+tuk_Latn	python-regex \w	7395	7395
+tum_Latn	python-re \w	9531	9531
+tum_Latn	python-regex \w	9531	9531
+tur_Latn	python-re \w	6640	6640
+tur_Latn	python-regex \w	6640	6640
+twi_Latn	python-re \w	9554	9554
+twi_Latn	python-regex \w	9554	9554
+tzm_Tfng	python-re \w	8691	8691
+tzm_Tfng	python-regex \w	8691	8691
+uig_Arab	python-re \w	6655	6655
+uig_Arab	python-regex \w	6655	6655
+ukr_Cyrl	python-re \w	7560	7560
+ukr_Cyrl	python-regex \w	7560	7560
+umb_Latn	python-re \w	6858	6858
+umb_Latn	python-regex \w	6858	6858
+urd_Arab	python-re \w	10814	10909
+urd_Arab	python-regex \w	10909	10909
+uzn_Latn	python-re \w	6400	6400
+uzn_Latn	python-regex \w	6400	6400
+vec_Latn	python-re \w	9061	9061
+vec_Latn	python-regex \w	9061	9061
+vie_Latn	python-re \w	11936	11936
+vie_Latn	python-regex \w	11936	11936
+war_Latn	python-re \w	10803	10803
+war_Latn	python-regex \w	10803	10803
+wol_Latn	python-re \w	9824	9824
+wol_Latn	python-regex \w	9824	9824
+xho_Latn	python-re \w	6446	6446
+xho_Latn	python-regex \w	6446	6446
+ydd_Hebr	python-re \w	9027	9027
+ydd_Hebr	python-regex \w	9027	9027
+yor_Latn	python-re \w	8305	9714
+yor_Latn	python-regex \w	9714	9714
+yue_Hant	python-re \w	8294	8294
+yue_Hant	python-regex \w	8294	8294
+zho_Hans	python-re \w	9105	9105
+zho_Hans	python-regex \w	9105	9105
+zho_Hant	python-re \w	8525	8525
+zho_Hant	python-regex \w	8525	8525
+zsm_Latn	python-re \w	8003	8003
+zsm_Latn	python-regex \w	8003	8003
+zul_Latn	python-re \w	6598	6598
+zul_Latn	python-regex \w	6598	6598
+ace_Arab	js \w (u flag)	2	7909
+ace_Arab	js [\p{L}\p{N}_] (common idiom)	7908	7909
+ace_Arab	js [\p{L}\p{M}\p{N}_]	7909	7909
+ace_Latn	js \w (u flag)	6552	8011
+ace_Latn	js [\p{L}\p{N}_] (common idiom)	8011	8011
+ace_Latn	js [\p{L}\p{M}\p{N}_]	8011	8011
+acm_Arab	js \w (u flag)	167	7344
+acm_Arab	js [\p{L}\p{N}_] (common idiom)	7188	7344
+acm_Arab	js [\p{L}\p{M}\p{N}_]	7344	7344
+acq_Arab	js \w (u flag)	158	7556
+acq_Arab	js [\p{L}\p{N}_] (common idiom)	7298	7556
+acq_Arab	js [\p{L}\p{M}\p{N}_]	7556	7556
+aeb_Arab	js \w (u flag)	162	7462
+aeb_Arab	js [\p{L}\p{N}_] (common idiom)	7037	7462
+aeb_Arab	js [\p{L}\p{M}\p{N}_]	7462	7462
+afr_Latn	js \w (u flag)	9031	9183
+afr_Latn	js [\p{L}\p{N}_] (common idiom)	9183	9183
+afr_Latn	js [\p{L}\p{M}\p{N}_]	9183	9183
+ajp_Arab	js \w (u flag)	214	7158
+ajp_Arab	js [\p{L}\p{N}_] (common idiom)	7090	7158
+ajp_Arab	js [\p{L}\p{M}\p{N}_]	7158	7158
+aka_Latn	js \w (u flag)	6938	10280
+aka_Latn	js [\p{L}\p{N}_] (common idiom)	10280	10280
+aka_Latn	js [\p{L}\p{M}\p{N}_]	10280	10280
+als_Latn	js \w (u flag)	5788	9713
+als_Latn	js [\p{L}\p{N}_] (common idiom)	9713	9713
+als_Latn	js [\p{L}\p{M}\p{N}_]	9713	9713
+amh_Ethi	js \w (u flag)	150	6691
+amh_Ethi	js [\p{L}\p{N}_] (common idiom)	6691	6691
+amh_Ethi	js [\p{L}\p{M}\p{N}_]	6691	6691
+apc_Arab	js \w (u flag)	224	7059
+apc_Arab	js [\p{L}\p{N}_] (common idiom)	6861	7059
+apc_Arab	js [\p{L}\p{M}\p{N}_]	7059	7059
+arb_Arab	js \w (u flag)	160	7725
+arb_Arab	js [\p{L}\p{N}_] (common idiom)	7310	7725
+arb_Arab	js [\p{L}\p{M}\p{N}_]	7725	7725
+arb_Latn	js \w (u flag)	9860	9864
+arb_Latn	js [\p{L}\p{N}_] (common idiom)	9864	9864
+arb_Latn	js [\p{L}\p{M}\p{N}_]	9864	9864
+ars_Arab	js \w (u flag)	121	7719
+ars_Arab	js [\p{L}\p{N}_] (common idiom)	7300	7719
+ars_Arab	js [\p{L}\p{M}\p{N}_]	7719	7719
+ary_Arab	js \w (u flag)	177	7595
+ary_Arab	js [\p{L}\p{N}_] (common idiom)	7442	7595
+ary_Arab	js [\p{L}\p{M}\p{N}_]	7595	7595
+arz_Arab	js \w (u flag)	149	7661
+arz_Arab	js [\p{L}\p{N}_] (common idiom)	7630	7661
+arz_Arab	js [\p{L}\p{M}\p{N}_]	7661	7661
+asm_Beng	js \w (u flag)	119	7454
+asm_Beng	js [\p{L}\p{N}_] (common idiom)	573	7454
+asm_Beng	js [\p{L}\p{M}\p{N}_]	7454	7454
+ast_Latn	js \w (u flag)	7107	8207
+ast_Latn	js [\p{L}\p{N}_] (common idiom)	8207	8207
+ast_Latn	js [\p{L}\p{M}\p{N}_]	8207	8207
+awa_Deva	js \w (u flag)	158	9750
+awa_Deva	js [\p{L}\p{N}_] (common idiom)	1527	9750
+awa_Deva	js [\p{L}\p{M}\p{N}_]	9750	9750
+ayr_Latn	js \w (u flag)	5190	5959
+ayr_Latn	js [\p{L}\p{N}_] (common idiom)	5959	5959
+ayr_Latn	js [\p{L}\p{M}\p{N}_]	5959	5959
+azb_Arab	js \w (u flag)	64	5226
+azb_Arab	js [\p{L}\p{N}_] (common idiom)	5177	5226
+azb_Arab	js [\p{L}\p{M}\p{N}_]	5226	5226
+azj_Latn	js \w (u flag)	2840	7637
+azj_Latn	js [\p{L}\p{N}_] (common idiom)	7637	7637
+azj_Latn	js [\p{L}\p{M}\p{N}_]	7637	7637
+bak_Cyrl	js \w (u flag)	227	7142
+bak_Cyrl	js [\p{L}\p{N}_] (common idiom)	7142	7142
+bak_Cyrl	js [\p{L}\p{M}\p{N}_]	7142	7142
+bam_Latn	js \w (u flag)	6130	8814
+bam_Latn	js [\p{L}\p{N}_] (common idiom)	8814	8814
+bam_Latn	js [\p{L}\p{M}\p{N}_]	8814	8814
+ban_Latn	js \w (u flag)	7887	8101
+ban_Latn	js [\p{L}\p{N}_] (common idiom)	8101	8101
+ban_Latn	js [\p{L}\p{M}\p{N}_]	8101	8101
+bel_Cyrl	js \w (u flag)	175	8346
+bel_Cyrl	js [\p{L}\p{N}_] (common idiom)	8346	8346
+bel_Cyrl	js [\p{L}\p{M}\p{N}_]	8346	8346
+bem_Latn	js \w (u flag)	8853	8858
+bem_Latn	js [\p{L}\p{N}_] (common idiom)	8858	8858
+bem_Latn	js [\p{L}\p{M}\p{N}_]	8858	8858
+ben_Beng	js \w (u flag)	128	7697
+ben_Beng	js [\p{L}\p{N}_] (common idiom)	617	7697
+ben_Beng	js [\p{L}\p{M}\p{N}_]	7697	7697
+bho_Deva	js \w (u flag)	216	10458
+bho_Deva	js [\p{L}\p{N}_] (common idiom)	1838	10458
+bho_Deva	js [\p{L}\p{M}\p{N}_]	10458	10458
+bjn_Arab	js \w (u flag)	0	7687
+bjn_Arab	js [\p{L}\p{N}_] (common idiom)	7686	7687
+bjn_Arab	js [\p{L}\p{M}\p{N}_]	7687	7687
+bjn_Latn	js \w (u flag)	7553	7557
+bjn_Latn	js [\p{L}\p{N}_] (common idiom)	7557	7557
+bjn_Latn	js [\p{L}\p{M}\p{N}_]	7557	7557
+bod_Tibt	js \w (u flag)	108	14448
+bod_Tibt	js [\p{L}\p{N}_] (common idiom)	4161	14448
+bod_Tibt	js [\p{L}\p{M}\p{N}_]	14448	14448
+bos_Latn	js \w (u flag)	7019	8174
+bos_Latn	js [\p{L}\p{N}_] (common idiom)	8174	8174
+bos_Latn	js [\p{L}\p{M}\p{N}_]	8174	8174
+bug_Latn	js \w (u flag)	6381	7343
+bug_Latn	js [\p{L}\p{N}_] (common idiom)	7343	7343
+bug_Latn	js [\p{L}\p{M}\p{N}_]	7343	7343
+bul_Cyrl	js \w (u flag)	242	8442
+bul_Cyrl	js [\p{L}\p{N}_] (common idiom)	8442	8442
+bul_Cyrl	js [\p{L}\p{M}\p{N}_]	8442	8442
+cat_Latn	js \w (u flag)	8266	9193
+cat_Latn	js [\p{L}\p{N}_] (common idiom)	9193	9193
+cat_Latn	js [\p{L}\p{M}\p{N}_]	9193	9193
+ceb_Latn	js \w (u flag)	10431	10436
+ceb_Latn	js [\p{L}\p{N}_] (common idiom)	10436	10436
+ceb_Latn	js [\p{L}\p{M}\p{N}_]	10436	10436
+ces_Latn	js \w (u flag)	3873	7508
+ces_Latn	js [\p{L}\p{N}_] (common idiom)	7508	7508
+ces_Latn	js [\p{L}\p{M}\p{N}_]	7508	7508
+cjk_Latn	js \w (u flag)	8008	8089
+cjk_Latn	js [\p{L}\p{N}_] (common idiom)	8089	8089
+cjk_Latn	js [\p{L}\p{M}\p{N}_]	8089	8089
+ckb_Arab	js \w (u flag)	92	7760
+ckb_Arab	js [\p{L}\p{N}_] (common idiom)	7760	7760
+ckb_Arab	js [\p{L}\p{M}\p{N}_]	7760	7760
+crh_Latn	js \w (u flag)	3726	7014
+crh_Latn	js [\p{L}\p{N}_] (common idiom)	7014	7014
+crh_Latn	js [\p{L}\p{M}\p{N}_]	7014	7014
+cym_Latn	js \w (u flag)	8722	8926
+cym_Latn	js [\p{L}\p{N}_] (common idiom)	8926	8926
+cym_Latn	js [\p{L}\p{M}\p{N}_]	8926	8926
+dan_Latn	js \w (u flag)	7326	8350
+dan_Latn	js [\p{L}\p{N}_] (common idiom)	8350	8350
+dan_Latn	js [\p{L}\p{M}\p{N}_]	8350	8350
+deu_Latn	js \w (u flag)	7860	8648
+deu_Latn	js [\p{L}\p{N}_] (common idiom)	8648	8648
+deu_Latn	js [\p{L}\p{M}\p{N}_]	8648	8648
+dik_Latn	js \w (u flag)	5761	9792
+dik_Latn	js [\p{L}\p{N}_] (common idiom)	9370	9792
+dik_Latn	js [\p{L}\p{M}\p{N}_]	9792	9792
+dyu_Latn	js \w (u flag)	7384	9582
+dyu_Latn	js [\p{L}\p{N}_] (common idiom)	9582	9582
+dyu_Latn	js [\p{L}\p{M}\p{N}_]	9582	9582
+dzo_Tibt	js \w (u flag)	2	16765
+dzo_Tibt	js [\p{L}\p{N}_] (common idiom)	4477	16765
+dzo_Tibt	js [\p{L}\p{M}\p{N}_]	16765	16765
+ell_Grek	js \w (u flag)	288	9326
+ell_Grek	js [\p{L}\p{N}_] (common idiom)	9326	9326
+ell_Grek	js [\p{L}\p{M}\p{N}_]	9326	9326
+eng_Latn	js \w (u flag)	8432	8438
+eng_Latn	js [\p{L}\p{N}_] (common idiom)	8438	8438
+eng_Latn	js [\p{L}\p{M}\p{N}_]	8438	8438
+epo_Latn	js \w (u flag)	7410	8197
+epo_Latn	js [\p{L}\p{N}_] (common idiom)	8197	8197
+epo_Latn	js [\p{L}\p{M}\p{N}_]	8197	8197
+est_Latn	js \w (u flag)	5339	6526
+est_Latn	js [\p{L}\p{N}_] (common idiom)	6526	6526
+est_Latn	js [\p{L}\p{M}\p{N}_]	6526	6526
+eus_Latn	js \w (u flag)	7407	7413
+eus_Latn	js [\p{L}\p{N}_] (common idiom)	7413	7413
+eus_Latn	js [\p{L}\p{M}\p{N}_]	7413	7413
+ewe_Latn	js \w (u flag)	5604	9044
+ewe_Latn	js [\p{L}\p{N}_] (common idiom)	8977	9044
+ewe_Latn	js [\p{L}\p{M}\p{N}_]	9044	9044
+fao_Latn	js \w (u flag)	4949	8240
+fao_Latn	js [\p{L}\p{N}_] (common idiom)	8240	8240
+fao_Latn	js [\p{L}\p{M}\p{N}_]	8240	8240
+fij_Latn	js \w (u flag)	11829	11832
+fij_Latn	js [\p{L}\p{N}_] (common idiom)	11832	11832
+fij_Latn	js [\p{L}\p{M}\p{N}_]	11832	11832
+fin_Latn	js \w (u flag)	5003	6306
+fin_Latn	js [\p{L}\p{N}_] (common idiom)	6306	6306
+fin_Latn	js [\p{L}\p{M}\p{N}_]	6306	6306
+fon_Latn	js \w (u flag)	3511	12011
+fon_Latn	js [\p{L}\p{N}_] (common idiom)	10825	12011
+fon_Latn	js [\p{L}\p{M}\p{N}_]	12011	12011
+fra_Latn	js \w (u flag)	7754	9422
+fra_Latn	js [\p{L}\p{N}_] (common idiom)	9422	9422
+fra_Latn	js [\p{L}\p{M}\p{N}_]	9422	9422
+fur_Latn	js \w (u flag)	8539	10425
+fur_Latn	js [\p{L}\p{N}_] (common idiom)	10425	10425
+fur_Latn	js [\p{L}\p{M}\p{N}_]	10425	10425
+fuv_Latn	js \w (u flag)	7975	8723
+fuv_Latn	js [\p{L}\p{N}_] (common idiom)	8723	8723
+fuv_Latn	js [\p{L}\p{M}\p{N}_]	8723	8723
+gaz_Latn	js \w (u flag)	7206	7206
+gaz_Latn	js [\p{L}\p{N}_] (common idiom)	7206	7206
+gaz_Latn	js [\p{L}\p{M}\p{N}_]	7206	7206
+gla_Latn	js \w (u flag)	9457	10864
+gla_Latn	js [\p{L}\p{N}_] (common idiom)	10864	10864
+gla_Latn	js [\p{L}\p{M}\p{N}_]	10864	10864
+gle_Latn	js \w (u flag)	6877	9947
+gle_Latn	js [\p{L}\p{N}_] (common idiom)	9947	9947
+gle_Latn	js [\p{L}\p{M}\p{N}_]	9947	9947
+glg_Latn	js \w (u flag)	8095	9248
+glg_Latn	js [\p{L}\p{N}_] (common idiom)	9248	9248
+glg_Latn	js [\p{L}\p{M}\p{N}_]	9248	9248
+grn_Latn	js \w (u flag)	4567	6445
+grn_Latn	js [\p{L}\p{N}_] (common idiom)	6378	6445
+grn_Latn	js [\p{L}\p{M}\p{N}_]	6445	6445
+guj_Gujr	js \w (u flag)	154	8209
+guj_Gujr	js [\p{L}\p{N}_] (common idiom)	687	8209
+guj_Gujr	js [\p{L}\p{M}\p{N}_]	8209	8209
+hat_Latn	js \w (u flag)	7856	9088
+hat_Latn	js [\p{L}\p{N}_] (common idiom)	9088	9088
+hat_Latn	js [\p{L}\p{M}\p{N}_]	9088	9088
+hau_Latn	js \w (u flag)	9563	9799
+hau_Latn	js [\p{L}\p{N}_] (common idiom)	9799	9799
+hau_Latn	js [\p{L}\p{M}\p{N}_]	9799	9799
+heb_Hebr	js \w (u flag)	236	6842
+heb_Hebr	js [\p{L}\p{N}_] (common idiom)	6842	6842
+heb_Hebr	js [\p{L}\p{M}\p{N}_]	6842	6842
+hin_Deva	js \w (u flag)	171	10024
+hin_Deva	js [\p{L}\p{N}_] (common idiom)	1246	10024
+hin_Deva	js [\p{L}\p{M}\p{N}_]	10024	10024
+hne_Deva	js \w (u flag)	220	10026
+hne_Deva	js [\p{L}\p{N}_] (common idiom)	2330	10026
+hne_Deva	js [\p{L}\p{M}\p{N}_]	10026	10026
+hrv_Latn	js \w (u flag)	6712	7863
+hrv_Latn	js [\p{L}\p{N}_] (common idiom)	7863	7863
+hrv_Latn	js [\p{L}\p{M}\p{N}_]	7863	7863
+hun_Latn	js \w (u flag)	3865	7430
+hun_Latn	js [\p{L}\p{N}_] (common idiom)	7430	7430
+hun_Latn	js [\p{L}\p{M}\p{N}_]	7430	7430
+hye_Armn	js \w (u flag)	174	7649
+hye_Armn	js [\p{L}\p{N}_] (common idiom)	7649	7649
+hye_Armn	js [\p{L}\p{M}\p{N}_]	7649	7649
+ibo_Latn	js \w (u flag)	6492	9430
+ibo_Latn	js [\p{L}\p{N}_] (common idiom)	9428	9430
+ibo_Latn	js [\p{L}\p{M}\p{N}_]	9430	9430
+ilo_Latn	js \w (u flag)	10241	10244
+ilo_Latn	js [\p{L}\p{N}_] (common idiom)	10244	10244
+ilo_Latn	js [\p{L}\p{M}\p{N}_]	10244	10244
+ind_Latn	js \w (u flag)	7790	7799
+ind_Latn	js [\p{L}\p{N}_] (common idiom)	7799	7799
+ind_Latn	js [\p{L}\p{M}\p{N}_]	7799	7799
+isl_Latn	js \w (u flag)	3851	8007
+isl_Latn	js [\p{L}\p{N}_] (common idiom)	8007	8007
+isl_Latn	js [\p{L}\p{M}\p{N}_]	8007	8007
+ita_Latn	js \w (u flag)	9003	9314
+ita_Latn	js [\p{L}\p{N}_] (common idiom)	9314	9314
+ita_Latn	js [\p{L}\p{M}\p{N}_]	9314	9314
+jav_Latn	js \w (u flag)	7840	7845
+jav_Latn	js [\p{L}\p{N}_] (common idiom)	7845	7845
+jav_Latn	js [\p{L}\p{M}\p{N}_]	7845	7845
+jpn_Jpan	js \w (u flag)	346	11794
+jpn_Jpan	js [\p{L}\p{N}_] (common idiom)	11794	11794
+jpn_Jpan	js [\p{L}\p{M}\p{N}_]	11794	11794
+kab_Latn	js \w (u flag)	7503	9334
+kab_Latn	js [\p{L}\p{N}_] (common idiom)	9334	9334
+kab_Latn	js [\p{L}\p{M}\p{N}_]	9334	9334
+kac_Latn	js \w (u flag)	14134	14135
+kac_Latn	js [\p{L}\p{N}_] (common idiom)	14135	14135
+kac_Latn	js [\p{L}\p{M}\p{N}_]	14135	14135
+kam_Latn	js \w (u flag)	7065	8088
+kam_Latn	js [\p{L}\p{N}_] (common idiom)	8088	8088
+kam_Latn	js [\p{L}\p{M}\p{N}_]	8088	8088
+kan_Knda	js \w (u flag)	205	6283
+kan_Knda	js [\p{L}\p{N}_] (common idiom)	432	6283
+kan_Knda	js [\p{L}\p{M}\p{N}_]	6283	6283
+kas_Arab	js \w (u flag)	189	8952
+kas_Arab	js [\p{L}\p{N}_] (common idiom)	5343	8952
+kas_Arab	js [\p{L}\p{M}\p{N}_]	8952	8952
+kas_Deva	js \w (u flag)	547	9569
+kas_Deva	js [\p{L}\p{N}_] (common idiom)	1713	9569
+kas_Deva	js [\p{L}\p{M}\p{N}_]	9569	9569
+kat_Geor	js \w (u flag)	251	6863
+kat_Geor	js [\p{L}\p{N}_] (common idiom)	6863	6863
+kat_Geor	js [\p{L}\p{M}\p{N}_]	6863	6863
+kaz_Cyrl	js \w (u flag)	281	6952
+kaz_Cyrl	js [\p{L}\p{N}_] (common idiom)	6952	6952
+kaz_Cyrl	js [\p{L}\p{M}\p{N}_]	6952	6952
+kbp_Latn	js \w (u flag)	3056	10615
+kbp_Latn	js [\p{L}\p{N}_] (common idiom)	10615	10615
+kbp_Latn	js [\p{L}\p{M}\p{N}_]	10615	10615
+kea_Latn	js \w (u flag)	7927	8888
+kea_Latn	js [\p{L}\p{N}_] (common idiom)	8888	8888
+kea_Latn	js [\p{L}\p{M}\p{N}_]	8888	8888
+khk_Cyrl	js \w (u flag)	169	7702
+khk_Cyrl	js [\p{L}\p{N}_] (common idiom)	7702	7702
+khk_Cyrl	js [\p{L}\p{M}\p{N}_]	7702	7702
+khm_Khmr	js \w (u flag)	686	12258
+khm_Khmr	js [\p{L}\p{N}_] (common idiom)	1075	12258
+khm_Khmr	js [\p{L}\p{M}\p{N}_]	12258	12258
+kik_Latn	js \w (u flag)	5039	9433
+kik_Latn	js [\p{L}\p{N}_] (common idiom)	9433	9433
+kik_Latn	js [\p{L}\p{M}\p{N}_]	9433	9433
+kin_Latn	js \w (u flag)	7297	7304
+kin_Latn	js [\p{L}\p{N}_] (common idiom)	7304	7304
+kin_Latn	js [\p{L}\p{M}\p{N}_]	7304	7304
+kir_Cyrl	js \w (u flag)	236	6902
+kir_Cyrl	js [\p{L}\p{N}_] (common idiom)	6902	6902
+kir_Cyrl	js [\p{L}\p{M}\p{N}_]	6902	6902
+kmb_Latn	js \w (u flag)	8948	9038
+kmb_Latn	js [\p{L}\p{N}_] (common idiom)	9038	9038
+kmb_Latn	js [\p{L}\p{M}\p{N}_]	9038	9038
+kmr_Latn	js \w (u flag)	4845	8919
+kmr_Latn	js [\p{L}\p{N}_] (common idiom)	8919	8919
+kmr_Latn	js [\p{L}\p{M}\p{N}_]	8919	8919
+knc_Arab	js \w (u flag)	336	7601
+knc_Arab	js [\p{L}\p{N}_] (common idiom)	816	7601
+knc_Arab	js [\p{L}\p{M}\p{N}_]	7601	7601
+knc_Latn	js \w (u flag)	6816	9711
+knc_Latn	js [\p{L}\p{N}_] (common idiom)	9711	9711
+knc_Latn	js [\p{L}\p{M}\p{N}_]	9711	9711
+kon_Latn	js \w (u flag)	10633	10700
+kon_Latn	js [\p{L}\p{N}_] (common idiom)	10700	10700
+kon_Latn	js [\p{L}\p{M}\p{N}_]	10700	10700
+kor_Hang	js \w (u flag)	429	6390
+kor_Hang	js [\p{L}\p{N}_] (common idiom)	6390	6390
+kor_Hang	js [\p{L}\p{M}\p{N}_]	6390	6390
+lao_Laoo	js \w (u flag)	740	11213
+lao_Laoo	js [\p{L}\p{N}_] (common idiom)	4008	11213
+lao_Laoo	js [\p{L}\p{M}\p{N}_]	11213	11213
+lij_Latn	js \w (u flag)	7875	9725
+lij_Latn	js [\p{L}\p{N}_] (common idiom)	9725	9725
+lij_Latn	js [\p{L}\p{M}\p{N}_]	9725	9725
+lim_Latn	js \w (u flag)	8330	8966
+lim_Latn	js [\p{L}\p{N}_] (common idiom)	8966	8966
+lim_Latn	js [\p{L}\p{M}\p{N}_]	8966	8966
+lin_Latn	js \w (u flag)	9291	9351
+lin_Latn	js [\p{L}\p{N}_] (common idiom)	9351	9351
+lin_Latn	js [\p{L}\p{M}\p{N}_]	9351	9351
+lit_Latn	js \w (u flag)	4312	6832
+lit_Latn	js [\p{L}\p{N}_] (common idiom)	6832	6832
+lit_Latn	js [\p{L}\p{M}\p{N}_]	6832	6832
+lmo_Latn	js \w (u flag)	10038	10990
+lmo_Latn	js [\p{L}\p{N}_] (common idiom)	10990	10990
+lmo_Latn	js [\p{L}\p{M}\p{N}_]	10990	10990
+ltg_Latn	js \w (u flag)	4545	7048
+ltg_Latn	js [\p{L}\p{N}_] (common idiom)	7048	7048
+ltg_Latn	js [\p{L}\p{M}\p{N}_]	7048	7048
+ltz_Latn	js \w (u flag)	7045	8357
+ltz_Latn	js [\p{L}\p{N}_] (common idiom)	8357	8357
+ltz_Latn	js [\p{L}\p{M}\p{N}_]	8357	8357
+lua_Latn	js \w (u flag)	8800	8808
+lua_Latn	js [\p{L}\p{N}_] (common idiom)	8808	8808
+lua_Latn	js [\p{L}\p{M}\p{N}_]	8808	8808
+lug_Latn	js \w (u flag)	6630	6635
+lug_Latn	js [\p{L}\p{N}_] (common idiom)	6635	6635
+lug_Latn	js [\p{L}\p{M}\p{N}_]	6635	6635
+luo_Latn	js \w (u flag)	9434	9436
+luo_Latn	js [\p{L}\p{N}_] (common idiom)	9436	9436
+luo_Latn	js [\p{L}\p{M}\p{N}_]	9436	9436
+lus_Latn	js \w (u flag)	10473	10622
+lus_Latn	js [\p{L}\p{N}_] (common idiom)	10622	10622
+lus_Latn	js [\p{L}\p{M}\p{N}_]	10622	10622
+lvs_Latn	js \w (u flag)	3650	7286
+lvs_Latn	js [\p{L}\p{N}_] (common idiom)	7286	7286
+lvs_Latn	js [\p{L}\p{M}\p{N}_]	7286	7286
+mag_Deva	js \w (u flag)	159	9780
+mag_Deva	js [\p{L}\p{N}_] (common idiom)	1912	9780
+mag_Deva	js [\p{L}\p{M}\p{N}_]	9780	9780
+mai_Deva	js \w (u flag)	209	9513
+mai_Deva	js [\p{L}\p{N}_] (common idiom)	1785	9513
+mai_Deva	js [\p{L}\p{M}\p{N}_]	9513	9513
+mal_Mlym	js \w (u flag)	186	5769
+mal_Mlym	js [\p{L}\p{N}_] (common idiom)	321	5769
+mal_Mlym	js [\p{L}\p{M}\p{N}_]	5769	5769
+mar_Deva	js \w (u flag)	172	7493
+mar_Deva	js [\p{L}\p{N}_] (common idiom)	460	7493
+mar_Deva	js [\p{L}\p{M}\p{N}_]	7493	7493
+min_Arab	js \w (u flag)	0	7998
+min_Arab	js [\p{L}\p{N}_] (common idiom)	7997	7998
+min_Arab	js [\p{L}\p{M}\p{N}_]	7998	7998
+min_Latn	js \w (u flag)	8014	8019
+min_Latn	js [\p{L}\p{N}_] (common idiom)	8019	8019
+min_Latn	js [\p{L}\p{M}\p{N}_]	8019	8019
+mkd_Cyrl	js \w (u flag)	214	8523
+mkd_Cyrl	js [\p{L}\p{N}_] (common idiom)	8523	8523
+mkd_Cyrl	js [\p{L}\p{M}\p{N}_]	8523	8523
+mlt_Latn	js \w (u flag)	7296	9111
+mlt_Latn	js [\p{L}\p{N}_] (common idiom)	9111	9111
+mlt_Latn	js [\p{L}\p{M}\p{N}_]	9111	9111
+mni_Beng	js \w (u flag)	148	7558
+mni_Beng	js [\p{L}\p{N}_] (common idiom)	316	7558
+mni_Beng	js [\p{L}\p{M}\p{N}_]	7558	7558
+mos_Latn	js \w (u flag)	6590	9973
+mos_Latn	js [\p{L}\p{N}_] (common idiom)	9973	9973
+mos_Latn	js [\p{L}\p{M}\p{N}_]	9973	9973
+mri_Latn	js \w (u flag)	9275	11880
+mri_Latn	js [\p{L}\p{N}_] (common idiom)	11880	11880
+mri_Latn	js [\p{L}\p{M}\p{N}_]	11880	11880
+mya_Mymr	js \w (u flag)	153	13734
+mya_Mymr	js [\p{L}\p{N}_] (common idiom)	1116	13734
+mya_Mymr	js [\p{L}\p{M}\p{N}_]	13734	13734
+nld_Latn	js \w (u flag)	9028	9110
+nld_Latn	js [\p{L}\p{N}_] (common idiom)	9110	9110
+nld_Latn	js [\p{L}\p{M}\p{N}_]	9110	9110
+nno_Latn	js \w (u flag)	7594	8518
+nno_Latn	js [\p{L}\p{N}_] (common idiom)	8518	8518
+nno_Latn	js [\p{L}\p{M}\p{N}_]	8518	8518
+nob_Latn	js \w (u flag)	7426	8379
+nob_Latn	js [\p{L}\p{N}_] (common idiom)	8379	8379
+nob_Latn	js [\p{L}\p{M}\p{N}_]	8379	8379
+npi_Deva	js \w (u flag)	279	7364
+npi_Deva	js [\p{L}\p{N}_] (common idiom)	837	7364
+npi_Deva	js [\p{L}\p{M}\p{N}_]	7364	7364
+nso_Latn	js \w (u flag)	9798	11114
+nso_Latn	js [\p{L}\p{N}_] (common idiom)	11114	11114
+nso_Latn	js [\p{L}\p{M}\p{N}_]	11114	11114
+nus_Latn	js \w (u flag)	3233	11373
+nus_Latn	js [\p{L}\p{N}_] (common idiom)	8678	11373
+nus_Latn	js [\p{L}\p{M}\p{N}_]	11373	11373
+nya_Latn	js \w (u flag)	7656	7660
+nya_Latn	js [\p{L}\p{N}_] (common idiom)	7660	7660
+nya_Latn	js [\p{L}\p{M}\p{N}_]	7660	7660
+oci_Latn	js \w (u flag)	7581	8996
+oci_Latn	js [\p{L}\p{N}_] (common idiom)	8996	8996
+oci_Latn	js [\p{L}\p{M}\p{N}_]	8996	8996
+ory_Orya	js \w (u flag)	220	7612
+ory_Orya	js [\p{L}\p{N}_] (common idiom)	642	7612
+ory_Orya	js [\p{L}\p{M}\p{N}_]	7612	7612
+pag_Latn	js \w (u flag)	8974	8979
+pag_Latn	js [\p{L}\p{N}_] (common idiom)	8979	8979
+pag_Latn	js [\p{L}\p{M}\p{N}_]	8979	8979
+pan_Guru	js \w (u flag)	187	10155
+pan_Guru	js [\p{L}\p{N}_] (common idiom)	1049	10155
+pan_Guru	js [\p{L}\p{M}\p{N}_]	10155	10155
+pap_Latn	js \w (u flag)	8825	9952
+pap_Latn	js [\p{L}\p{N}_] (common idiom)	9952	9952
+pap_Latn	js [\p{L}\p{M}\p{N}_]	9952	9952
+pbt_Arab	js \w (u flag)	441	10436
+pbt_Arab	js [\p{L}\p{N}_] (common idiom)	10427	10436
+pbt_Arab	js [\p{L}\p{M}\p{N}_]	10436	10436
+pes_Arab	js \w (u flag)	264	8722
+pes_Arab	js [\p{L}\p{N}_] (common idiom)	8692	8722
+pes_Arab	js [\p{L}\p{M}\p{N}_]	8722	8722
+plt_Latn	js \w (u flag)	8180	8266
+plt_Latn	js [\p{L}\p{N}_] (common idiom)	8266	8266
+plt_Latn	js [\p{L}\p{M}\p{N}_]	8266	8266
+pol_Latn	js \w (u flag)	5091	7680
+pol_Latn	js [\p{L}\p{N}_] (common idiom)	7680	7680
+pol_Latn	js [\p{L}\p{M}\p{N}_]	7680	7680
+por_Latn	js \w (u flag)	7926	9201
+por_Latn	js [\p{L}\p{N}_] (common idiom)	9201	9201
+por_Latn	js [\p{L}\p{M}\p{N}_]	9201	9201
+prs_Arab	js \w (u flag)	204	9302
+prs_Arab	js [\p{L}\p{N}_] (common idiom)	9255	9302
+prs_Arab	js [\p{L}\p{M}\p{N}_]	9302	9302
+quy_Latn	js \w (u flag)	6004	6315
+quy_Latn	js [\p{L}\p{N}_] (common idiom)	6315	6315
+quy_Latn	js [\p{L}\p{M}\p{N}_]	6315	6315
+ron_Latn	js \w (u flag)	7010	9551
+ron_Latn	js [\p{L}\p{N}_] (common idiom)	9551	9551
+ron_Latn	js [\p{L}\p{M}\p{N}_]	9551	9551
+run_Latn	js \w (u flag)	7442	7459
+run_Latn	js [\p{L}\p{N}_] (common idiom)	7459	7459
+run_Latn	js [\p{L}\p{M}\p{N}_]	7459	7459
+rus_Cyrl	js \w (u flag)	247	7863
+rus_Cyrl	js [\p{L}\p{N}_] (common idiom)	7863	7863
+rus_Cyrl	js [\p{L}\p{M}\p{N}_]	7863	7863
+sag_Latn	js \w (u flag)	10403	12912
+sag_Latn	js [\p{L}\p{N}_] (common idiom)	12912	12912
+sag_Latn	js [\p{L}\p{M}\p{N}_]	12912	12912
+san_Deva	js \w (u flag)	170	6226
+san_Deva	js [\p{L}\p{N}_] (common idiom)	528	6226
+san_Deva	js [\p{L}\p{M}\p{N}_]	6226	6226
+sat_Olck	js \w (u flag)	39	9523
+sat_Olck	js [\p{L}\p{N}_] (common idiom)	9523	9523
+sat_Olck	js [\p{L}\p{M}\p{N}_]	9523	9523
+scn_Latn	js \w (u flag)	6447	8329
+scn_Latn	js [\p{L}\p{N}_] (common idiom)	8329	8329
+scn_Latn	js [\p{L}\p{M}\p{N}_]	8329	8329
+shn_Mymr	js \w (u flag)	953	17246
+shn_Mymr	js [\p{L}\p{N}_] (common idiom)	1878	17246
+shn_Mymr	js [\p{L}\p{M}\p{N}_]	17246	17246
+sin_Sinh	js \w (u flag)	188	7650
+sin_Sinh	js [\p{L}\p{N}_] (common idiom)	1304	7650
+sin_Sinh	js [\p{L}\p{M}\p{N}_]	7650	7650
+slk_Latn	js \w (u flag)	4355	7641
+slk_Latn	js [\p{L}\p{N}_] (common idiom)	7641	7641
+slk_Latn	js [\p{L}\p{M}\p{N}_]	7641	7641
+slv_Latn	js \w (u flag)	7032	8060
+slv_Latn	js [\p{L}\p{N}_] (common idiom)	8060	8060
+slv_Latn	js [\p{L}\p{M}\p{N}_]	8060	8060
+smo_Latn	js \w (u flag)	11323	11657
+smo_Latn	js [\p{L}\p{N}_] (common idiom)	11657	11657
+smo_Latn	js [\p{L}\p{M}\p{N}_]	11657	11657
+sna_Latn	js \w (u flag)	6808	6812
+sna_Latn	js [\p{L}\p{N}_] (common idiom)	6812	6812
+sna_Latn	js [\p{L}\p{M}\p{N}_]	6812	6812
+snd_Arab	js \w (u flag)	221	9318
+snd_Arab	js [\p{L}\p{N}_] (common idiom)	9114	9318
+snd_Arab	js [\p{L}\p{M}\p{N}_]	9318	9318
+som_Latn	js \w (u flag)	9063	9066
+som_Latn	js [\p{L}\p{N}_] (common idiom)	9066	9066
+som_Latn	js [\p{L}\p{M}\p{N}_]	9066	9066
+sot_Latn	js \w (u flag)	11159	11165
+sot_Latn	js [\p{L}\p{N}_] (common idiom)	11165	11165
+sot_Latn	js [\p{L}\p{M}\p{N}_]	11165	11165
+spa_Latn	js \w (u flag)	9109	10205
+spa_Latn	js [\p{L}\p{N}_] (common idiom)	10205	10205
+spa_Latn	js [\p{L}\p{M}\p{N}_]	10205	10205
+srd_Latn	js \w (u flag)	8812	9538
+srd_Latn	js [\p{L}\p{N}_] (common idiom)	9538	9538
+srd_Latn	js [\p{L}\p{M}\p{N}_]	9538	9538
+srp_Cyrl	js \w (u flag)	207	8254
+srp_Cyrl	js [\p{L}\p{N}_] (common idiom)	8254	8254
+srp_Cyrl	js [\p{L}\p{M}\p{N}_]	8254	8254
+ssw_Latn	js \w (u flag)	6440	6441
+ssw_Latn	js [\p{L}\p{N}_] (common idiom)	6441	6441
+ssw_Latn	js [\p{L}\p{M}\p{N}_]	6441	6441
+sun_Latn	js \w (u flag)	7297	7770
+sun_Latn	js [\p{L}\p{N}_] (common idiom)	7770	7770
+sun_Latn	js [\p{L}\p{M}\p{N}_]	7770	7770
+swe_Latn	js \w (u flag)	6160	7907
+swe_Latn	js [\p{L}\p{N}_] (common idiom)	7907	7907
+swe_Latn	js [\p{L}\p{M}\p{N}_]	7907	7907
+swh_Latn	js \w (u flag)	8285	8285
+swh_Latn	js [\p{L}\p{N}_] (common idiom)	8285	8285
+swh_Latn	js [\p{L}\p{M}\p{N}_]	8285	8285
+szl_Latn	js \w (u flag)	5135	7617
+szl_Latn	js [\p{L}\p{N}_] (common idiom)	7617	7617
+szl_Latn	js [\p{L}\p{M}\p{N}_]	7617	7617
+tam_Taml	js \w (u flag)	202	6612
+tam_Taml	js [\p{L}\p{N}_] (common idiom)	259	6612
+tam_Taml	js [\p{L}\p{M}\p{N}_]	6612	6612
+taq_Latn	js \w (u flag)	5750	8841
+taq_Latn	js [\p{L}\p{N}_] (common idiom)	8841	8841
+taq_Latn	js [\p{L}\p{M}\p{N}_]	8841	8841
+taq_Tfng	js \w (u flag)	290	10412
+taq_Tfng	js [\p{L}\p{N}_] (common idiom)	10381	10412
+taq_Tfng	js [\p{L}\p{M}\p{N}_]	10412	10412
+tat_Cyrl	js \w (u flag)	215	6979
+tat_Cyrl	js [\p{L}\p{N}_] (common idiom)	6979	6979
+tat_Cyrl	js [\p{L}\p{M}\p{N}_]	6979	6979
+tel_Telu	js \w (u flag)	297	6557
+tel_Telu	js [\p{L}\p{N}_] (common idiom)	571	6557
+tel_Telu	js [\p{L}\p{M}\p{N}_]	6557	6557
+tgk_Cyrl	js \w (u flag)	266	8820
+tgk_Cyrl	js [\p{L}\p{N}_] (common idiom)	8820	8820
+tgk_Cyrl	js [\p{L}\p{M}\p{N}_]	8820	8820
+tgl_Latn	js \w (u flag)	10468	10475
+tgl_Latn	js [\p{L}\p{N}_] (common idiom)	10475	10475
+tgl_Latn	js [\p{L}\p{M}\p{N}_]	10475	10475
+tha_Thai	js \w (u flag)	391	12355
+tha_Thai	js [\p{L}\p{N}_] (common idiom)	4847	12355
+tha_Thai	js [\p{L}\p{M}\p{N}_]	12355	12355
+tir_Ethi	js \w (u flag)	170	7489
+tir_Ethi	js [\p{L}\p{N}_] (common idiom)	7488	7489
+tir_Ethi	js [\p{L}\p{M}\p{N}_]	7489	7489
+tpi_Latn	js \w (u flag)	12676	12680
+tpi_Latn	js [\p{L}\p{N}_] (common idiom)	12680	12680
+tpi_Latn	js [\p{L}\p{M}\p{N}_]	12680	12680
+tsn_Latn	js \w (u flag)	11855	11864
+tsn_Latn	js [\p{L}\p{N}_] (common idiom)	11864	11864
+tsn_Latn	js [\p{L}\p{M}\p{N}_]	11864	11864
+tso_Latn	js \w (u flag)	10413	10419
+tso_Latn	js [\p{L}\p{N}_] (common idiom)	10419	10419
+tso_Latn	js [\p{L}\p{M}\p{N}_]	10419	10419
+tuk_Latn	js \w (u flag)	3564	7395
+tuk_Latn	js [\p{L}\p{N}_] (common idiom)	7395	7395
+tuk_Latn	js [\p{L}\p{M}\p{N}_]	7395	7395
+tum_Latn	js \w (u flag)	8590	9531
+tum_Latn	js [\p{L}\p{N}_] (common idiom)	9531	9531
+tum_Latn	js [\p{L}\p{M}\p{N}_]	9531	9531
+tur_Latn	js \w (u flag)	3743	6640
+tur_Latn	js [\p{L}\p{N}_] (common idiom)	6640	6640
+tur_Latn	js [\p{L}\p{M}\p{N}_]	6640	6640
+twi_Latn	js \w (u flag)	6811	9554
+twi_Latn	js [\p{L}\p{N}_] (common idiom)	9554	9554
+twi_Latn	js [\p{L}\p{M}\p{N}_]	9554	9554
+tzm_Tfng	js \w (u flag)	168	8691
+tzm_Tfng	js [\p{L}\p{N}_] (common idiom)	8691	8691
+tzm_Tfng	js [\p{L}\p{M}\p{N}_]	8691	8691
+uig_Arab	js \w (u flag)	214	6655
+uig_Arab	js [\p{L}\p{N}_] (common idiom)	6655	6655
+uig_Arab	js [\p{L}\p{M}\p{N}_]	6655	6655
+ukr_Cyrl	js \w (u flag)	170	7560
+ukr_Cyrl	js [\p{L}\p{N}_] (common idiom)	7560	7560
+ukr_Cyrl	js [\p{L}\p{M}\p{N}_]	7560	7560
+umb_Latn	js \w (u flag)	6288	6858
+umb_Latn	js [\p{L}\p{N}_] (common idiom)	6858	6858
+umb_Latn	js [\p{L}\p{M}\p{N}_]	6858	6858
+urd_Arab	js \w (u flag)	159	10909
+urd_Arab	js [\p{L}\p{N}_] (common idiom)	10814	10909
+urd_Arab	js [\p{L}\p{M}\p{N}_]	10909	10909
+uzn_Latn	js \w (u flag)	6394	6400
+uzn_Latn	js [\p{L}\p{N}_] (common idiom)	6400	6400
+uzn_Latn	js [\p{L}\p{M}\p{N}_]	6400	6400
+vec_Latn	js \w (u flag)	7343	9061
+vec_Latn	js [\p{L}\p{N}_] (common idiom)	9061	9061
+vec_Latn	js [\p{L}\p{M}\p{N}_]	9061	9061
+vie_Latn	js \w (u flag)	2278	11936
+vie_Latn	js [\p{L}\p{N}_] (common idiom)	11936	11936
+vie_Latn	js [\p{L}\p{M}\p{N}_]	11936	11936
+war_Latn	js \w (u flag)	10800	10803
+war_Latn	js [\p{L}\p{N}_] (common idiom)	10803	10803
+war_Latn	js [\p{L}\p{M}\p{N}_]	10803	10803
+wol_Latn	js \w (u flag)	8135	9824
+wol_Latn	js [\p{L}\p{N}_] (common idiom)	9824	9824
+wol_Latn	js [\p{L}\p{M}\p{N}_]	9824	9824
+xho_Latn	js \w (u flag)	6444	6446
+xho_Latn	js [\p{L}\p{N}_] (common idiom)	6446	6446
+xho_Latn	js [\p{L}\p{M}\p{N}_]	6446	6446
+ydd_Hebr	js \w (u flag)	238	9027
+ydd_Hebr	js [\p{L}\p{N}_] (common idiom)	9027	9027
+ydd_Hebr	js [\p{L}\p{M}\p{N}_]	9027	9027
+yor_Latn	js \w (u flag)	3301	9714
+yor_Latn	js [\p{L}\p{N}_] (common idiom)	8305	9714
+yor_Latn	js [\p{L}\p{M}\p{N}_]	9714	9714
+yue_Hant	js \w (u flag)	303	8294
+yue_Hant	js [\p{L}\p{N}_] (common idiom)	8294	8294
+yue_Hant	js [\p{L}\p{M}\p{N}_]	8294	8294
+zho_Hans	js \w (u flag)	391	9105
+zho_Hans	js [\p{L}\p{N}_] (common idiom)	9105	9105
+zho_Hans	js [\p{L}\p{M}\p{N}_]	9105	9105
+zho_Hant	js \w (u flag)	271	8525
+zho_Hant	js [\p{L}\p{N}_] (common idiom)	8525	8525
+zho_Hant	js [\p{L}\p{M}\p{N}_]	8525	8525
+zsm_Latn	js \w (u flag)	7997	8003
+zsm_Latn	js [\p{L}\p{N}_] (common idiom)	8003	8003
+zsm_Latn	js [\p{L}\p{M}\p{N}_]	8003	8003
+zul_Latn	js \w (u flag)	6592	6598
+zul_Latn	js [\p{L}\p{N}_] (common idiom)	6598	6598
+zul_Latn	js [\p{L}\p{M}\p{N}_]	6598	6598
+ace_Arab	go \w	2	7909
+ace_Arab	go [\pL\pN_] (common idiom)	7908	7909
+ace_Arab	go [\pL\pM\pN_]	7909	7909
+ace_Latn	go \w	6552	8011
+ace_Latn	go [\pL\pN_] (common idiom)	8011	8011
+ace_Latn	go [\pL\pM\pN_]	8011	8011
+acm_Arab	go \w	167	7344
+acm_Arab	go [\pL\pN_] (common idiom)	7188	7344
+acm_Arab	go [\pL\pM\pN_]	7344	7344
+acq_Arab	go \w	158	7556
+acq_Arab	go [\pL\pN_] (common idiom)	7298	7556
+acq_Arab	go [\pL\pM\pN_]	7556	7556
+aeb_Arab	go \w	162	7462
+aeb_Arab	go [\pL\pN_] (common idiom)	7037	7462
+aeb_Arab	go [\pL\pM\pN_]	7462	7462
+afr_Latn	go \w	9031	9183
+afr_Latn	go [\pL\pN_] (common idiom)	9183	9183
+afr_Latn	go [\pL\pM\pN_]	9183	9183
+ajp_Arab	go \w	214	7158
+ajp_Arab	go [\pL\pN_] (common idiom)	7090	7158
+ajp_Arab	go [\pL\pM\pN_]	7158	7158
+aka_Latn	go \w	6938	10280
+aka_Latn	go [\pL\pN_] (common idiom)	10280	10280
+aka_Latn	go [\pL\pM\pN_]	10280	10280
+als_Latn	go \w	5788	9713
+als_Latn	go [\pL\pN_] (common idiom)	9713	9713
+als_Latn	go [\pL\pM\pN_]	9713	9713
+amh_Ethi	go \w	150	6691
+amh_Ethi	go [\pL\pN_] (common idiom)	6691	6691
+amh_Ethi	go [\pL\pM\pN_]	6691	6691
+apc_Arab	go \w	224	7059
+apc_Arab	go [\pL\pN_] (common idiom)	6861	7059
+apc_Arab	go [\pL\pM\pN_]	7059	7059
+arb_Arab	go \w	160	7725
+arb_Arab	go [\pL\pN_] (common idiom)	7310	7725
+arb_Arab	go [\pL\pM\pN_]	7725	7725
+arb_Latn	go \w	9860	9864
+arb_Latn	go [\pL\pN_] (common idiom)	9864	9864
+arb_Latn	go [\pL\pM\pN_]	9864	9864
+ars_Arab	go \w	121	7719
+ars_Arab	go [\pL\pN_] (common idiom)	7300	7719
+ars_Arab	go [\pL\pM\pN_]	7719	7719
+ary_Arab	go \w	177	7595
+ary_Arab	go [\pL\pN_] (common idiom)	7442	7595
+ary_Arab	go [\pL\pM\pN_]	7595	7595
+arz_Arab	go \w	149	7661
+arz_Arab	go [\pL\pN_] (common idiom)	7630	7661
+arz_Arab	go [\pL\pM\pN_]	7661	7661
+asm_Beng	go \w	119	7454
+asm_Beng	go [\pL\pN_] (common idiom)	573	7454
+asm_Beng	go [\pL\pM\pN_]	7454	7454
+ast_Latn	go \w	7107	8207
+ast_Latn	go [\pL\pN_] (common idiom)	8207	8207
+ast_Latn	go [\pL\pM\pN_]	8207	8207
+awa_Deva	go \w	158	9750
+awa_Deva	go [\pL\pN_] (common idiom)	1527	9750
+awa_Deva	go [\pL\pM\pN_]	9750	9750
+ayr_Latn	go \w	5190	5959
+ayr_Latn	go [\pL\pN_] (common idiom)	5959	5959
+ayr_Latn	go [\pL\pM\pN_]	5959	5959
+azb_Arab	go \w	64	5226
+azb_Arab	go [\pL\pN_] (common idiom)	5177	5226
+azb_Arab	go [\pL\pM\pN_]	5226	5226
+azj_Latn	go \w	2840	7637
+azj_Latn	go [\pL\pN_] (common idiom)	7637	7637
+azj_Latn	go [\pL\pM\pN_]	7637	7637
+bak_Cyrl	go \w	227	7142
+bak_Cyrl	go [\pL\pN_] (common idiom)	7142	7142
+bak_Cyrl	go [\pL\pM\pN_]	7142	7142
+bam_Latn	go \w	6130	8814
+bam_Latn	go [\pL\pN_] (common idiom)	8814	8814
+bam_Latn	go [\pL\pM\pN_]	8814	8814
+ban_Latn	go \w	7887	8101
+ban_Latn	go [\pL\pN_] (common idiom)	8101	8101
+ban_Latn	go [\pL\pM\pN_]	8101	8101
+bel_Cyrl	go \w	175	8346
+bel_Cyrl	go [\pL\pN_] (common idiom)	8346	8346
+bel_Cyrl	go [\pL\pM\pN_]	8346	8346
+bem_Latn	go \w	8853	8858
+bem_Latn	go [\pL\pN_] (common idiom)	8858	8858
+bem_Latn	go [\pL\pM\pN_]	8858	8858
+ben_Beng	go \w	128	7697
+ben_Beng	go [\pL\pN_] (common idiom)	617	7697
+ben_Beng	go [\pL\pM\pN_]	7697	7697
+bho_Deva	go \w	216	10458
+bho_Deva	go [\pL\pN_] (common idiom)	1838	10458
+bho_Deva	go [\pL\pM\pN_]	10458	10458
+bjn_Arab	go \w	0	7687
+bjn_Arab	go [\pL\pN_] (common idiom)	7686	7687
+bjn_Arab	go [\pL\pM\pN_]	7687	7687
+bjn_Latn	go \w	7553	7557
+bjn_Latn	go [\pL\pN_] (common idiom)	7557	7557
+bjn_Latn	go [\pL\pM\pN_]	7557	7557
+bod_Tibt	go \w	108	14448
+bod_Tibt	go [\pL\pN_] (common idiom)	4161	14448
+bod_Tibt	go [\pL\pM\pN_]	14448	14448
+bos_Latn	go \w	7019	8174
+bos_Latn	go [\pL\pN_] (common idiom)	8174	8174
+bos_Latn	go [\pL\pM\pN_]	8174	8174
+bug_Latn	go \w	6381	7343
+bug_Latn	go [\pL\pN_] (common idiom)	7343	7343
+bug_Latn	go [\pL\pM\pN_]	7343	7343
+bul_Cyrl	go \w	242	8442
+bul_Cyrl	go [\pL\pN_] (common idiom)	8442	8442
+bul_Cyrl	go [\pL\pM\pN_]	8442	8442
+cat_Latn	go \w	8266	9193
+cat_Latn	go [\pL\pN_] (common idiom)	9193	9193
+cat_Latn	go [\pL\pM\pN_]	9193	9193
+ceb_Latn	go \w	10431	10436
+ceb_Latn	go [\pL\pN_] (common idiom)	10436	10436
+ceb_Latn	go [\pL\pM\pN_]	10436	10436
+ces_Latn	go \w	3873	7508
+ces_Latn	go [\pL\pN_] (common idiom)	7508	7508
+ces_Latn	go [\pL\pM\pN_]	7508	7508
+cjk_Latn	go \w	8008	8089
+cjk_Latn	go [\pL\pN_] (common idiom)	8089	8089
+cjk_Latn	go [\pL\pM\pN_]	8089	8089
+ckb_Arab	go \w	92	7760
+ckb_Arab	go [\pL\pN_] (common idiom)	7760	7760
+ckb_Arab	go [\pL\pM\pN_]	7760	7760
+crh_Latn	go \w	3726	7014
+crh_Latn	go [\pL\pN_] (common idiom)	7014	7014
+crh_Latn	go [\pL\pM\pN_]	7014	7014
+cym_Latn	go \w	8722	8926
+cym_Latn	go [\pL\pN_] (common idiom)	8926	8926
+cym_Latn	go [\pL\pM\pN_]	8926	8926
+dan_Latn	go \w	7326	8350
+dan_Latn	go [\pL\pN_] (common idiom)	8350	8350
+dan_Latn	go [\pL\pM\pN_]	8350	8350
+deu_Latn	go \w	7860	8648
+deu_Latn	go [\pL\pN_] (common idiom)	8648	8648
+deu_Latn	go [\pL\pM\pN_]	8648	8648
+dik_Latn	go \w	5761	9792
+dik_Latn	go [\pL\pN_] (common idiom)	9370	9792
+dik_Latn	go [\pL\pM\pN_]	9792	9792
+dyu_Latn	go \w	7384	9582
+dyu_Latn	go [\pL\pN_] (common idiom)	9582	9582
+dyu_Latn	go [\pL\pM\pN_]	9582	9582
+dzo_Tibt	go \w	2	16765
+dzo_Tibt	go [\pL\pN_] (common idiom)	4477	16765
+dzo_Tibt	go [\pL\pM\pN_]	16765	16765
+ell_Grek	go \w	288	9326
+ell_Grek	go [\pL\pN_] (common idiom)	9326	9326
+ell_Grek	go [\pL\pM\pN_]	9326	9326
+eng_Latn	go \w	8432	8438
+eng_Latn	go [\pL\pN_] (common idiom)	8438	8438
+eng_Latn	go [\pL\pM\pN_]	8438	8438
+epo_Latn	go \w	7410	8197
+epo_Latn	go [\pL\pN_] (common idiom)	8197	8197
+epo_Latn	go [\pL\pM\pN_]	8197	8197
+est_Latn	go \w	5339	6526
+est_Latn	go [\pL\pN_] (common idiom)	6526	6526
+est_Latn	go [\pL\pM\pN_]	6526	6526
+eus_Latn	go \w	7407	7413
+eus_Latn	go [\pL\pN_] (common idiom)	7413	7413
+eus_Latn	go [\pL\pM\pN_]	7413	7413
+ewe_Latn	go \w	5604	9044
+ewe_Latn	go [\pL\pN_] (common idiom)	8977	9044
+ewe_Latn	go [\pL\pM\pN_]	9044	9044
+fao_Latn	go \w	4949	8240
+fao_Latn	go [\pL\pN_] (common idiom)	8240	8240
+fao_Latn	go [\pL\pM\pN_]	8240	8240
+fij_Latn	go \w	11829	11832
+fij_Latn	go [\pL\pN_] (common idiom)	11832	11832
+fij_Latn	go [\pL\pM\pN_]	11832	11832
+fin_Latn	go \w	5003	6306
+fin_Latn	go [\pL\pN_] (common idiom)	6306	6306
+fin_Latn	go [\pL\pM\pN_]	6306	6306
+fon_Latn	go \w	3511	12011
+fon_Latn	go [\pL\pN_] (common idiom)	10825	12011
+fon_Latn	go [\pL\pM\pN_]	12011	12011
+fra_Latn	go \w	7754	9422
+fra_Latn	go [\pL\pN_] (common idiom)	9422	9422
+fra_Latn	go [\pL\pM\pN_]	9422	9422
+fur_Latn	go \w	8539	10425
+fur_Latn	go [\pL\pN_] (common idiom)	10425	10425
+fur_Latn	go [\pL\pM\pN_]	10425	10425
+fuv_Latn	go \w	7975	8723
+fuv_Latn	go [\pL\pN_] (common idiom)	8723	8723
+fuv_Latn	go [\pL\pM\pN_]	8723	8723
+gaz_Latn	go \w	7206	7206
+gaz_Latn	go [\pL\pN_] (common idiom)	7206	7206
+gaz_Latn	go [\pL\pM\pN_]	7206	7206
+gla_Latn	go \w	9457	10864
+gla_Latn	go [\pL\pN_] (common idiom)	10864	10864
+gla_Latn	go [\pL\pM\pN_]	10864	10864
+gle_Latn	go \w	6877	9947
+gle_Latn	go [\pL\pN_] (common idiom)	9947	9947
+gle_Latn	go [\pL\pM\pN_]	9947	9947
+glg_Latn	go \w	8095	9248
+glg_Latn	go [\pL\pN_] (common idiom)	9248	9248
+glg_Latn	go [\pL\pM\pN_]	9248	9248
+grn_Latn	go \w	4567	6445
+grn_Latn	go [\pL\pN_] (common idiom)	6378	6445
+grn_Latn	go [\pL\pM\pN_]	6445	6445
+guj_Gujr	go \w	154	8209
+guj_Gujr	go [\pL\pN_] (common idiom)	687	8209
+guj_Gujr	go [\pL\pM\pN_]	8209	8209
+hat_Latn	go \w	7856	9088
+hat_Latn	go [\pL\pN_] (common idiom)	9088	9088
+hat_Latn	go [\pL\pM\pN_]	9088	9088
+hau_Latn	go \w	9563	9799
+hau_Latn	go [\pL\pN_] (common idiom)	9799	9799
+hau_Latn	go [\pL\pM\pN_]	9799	9799
+heb_Hebr	go \w	236	6842
+heb_Hebr	go [\pL\pN_] (common idiom)	6842	6842
+heb_Hebr	go [\pL\pM\pN_]	6842	6842
+hin_Deva	go \w	171	10024
+hin_Deva	go [\pL\pN_] (common idiom)	1246	10024
+hin_Deva	go [\pL\pM\pN_]	10024	10024
+hne_Deva	go \w	220	10026
+hne_Deva	go [\pL\pN_] (common idiom)	2330	10026
+hne_Deva	go [\pL\pM\pN_]	10026	10026
+hrv_Latn	go \w	6712	7863
+hrv_Latn	go [\pL\pN_] (common idiom)	7863	7863
+hrv_Latn	go [\pL\pM\pN_]	7863	7863
+hun_Latn	go \w	3865	7430
+hun_Latn	go [\pL\pN_] (common idiom)	7430	7430
+hun_Latn	go [\pL\pM\pN_]	7430	7430
+hye_Armn	go \w	174	7649
+hye_Armn	go [\pL\pN_] (common idiom)	7649	7649
+hye_Armn	go [\pL\pM\pN_]	7649	7649
+ibo_Latn	go \w	6492	9430
+ibo_Latn	go [\pL\pN_] (common idiom)	9428	9430
+ibo_Latn	go [\pL\pM\pN_]	9430	9430
+ilo_Latn	go \w	10241	10244
+ilo_Latn	go [\pL\pN_] (common idiom)	10244	10244
+ilo_Latn	go [\pL\pM\pN_]	10244	10244
+ind_Latn	go \w	7790	7799
+ind_Latn	go [\pL\pN_] (common idiom)	7799	7799
+ind_Latn	go [\pL\pM\pN_]	7799	7799
+isl_Latn	go \w	3851	8007
+isl_Latn	go [\pL\pN_] (common idiom)	8007	8007
+isl_Latn	go [\pL\pM\pN_]	8007	8007
+ita_Latn	go \w	9003	9314
+ita_Latn	go [\pL\pN_] (common idiom)	9314	9314
+ita_Latn	go [\pL\pM\pN_]	9314	9314
+jav_Latn	go \w	7840	7845
+jav_Latn	go [\pL\pN_] (common idiom)	7845	7845
+jav_Latn	go [\pL\pM\pN_]	7845	7845
+jpn_Jpan	go \w	346	11794
+jpn_Jpan	go [\pL\pN_] (common idiom)	11794	11794
+jpn_Jpan	go [\pL\pM\pN_]	11794	11794
+kab_Latn	go \w	7503	9334
+kab_Latn	go [\pL\pN_] (common idiom)	9334	9334
+kab_Latn	go [\pL\pM\pN_]	9334	9334
+kac_Latn	go \w	14134	14135
+kac_Latn	go [\pL\pN_] (common idiom)	14135	14135
+kac_Latn	go [\pL\pM\pN_]	14135	14135
+kam_Latn	go \w	7065	8088
+kam_Latn	go [\pL\pN_] (common idiom)	8088	8088
+kam_Latn	go [\pL\pM\pN_]	8088	8088
+kan_Knda	go \w	205	6283
+kan_Knda	go [\pL\pN_] (common idiom)	432	6283
+kan_Knda	go [\pL\pM\pN_]	6283	6283
+kas_Arab	go \w	189	8952
+kas_Arab	go [\pL\pN_] (common idiom)	5343	8952
+kas_Arab	go [\pL\pM\pN_]	8952	8952
+kas_Deva	go \w	547	9569
+kas_Deva	go [\pL\pN_] (common idiom)	1713	9569
+kas_Deva	go [\pL\pM\pN_]	9569	9569
+kat_Geor	go \w	251	6863
+kat_Geor	go [\pL\pN_] (common idiom)	6863	6863
+kat_Geor	go [\pL\pM\pN_]	6863	6863
+kaz_Cyrl	go \w	281	6952
+kaz_Cyrl	go [\pL\pN_] (common idiom)	6952	6952
+kaz_Cyrl	go [\pL\pM\pN_]	6952	6952
+kbp_Latn	go \w	3056	10615
+kbp_Latn	go [\pL\pN_] (common idiom)	10615	10615
+kbp_Latn	go [\pL\pM\pN_]	10615	10615
+kea_Latn	go \w	7927	8888
+kea_Latn	go [\pL\pN_] (common idiom)	8888	8888
+kea_Latn	go [\pL\pM\pN_]	8888	8888
+khk_Cyrl	go \w	169	7702
+khk_Cyrl	go [\pL\pN_] (common idiom)	7702	7702
+khk_Cyrl	go [\pL\pM\pN_]	7702	7702
+khm_Khmr	go \w	686	12258
+khm_Khmr	go [\pL\pN_] (common idiom)	1075	12258
+khm_Khmr	go [\pL\pM\pN_]	12258	12258
+kik_Latn	go \w	5039	9433
+kik_Latn	go [\pL\pN_] (common idiom)	9433	9433
+kik_Latn	go [\pL\pM\pN_]	9433	9433
+kin_Latn	go \w	7297	7304
+kin_Latn	go [\pL\pN_] (common idiom)	7304	7304
+kin_Latn	go [\pL\pM\pN_]	7304	7304
+kir_Cyrl	go \w	236	6902
+kir_Cyrl	go [\pL\pN_] (common idiom)	6902	6902
+kir_Cyrl	go [\pL\pM\pN_]	6902	6902
+kmb_Latn	go \w	8948	9038
+kmb_Latn	go [\pL\pN_] (common idiom)	9038	9038
+kmb_Latn	go [\pL\pM\pN_]	9038	9038
+kmr_Latn	go \w	4845	8919
+kmr_Latn	go [\pL\pN_] (common idiom)	8919	8919
+kmr_Latn	go [\pL\pM\pN_]	8919	8919
+knc_Arab	go \w	336	7601
+knc_Arab	go [\pL\pN_] (common idiom)	816	7601
+knc_Arab	go [\pL\pM\pN_]	7601	7601
+knc_Latn	go \w	6816	9711
+knc_Latn	go [\pL\pN_] (common idiom)	9711	9711
+knc_Latn	go [\pL\pM\pN_]	9711	9711
+kon_Latn	go \w	10633	10700
+kon_Latn	go [\pL\pN_] (common idiom)	10700	10700
+kon_Latn	go [\pL\pM\pN_]	10700	10700
+kor_Hang	go \w	429	6390
+kor_Hang	go [\pL\pN_] (common idiom)	6390	6390
+kor_Hang	go [\pL\pM\pN_]	6390	6390
+lao_Laoo	go \w	740	11213
+lao_Laoo	go [\pL\pN_] (common idiom)	4008	11213
+lao_Laoo	go [\pL\pM\pN_]	11213	11213
+lij_Latn	go \w	7875	9725
+lij_Latn	go [\pL\pN_] (common idiom)	9725	9725
+lij_Latn	go [\pL\pM\pN_]	9725	9725
+lim_Latn	go \w	8330	8966
+lim_Latn	go [\pL\pN_] (common idiom)	8966	8966
+lim_Latn	go [\pL\pM\pN_]	8966	8966
+lin_Latn	go \w	9291	9351
+lin_Latn	go [\pL\pN_] (common idiom)	9351	9351
+lin_Latn	go [\pL\pM\pN_]	9351	9351
+lit_Latn	go \w	4312	6832
+lit_Latn	go [\pL\pN_] (common idiom)	6832	6832
+lit_Latn	go [\pL\pM\pN_]	6832	6832
+lmo_Latn	go \w	10038	10990
+lmo_Latn	go [\pL\pN_] (common idiom)	10990	10990
+lmo_Latn	go [\pL\pM\pN_]	10990	10990
+ltg_Latn	go \w	4545	7048
+ltg_Latn	go [\pL\pN_] (common idiom)	7048	7048
+ltg_Latn	go [\pL\pM\pN_]	7048	7048
+ltz_Latn	go \w	7045	8357
+ltz_Latn	go [\pL\pN_] (common idiom)	8357	8357
+ltz_Latn	go [\pL\pM\pN_]	8357	8357
+lua_Latn	go \w	8800	8808
+lua_Latn	go [\pL\pN_] (common idiom)	8808	8808
+lua_Latn	go [\pL\pM\pN_]	8808	8808
+lug_Latn	go \w	6630	6635
+lug_Latn	go [\pL\pN_] (common idiom)	6635	6635
+lug_Latn	go [\pL\pM\pN_]	6635	6635
+luo_Latn	go \w	9434	9436
+luo_Latn	go [\pL\pN_] (common idiom)	9436	9436
+luo_Latn	go [\pL\pM\pN_]	9436	9436
+lus_Latn	go \w	10473	10622
+lus_Latn	go [\pL\pN_] (common idiom)	10622	10622
+lus_Latn	go [\pL\pM\pN_]	10622	10622
+lvs_Latn	go \w	3650	7286
+lvs_Latn	go [\pL\pN_] (common idiom)	7286	7286
+lvs_Latn	go [\pL\pM\pN_]	7286	7286
+mag_Deva	go \w	159	9780
+mag_Deva	go [\pL\pN_] (common idiom)	1912	9780
+mag_Deva	go [\pL\pM\pN_]	9780	9780
+mai_Deva	go \w	209	9513
+mai_Deva	go [\pL\pN_] (common idiom)	1785	9513
+mai_Deva	go [\pL\pM\pN_]	9513	9513
+mal_Mlym	go \w	186	5769
+mal_Mlym	go [\pL\pN_] (common idiom)	321	5769
+mal_Mlym	go [\pL\pM\pN_]	5769	5769
+mar_Deva	go \w	172	7493
+mar_Deva	go [\pL\pN_] (common idiom)	460	7493
+mar_Deva	go [\pL\pM\pN_]	7493	7493
+min_Arab	go \w	0	7998
+min_Arab	go [\pL\pN_] (common idiom)	7997	7998
+min_Arab	go [\pL\pM\pN_]	7998	7998
+min_Latn	go \w	8014	8019
+min_Latn	go [\pL\pN_] (common idiom)	8019	8019
+min_Latn	go [\pL\pM\pN_]	8019	8019
+mkd_Cyrl	go \w	214	8523
+mkd_Cyrl	go [\pL\pN_] (common idiom)	8523	8523
+mkd_Cyrl	go [\pL\pM\pN_]	8523	8523
+mlt_Latn	go \w	7296	9111
+mlt_Latn	go [\pL\pN_] (common idiom)	9111	9111
+mlt_Latn	go [\pL\pM\pN_]	9111	9111
+mni_Beng	go \w	148	7558
+mni_Beng	go [\pL\pN_] (common idiom)	316	7558
+mni_Beng	go [\pL\pM\pN_]	7558	7558
+mos_Latn	go \w	6590	9973
+mos_Latn	go [\pL\pN_] (common idiom)	9973	9973
+mos_Latn	go [\pL\pM\pN_]	9973	9973
+mri_Latn	go \w	9275	11880
+mri_Latn	go [\pL\pN_] (common idiom)	11880	11880
+mri_Latn	go [\pL\pM\pN_]	11880	11880
+mya_Mymr	go \w	153	13734
+mya_Mymr	go [\pL\pN_] (common idiom)	1116	13734
+mya_Mymr	go [\pL\pM\pN_]	13734	13734
+nld_Latn	go \w	9028	9110
+nld_Latn	go [\pL\pN_] (common idiom)	9110	9110
+nld_Latn	go [\pL\pM\pN_]	9110	9110
+nno_Latn	go \w	7594	8518
+nno_Latn	go [\pL\pN_] (common idiom)	8518	8518
+nno_Latn	go [\pL\pM\pN_]	8518	8518
+nob_Latn	go \w	7426	8379
+nob_Latn	go [\pL\pN_] (common idiom)	8379	8379
+nob_Latn	go [\pL\pM\pN_]	8379	8379
+npi_Deva	go \w	279	7364
+npi_Deva	go [\pL\pN_] (common idiom)	837	7364
+npi_Deva	go [\pL\pM\pN_]	7364	7364
+nso_Latn	go \w	9798	11114
+nso_Latn	go [\pL\pN_] (common idiom)	11114	11114
+nso_Latn	go [\pL\pM\pN_]	11114	11114
+nus_Latn	go \w	3233	11373
+nus_Latn	go [\pL\pN_] (common idiom)	8678	11373
+nus_Latn	go [\pL\pM\pN_]	11373	11373
+nya_Latn	go \w	7656	7660
+nya_Latn	go [\pL\pN_] (common idiom)	7660	7660
+nya_Latn	go [\pL\pM\pN_]	7660	7660
+oci_Latn	go \w	7581	8996
+oci_Latn	go [\pL\pN_] (common idiom)	8996	8996
+oci_Latn	go [\pL\pM\pN_]	8996	8996
+ory_Orya	go \w	220	7612
+ory_Orya	go [\pL\pN_] (common idiom)	642	7612
+ory_Orya	go [\pL\pM\pN_]	7612	7612
+pag_Latn	go \w	8974	8979
+pag_Latn	go [\pL\pN_] (common idiom)	8979	8979
+pag_Latn	go [\pL\pM\pN_]	8979	8979
+pan_Guru	go \w	187	10155
+pan_Guru	go [\pL\pN_] (common idiom)	1049	10155
+pan_Guru	go [\pL\pM\pN_]	10155	10155
+pap_Latn	go \w	8825	9952
+pap_Latn	go [\pL\pN_] (common idiom)	9952	9952
+pap_Latn	go [\pL\pM\pN_]	9952	9952
+pbt_Arab	go \w	441	10436
+pbt_Arab	go [\pL\pN_] (common idiom)	10427	10436
+pbt_Arab	go [\pL\pM\pN_]	10436	10436
+pes_Arab	go \w	264	8722
+pes_Arab	go [\pL\pN_] (common idiom)	8692	8722
+pes_Arab	go [\pL\pM\pN_]	8722	8722
+plt_Latn	go \w	8180	8266
+plt_Latn	go [\pL\pN_] (common idiom)	8266	8266
+plt_Latn	go [\pL\pM\pN_]	8266	8266
+pol_Latn	go \w	5091	7680
+pol_Latn	go [\pL\pN_] (common idiom)	7680	7680
+pol_Latn	go [\pL\pM\pN_]	7680	7680
+por_Latn	go \w	7926	9201
+por_Latn	go [\pL\pN_] (common idiom)	9201	9201
+por_Latn	go [\pL\pM\pN_]	9201	9201
+prs_Arab	go \w	204	9302
+prs_Arab	go [\pL\pN_] (common idiom)	9255	9302
+prs_Arab	go [\pL\pM\pN_]	9302	9302
+quy_Latn	go \w	6004	6315
+quy_Latn	go [\pL\pN_] (common idiom)	6315	6315
+quy_Latn	go [\pL\pM\pN_]	6315	6315
+ron_Latn	go \w	7010	9551
+ron_Latn	go [\pL\pN_] (common idiom)	9551	9551
+ron_Latn	go [\pL\pM\pN_]	9551	9551
+run_Latn	go \w	7442	7459
+run_Latn	go [\pL\pN_] (common idiom)	7459	7459
+run_Latn	go [\pL\pM\pN_]	7459	7459
+rus_Cyrl	go \w	247	7863
+rus_Cyrl	go [\pL\pN_] (common idiom)	7863	7863
+rus_Cyrl	go [\pL\pM\pN_]	7863	7863
+sag_Latn	go \w	10403	12912
+sag_Latn	go [\pL\pN_] (common idiom)	12912	12912
+sag_Latn	go [\pL\pM\pN_]	12912	12912
+san_Deva	go \w	170	6226
+san_Deva	go [\pL\pN_] (common idiom)	528	6226
+san_Deva	go [\pL\pM\pN_]	6226	6226
+sat_Olck	go \w	39	9523
+sat_Olck	go [\pL\pN_] (common idiom)	9523	9523
+sat_Olck	go [\pL\pM\pN_]	9523	9523
+scn_Latn	go \w	6447	8329
+scn_Latn	go [\pL\pN_] (common idiom)	8329	8329
+scn_Latn	go [\pL\pM\pN_]	8329	8329
+shn_Mymr	go \w	953	17246
+shn_Mymr	go [\pL\pN_] (common idiom)	1878	17246
+shn_Mymr	go [\pL\pM\pN_]	17246	17246
+sin_Sinh	go \w	188	7650
+sin_Sinh	go [\pL\pN_] (common idiom)	1304	7650
+sin_Sinh	go [\pL\pM\pN_]	7650	7650
+slk_Latn	go \w	4355	7641
+slk_Latn	go [\pL\pN_] (common idiom)	7641	7641
+slk_Latn	go [\pL\pM\pN_]	7641	7641
+slv_Latn	go \w	7032	8060
+slv_Latn	go [\pL\pN_] (common idiom)	8060	8060
+slv_Latn	go [\pL\pM\pN_]	8060	8060
+smo_Latn	go \w	11323	11657
+smo_Latn	go [\pL\pN_] (common idiom)	11657	11657
+smo_Latn	go [\pL\pM\pN_]	11657	11657
+sna_Latn	go \w	6808	6812
+sna_Latn	go [\pL\pN_] (common idiom)	6812	6812
+sna_Latn	go [\pL\pM\pN_]	6812	6812
+snd_Arab	go \w	221	9318
+snd_Arab	go [\pL\pN_] (common idiom)	9114	9318
+snd_Arab	go [\pL\pM\pN_]	9318	9318
+som_Latn	go \w	9063	9066
+som_Latn	go [\pL\pN_] (common idiom)	9066	9066
+som_Latn	go [\pL\pM\pN_]	9066	9066
+sot_Latn	go \w	11159	11165
+sot_Latn	go [\pL\pN_] (common idiom)	11165	11165
+sot_Latn	go [\pL\pM\pN_]	11165	11165
+spa_Latn	go \w	9109	10205
+spa_Latn	go [\pL\pN_] (common idiom)	10205	10205
+spa_Latn	go [\pL\pM\pN_]	10205	10205
+srd_Latn	go \w	8812	9538
+srd_Latn	go [\pL\pN_] (common idiom)	9538	9538
+srd_Latn	go [\pL\pM\pN_]	9538	9538
+srp_Cyrl	go \w	207	8254
+srp_Cyrl	go [\pL\pN_] (common idiom)	8254	8254
+srp_Cyrl	go [\pL\pM\pN_]	8254	8254
+ssw_Latn	go \w	6440	6441
+ssw_Latn	go [\pL\pN_] (common idiom)	6441	6441
+ssw_Latn	go [\pL\pM\pN_]	6441	6441
+sun_Latn	go \w	7297	7770
+sun_Latn	go [\pL\pN_] (common idiom)	7770	7770
+sun_Latn	go [\pL\pM\pN_]	7770	7770
+swe_Latn	go \w	6160	7907
+swe_Latn	go [\pL\pN_] (common idiom)	7907	7907
+swe_Latn	go [\pL\pM\pN_]	7907	7907
+swh_Latn	go \w	8285	8285
+swh_Latn	go [\pL\pN_] (common idiom)	8285	8285
+swh_Latn	go [\pL\pM\pN_]	8285	8285
+szl_Latn	go \w	5135	7617
+szl_Latn	go [\pL\pN_] (common idiom)	7617	7617
+szl_Latn	go [\pL\pM\pN_]	7617	7617
+tam_Taml	go \w	202	6612
+tam_Taml	go [\pL\pN_] (common idiom)	259	6612
+tam_Taml	go [\pL\pM\pN_]	6612	6612
+taq_Latn	go \w	5750	8841
+taq_Latn	go [\pL\pN_] (common idiom)	8841	8841
+taq_Latn	go [\pL\pM\pN_]	8841	8841
+taq_Tfng	go \w	290	10412
+taq_Tfng	go [\pL\pN_] (common idiom)	10381	10412
+taq_Tfng	go [\pL\pM\pN_]	10412	10412
+tat_Cyrl	go \w	215	6979
+tat_Cyrl	go [\pL\pN_] (common idiom)	6979	6979
+tat_Cyrl	go [\pL\pM\pN_]	6979	6979
+tel_Telu	go \w	297	6557
+tel_Telu	go [\pL\pN_] (common idiom)	571	6557
+tel_Telu	go [\pL\pM\pN_]	6557	6557
+tgk_Cyrl	go \w	266	8820
+tgk_Cyrl	go [\pL\pN_] (common idiom)	8820	8820
+tgk_Cyrl	go [\pL\pM\pN_]	8820	8820
+tgl_Latn	go \w	10468	10475
+tgl_Latn	go [\pL\pN_] (common idiom)	10475	10475
+tgl_Latn	go [\pL\pM\pN_]	10475	10475
+tha_Thai	go \w	391	12355
+tha_Thai	go [\pL\pN_] (common idiom)	4847	12355
+tha_Thai	go [\pL\pM\pN_]	12355	12355
+tir_Ethi	go \w	170	7489
+tir_Ethi	go [\pL\pN_] (common idiom)	7488	7489
+tir_Ethi	go [\pL\pM\pN_]	7489	7489
+tpi_Latn	go \w	12676	12680
+tpi_Latn	go [\pL\pN_] (common idiom)	12680	12680
+tpi_Latn	go [\pL\pM\pN_]	12680	12680
+tsn_Latn	go \w	11855	11864
+tsn_Latn	go [\pL\pN_] (common idiom)	11864	11864
+tsn_Latn	go [\pL\pM\pN_]	11864	11864
+tso_Latn	go \w	10413	10419
+tso_Latn	go [\pL\pN_] (common idiom)	10419	10419
+tso_Latn	go [\pL\pM\pN_]	10419	10419
+tuk_Latn	go \w	3564	7395
+tuk_Latn	go [\pL\pN_] (common idiom)	7395	7395
+tuk_Latn	go [\pL\pM\pN_]	7395	7395
+tum_Latn	go \w	8590	9531
+tum_Latn	go [\pL\pN_] (common idiom)	9531	9531
+tum_Latn	go [\pL\pM\pN_]	9531	9531
+tur_Latn	go \w	3743	6640
+tur_Latn	go [\pL\pN_] (common idiom)	6640	6640
+tur_Latn	go [\pL\pM\pN_]	6640	6640
+twi_Latn	go \w	6811	9554
+twi_Latn	go [\pL\pN_] (common idiom)	9554	9554
+twi_Latn	go [\pL\pM\pN_]	9554	9554
+tzm_Tfng	go \w	168	8691
+tzm_Tfng	go [\pL\pN_] (common idiom)	8691	8691
+tzm_Tfng	go [\pL\pM\pN_]	8691	8691
+uig_Arab	go \w	214	6655
+uig_Arab	go [\pL\pN_] (common idiom)	6655	6655
+uig_Arab	go [\pL\pM\pN_]	6655	6655
+ukr_Cyrl	go \w	170	7560
+ukr_Cyrl	go [\pL\pN_] (common idiom)	7560	7560
+ukr_Cyrl	go [\pL\pM\pN_]	7560	7560
+umb_Latn	go \w	6288	6858
+umb_Latn	go [\pL\pN_] (common idiom)	6858	6858
+umb_Latn	go [\pL\pM\pN_]	6858	6858
+urd_Arab	go \w	159	10909
+urd_Arab	go [\pL\pN_] (common idiom)	10814	10909
+urd_Arab	go [\pL\pM\pN_]	10909	10909
+uzn_Latn	go \w	6394	6400
+uzn_Latn	go [\pL\pN_] (common idiom)	6400	6400
+uzn_Latn	go [\pL\pM\pN_]	6400	6400
+vec_Latn	go \w	7343	9061
+vec_Latn	go [\pL\pN_] (common idiom)	9061	9061
+vec_Latn	go [\pL\pM\pN_]	9061	9061
+vie_Latn	go \w	2278	11936
+vie_Latn	go [\pL\pN_] (common idiom)	11936	11936
+vie_Latn	go [\pL\pM\pN_]	11936	11936
+war_Latn	go \w	10800	10803
+war_Latn	go [\pL\pN_] (common idiom)	10803	10803
+war_Latn	go [\pL\pM\pN_]	10803	10803
+wol_Latn	go \w	8135	9824
+wol_Latn	go [\pL\pN_] (common idiom)	9824	9824
+wol_Latn	go [\pL\pM\pN_]	9824	9824
+xho_Latn	go \w	6444	6446
+xho_Latn	go [\pL\pN_] (common idiom)	6446	6446
+xho_Latn	go [\pL\pM\pN_]	6446	6446
+ydd_Hebr	go \w	238	9027
+ydd_Hebr	go [\pL\pN_] (common idiom)	9027	9027
+ydd_Hebr	go [\pL\pM\pN_]	9027	9027
+yor_Latn	go \w	3301	9714
+yor_Latn	go [\pL\pN_] (common idiom)	8305	9714
+yor_Latn	go [\pL\pM\pN_]	9714	9714
+yue_Hant	go \w	303	8294
+yue_Hant	go [\pL\pN_] (common idiom)	8294	8294
+yue_Hant	go [\pL\pM\pN_]	8294	8294
+zho_Hans	go \w	391	9105
+zho_Hans	go [\pL\pN_] (common idiom)	9105	9105
+zho_Hans	go [\pL\pM\pN_]	9105	9105
+zho_Hant	go \w	271	8525
+zho_Hant	go [\pL\pN_] (common idiom)	8525	8525
+zho_Hant	go [\pL\pM\pN_]	8525	8525
+zsm_Latn	go \w	7997	8003
+zsm_Latn	go [\pL\pN_] (common idiom)	8003	8003
+zsm_Latn	go [\pL\pM\pN_]	8003	8003
+zul_Latn	go \w	6592	6598
+zul_Latn	go [\pL\pN_] (common idiom)	6598	6598
+zul_Latn	go [\pL\pM\pN_]	6598	6598
+ace_Arab	ruby \w	2	7909
+ace_Arab	ruby [[:word:]]	7909	7909
+ace_Arab	ruby \p{Word}	7909	7909
+ace_Latn	ruby \w	6552	8011
+ace_Latn	ruby [[:word:]]	8011	8011
+ace_Latn	ruby \p{Word}	8011	8011
+acm_Arab	ruby \w	167	7344
+acm_Arab	ruby [[:word:]]	7344	7344
+acm_Arab	ruby \p{Word}	7344	7344
+acq_Arab	ruby \w	158	7556
+acq_Arab	ruby [[:word:]]	7556	7556
+acq_Arab	ruby \p{Word}	7556	7556
+aeb_Arab	ruby \w	162	7462
+aeb_Arab	ruby [[:word:]]	7462	7462
+aeb_Arab	ruby \p{Word}	7462	7462
+afr_Latn	ruby \w	9031	9183
+afr_Latn	ruby [[:word:]]	9183	9183
+afr_Latn	ruby \p{Word}	9183	9183
+ajp_Arab	ruby \w	214	7158
+ajp_Arab	ruby [[:word:]]	7158	7158
+ajp_Arab	ruby \p{Word}	7158	7158
+aka_Latn	ruby \w	6938	10280
+aka_Latn	ruby [[:word:]]	10280	10280
+aka_Latn	ruby \p{Word}	10280	10280
+als_Latn	ruby \w	5788	9713
+als_Latn	ruby [[:word:]]	9713	9713
+als_Latn	ruby \p{Word}	9713	9713
+amh_Ethi	ruby \w	150	6691
+amh_Ethi	ruby [[:word:]]	6691	6691
+amh_Ethi	ruby \p{Word}	6691	6691
+apc_Arab	ruby \w	224	7059
+apc_Arab	ruby [[:word:]]	7059	7059
+apc_Arab	ruby \p{Word}	7059	7059
+arb_Arab	ruby \w	160	7725
+arb_Arab	ruby [[:word:]]	7725	7725
+arb_Arab	ruby \p{Word}	7725	7725
+arb_Latn	ruby \w	9860	9864
+arb_Latn	ruby [[:word:]]	9864	9864
+arb_Latn	ruby \p{Word}	9864	9864
+ars_Arab	ruby \w	121	7719
+ars_Arab	ruby [[:word:]]	7719	7719
+ars_Arab	ruby \p{Word}	7719	7719
+ary_Arab	ruby \w	177	7595
+ary_Arab	ruby [[:word:]]	7595	7595
+ary_Arab	ruby \p{Word}	7595	7595
+arz_Arab	ruby \w	149	7661
+arz_Arab	ruby [[:word:]]	7661	7661
+arz_Arab	ruby \p{Word}	7661	7661
+asm_Beng	ruby \w	119	7454
+asm_Beng	ruby [[:word:]]	7454	7454
+asm_Beng	ruby \p{Word}	7454	7454
+ast_Latn	ruby \w	7107	8207
+ast_Latn	ruby [[:word:]]	8207	8207
+ast_Latn	ruby \p{Word}	8207	8207
+awa_Deva	ruby \w	158	9750
+awa_Deva	ruby [[:word:]]	9750	9750
+awa_Deva	ruby \p{Word}	9750	9750
+ayr_Latn	ruby \w	5190	5959
+ayr_Latn	ruby [[:word:]]	5959	5959
+ayr_Latn	ruby \p{Word}	5959	5959
+azb_Arab	ruby \w	64	5226
+azb_Arab	ruby [[:word:]]	5226	5226
+azb_Arab	ruby \p{Word}	5226	5226
+azj_Latn	ruby \w	2840	7637
+azj_Latn	ruby [[:word:]]	7637	7637
+azj_Latn	ruby \p{Word}	7637	7637
+bak_Cyrl	ruby \w	227	7142
+bak_Cyrl	ruby [[:word:]]	7142	7142
+bak_Cyrl	ruby \p{Word}	7142	7142
+bam_Latn	ruby \w	6130	8814
+bam_Latn	ruby [[:word:]]	8814	8814
+bam_Latn	ruby \p{Word}	8814	8814
+ban_Latn	ruby \w	7887	8101
+ban_Latn	ruby [[:word:]]	8101	8101
+ban_Latn	ruby \p{Word}	8101	8101
+bel_Cyrl	ruby \w	175	8346
+bel_Cyrl	ruby [[:word:]]	8346	8346
+bel_Cyrl	ruby \p{Word}	8346	8346
+bem_Latn	ruby \w	8853	8858
+bem_Latn	ruby [[:word:]]	8858	8858
+bem_Latn	ruby \p{Word}	8858	8858
+ben_Beng	ruby \w	128	7697
+ben_Beng	ruby [[:word:]]	7697	7697
+ben_Beng	ruby \p{Word}	7697	7697
+bho_Deva	ruby \w	216	10458
+bho_Deva	ruby [[:word:]]	10458	10458
+bho_Deva	ruby \p{Word}	10458	10458
+bjn_Arab	ruby \w	0	7687
+bjn_Arab	ruby [[:word:]]	7687	7687
+bjn_Arab	ruby \p{Word}	7687	7687
+bjn_Latn	ruby \w	7553	7557
+bjn_Latn	ruby [[:word:]]	7557	7557
+bjn_Latn	ruby \p{Word}	7557	7557
+bod_Tibt	ruby \w	108	14448
+bod_Tibt	ruby [[:word:]]	14448	14448
+bod_Tibt	ruby \p{Word}	14448	14448
+bos_Latn	ruby \w	7019	8174
+bos_Latn	ruby [[:word:]]	8174	8174
+bos_Latn	ruby \p{Word}	8174	8174
+bug_Latn	ruby \w	6381	7343
+bug_Latn	ruby [[:word:]]	7343	7343
+bug_Latn	ruby \p{Word}	7343	7343
+bul_Cyrl	ruby \w	242	8442
+bul_Cyrl	ruby [[:word:]]	8442	8442
+bul_Cyrl	ruby \p{Word}	8442	8442
+cat_Latn	ruby \w	8266	9193
+cat_Latn	ruby [[:word:]]	9193	9193
+cat_Latn	ruby \p{Word}	9193	9193
+ceb_Latn	ruby \w	10431	10436
+ceb_Latn	ruby [[:word:]]	10436	10436
+ceb_Latn	ruby \p{Word}	10436	10436
+ces_Latn	ruby \w	3873	7508
+ces_Latn	ruby [[:word:]]	7508	7508
+ces_Latn	ruby \p{Word}	7508	7508
+cjk_Latn	ruby \w	8008	8089
+cjk_Latn	ruby [[:word:]]	8089	8089
+cjk_Latn	ruby \p{Word}	8089	8089
+ckb_Arab	ruby \w	92	7760
+ckb_Arab	ruby [[:word:]]	7760	7760
+ckb_Arab	ruby \p{Word}	7760	7760
+crh_Latn	ruby \w	3726	7014
+crh_Latn	ruby [[:word:]]	7014	7014
+crh_Latn	ruby \p{Word}	7014	7014
+cym_Latn	ruby \w	8722	8926
+cym_Latn	ruby [[:word:]]	8926	8926
+cym_Latn	ruby \p{Word}	8926	8926
+dan_Latn	ruby \w	7326	8350
+dan_Latn	ruby [[:word:]]	8350	8350
+dan_Latn	ruby \p{Word}	8350	8350
+deu_Latn	ruby \w	7860	8648
+deu_Latn	ruby [[:word:]]	8648	8648
+deu_Latn	ruby \p{Word}	8648	8648
+dik_Latn	ruby \w	5761	9792
+dik_Latn	ruby [[:word:]]	9792	9792
+dik_Latn	ruby \p{Word}	9792	9792
+dyu_Latn	ruby \w	7384	9582
+dyu_Latn	ruby [[:word:]]	9582	9582
+dyu_Latn	ruby \p{Word}	9582	9582
+dzo_Tibt	ruby \w	2	16765
+dzo_Tibt	ruby [[:word:]]	16765	16765
+dzo_Tibt	ruby \p{Word}	16765	16765
+ell_Grek	ruby \w	288	9326
+ell_Grek	ruby [[:word:]]	9326	9326
+ell_Grek	ruby \p{Word}	9326	9326
+eng_Latn	ruby \w	8432	8438
+eng_Latn	ruby [[:word:]]	8438	8438
+eng_Latn	ruby \p{Word}	8438	8438
+epo_Latn	ruby \w	7410	8197
+epo_Latn	ruby [[:word:]]	8197	8197
+epo_Latn	ruby \p{Word}	8197	8197
+est_Latn	ruby \w	5339	6526
+est_Latn	ruby [[:word:]]	6526	6526
+est_Latn	ruby \p{Word}	6526	6526
+eus_Latn	ruby \w	7407	7413
+eus_Latn	ruby [[:word:]]	7413	7413
+eus_Latn	ruby \p{Word}	7413	7413
+ewe_Latn	ruby \w	5604	9044
+ewe_Latn	ruby [[:word:]]	9044	9044
+ewe_Latn	ruby \p{Word}	9044	9044
+fao_Latn	ruby \w	4949	8240
+fao_Latn	ruby [[:word:]]	8240	8240
+fao_Latn	ruby \p{Word}	8240	8240
+fij_Latn	ruby \w	11829	11832
+fij_Latn	ruby [[:word:]]	11832	11832
+fij_Latn	ruby \p{Word}	11832	11832
+fin_Latn	ruby \w	5003	6306
+fin_Latn	ruby [[:word:]]	6306	6306
+fin_Latn	ruby \p{Word}	6306	6306
+fon_Latn	ruby \w	3511	12011
+fon_Latn	ruby [[:word:]]	12011	12011
+fon_Latn	ruby \p{Word}	12011	12011
+fra_Latn	ruby \w	7754	9422
+fra_Latn	ruby [[:word:]]	9422	9422
+fra_Latn	ruby \p{Word}	9422	9422
+fur_Latn	ruby \w	8539	10425
+fur_Latn	ruby [[:word:]]	10425	10425
+fur_Latn	ruby \p{Word}	10425	10425
+fuv_Latn	ruby \w	7975	8723
+fuv_Latn	ruby [[:word:]]	8723	8723
+fuv_Latn	ruby \p{Word}	8723	8723
+gaz_Latn	ruby \w	7206	7206
+gaz_Latn	ruby [[:word:]]	7206	7206
+gaz_Latn	ruby \p{Word}	7206	7206
+gla_Latn	ruby \w	9457	10864
+gla_Latn	ruby [[:word:]]	10864	10864
+gla_Latn	ruby \p{Word}	10864	10864
+gle_Latn	ruby \w	6877	9947
+gle_Latn	ruby [[:word:]]	9947	9947
+gle_Latn	ruby \p{Word}	9947	9947
+glg_Latn	ruby \w	8095	9248
+glg_Latn	ruby [[:word:]]	9248	9248
+glg_Latn	ruby \p{Word}	9248	9248
+grn_Latn	ruby \w	4567	6445
+grn_Latn	ruby [[:word:]]	6445	6445
+grn_Latn	ruby \p{Word}	6445	6445
+guj_Gujr	ruby \w	154	8209
+guj_Gujr	ruby [[:word:]]	8209	8209
+guj_Gujr	ruby \p{Word}	8209	8209
+hat_Latn	ruby \w	7856	9088
+hat_Latn	ruby [[:word:]]	9088	9088
+hat_Latn	ruby \p{Word}	9088	9088
+hau_Latn	ruby \w	9563	9799
+hau_Latn	ruby [[:word:]]	9799	9799
+hau_Latn	ruby \p{Word}	9799	9799
+heb_Hebr	ruby \w	236	6842
+heb_Hebr	ruby [[:word:]]	6842	6842
+heb_Hebr	ruby \p{Word}	6842	6842
+hin_Deva	ruby \w	171	10024
+hin_Deva	ruby [[:word:]]	10024	10024
+hin_Deva	ruby \p{Word}	10024	10024
+hne_Deva	ruby \w	220	10026
+hne_Deva	ruby [[:word:]]	10026	10026
+hne_Deva	ruby \p{Word}	10026	10026
+hrv_Latn	ruby \w	6712	7863
+hrv_Latn	ruby [[:word:]]	7863	7863
+hrv_Latn	ruby \p{Word}	7863	7863
+hun_Latn	ruby \w	3865	7430
+hun_Latn	ruby [[:word:]]	7430	7430
+hun_Latn	ruby \p{Word}	7430	7430
+hye_Armn	ruby \w	174	7649
+hye_Armn	ruby [[:word:]]	7649	7649
+hye_Armn	ruby \p{Word}	7649	7649
+ibo_Latn	ruby \w	6492	9430
+ibo_Latn	ruby [[:word:]]	9430	9430
+ibo_Latn	ruby \p{Word}	9430	9430
+ilo_Latn	ruby \w	10241	10244
+ilo_Latn	ruby [[:word:]]	10244	10244
+ilo_Latn	ruby \p{Word}	10244	10244
+ind_Latn	ruby \w	7790	7799
+ind_Latn	ruby [[:word:]]	7799	7799
+ind_Latn	ruby \p{Word}	7799	7799
+isl_Latn	ruby \w	3851	8007
+isl_Latn	ruby [[:word:]]	8007	8007
+isl_Latn	ruby \p{Word}	8007	8007
+ita_Latn	ruby \w	9003	9314
+ita_Latn	ruby [[:word:]]	9314	9314
+ita_Latn	ruby \p{Word}	9314	9314
+jav_Latn	ruby \w	7840	7845
+jav_Latn	ruby [[:word:]]	7845	7845
+jav_Latn	ruby \p{Word}	7845	7845
+jpn_Jpan	ruby \w	346	11794
+jpn_Jpan	ruby [[:word:]]	11794	11794
+jpn_Jpan	ruby \p{Word}	11794	11794
+kab_Latn	ruby \w	7503	9334
+kab_Latn	ruby [[:word:]]	9334	9334
+kab_Latn	ruby \p{Word}	9334	9334
+kac_Latn	ruby \w	14134	14135
+kac_Latn	ruby [[:word:]]	14135	14135
+kac_Latn	ruby \p{Word}	14135	14135
+kam_Latn	ruby \w	7065	8088
+kam_Latn	ruby [[:word:]]	8088	8088
+kam_Latn	ruby \p{Word}	8088	8088
+kan_Knda	ruby \w	205	6283
+kan_Knda	ruby [[:word:]]	6283	6283
+kan_Knda	ruby \p{Word}	6283	6283
+kas_Arab	ruby \w	189	8952
+kas_Arab	ruby [[:word:]]	8952	8952
+kas_Arab	ruby \p{Word}	8952	8952
+kas_Deva	ruby \w	547	9569
+kas_Deva	ruby [[:word:]]	9569	9569
+kas_Deva	ruby \p{Word}	9569	9569
+kat_Geor	ruby \w	251	6863
+kat_Geor	ruby [[:word:]]	6863	6863
+kat_Geor	ruby \p{Word}	6863	6863
+kaz_Cyrl	ruby \w	281	6952
+kaz_Cyrl	ruby [[:word:]]	6952	6952
+kaz_Cyrl	ruby \p{Word}	6952	6952
+kbp_Latn	ruby \w	3056	10615
+kbp_Latn	ruby [[:word:]]	10615	10615
+kbp_Latn	ruby \p{Word}	10615	10615
+kea_Latn	ruby \w	7927	8888
+kea_Latn	ruby [[:word:]]	8888	8888
+kea_Latn	ruby \p{Word}	8888	8888
+khk_Cyrl	ruby \w	169	7702
+khk_Cyrl	ruby [[:word:]]	7702	7702
+khk_Cyrl	ruby \p{Word}	7702	7702
+khm_Khmr	ruby \w	686	12258
+khm_Khmr	ruby [[:word:]]	12258	12258
+khm_Khmr	ruby \p{Word}	12258	12258
+kik_Latn	ruby \w	5039	9433
+kik_Latn	ruby [[:word:]]	9433	9433
+kik_Latn	ruby \p{Word}	9433	9433
+kin_Latn	ruby \w	7297	7304
+kin_Latn	ruby [[:word:]]	7304	7304
+kin_Latn	ruby \p{Word}	7304	7304
+kir_Cyrl	ruby \w	236	6902
+kir_Cyrl	ruby [[:word:]]	6902	6902
+kir_Cyrl	ruby \p{Word}	6902	6902
+kmb_Latn	ruby \w	8948	9038
+kmb_Latn	ruby [[:word:]]	9038	9038
+kmb_Latn	ruby \p{Word}	9038	9038
+kmr_Latn	ruby \w	4845	8919
+kmr_Latn	ruby [[:word:]]	8919	8919
+kmr_Latn	ruby \p{Word}	8919	8919
+knc_Arab	ruby \w	336	7601
+knc_Arab	ruby [[:word:]]	7601	7601
+knc_Arab	ruby \p{Word}	7601	7601
+knc_Latn	ruby \w	6816	9711
+knc_Latn	ruby [[:word:]]	9711	9711
+knc_Latn	ruby \p{Word}	9711	9711
+kon_Latn	ruby \w	10633	10700
+kon_Latn	ruby [[:word:]]	10700	10700
+kon_Latn	ruby \p{Word}	10700	10700
+kor_Hang	ruby \w	429	6390
+kor_Hang	ruby [[:word:]]	6390	6390
+kor_Hang	ruby \p{Word}	6390	6390
+lao_Laoo	ruby \w	740	11213
+lao_Laoo	ruby [[:word:]]	11213	11213
+lao_Laoo	ruby \p{Word}	11213	11213
+lij_Latn	ruby \w	7875	9725
+lij_Latn	ruby [[:word:]]	9725	9725
+lij_Latn	ruby \p{Word}	9725	9725
+lim_Latn	ruby \w	8330	8966
+lim_Latn	ruby [[:word:]]	8966	8966
+lim_Latn	ruby \p{Word}	8966	8966
+lin_Latn	ruby \w	9291	9351
+lin_Latn	ruby [[:word:]]	9351	9351
+lin_Latn	ruby \p{Word}	9351	9351
+lit_Latn	ruby \w	4312	6832
+lit_Latn	ruby [[:word:]]	6832	6832
+lit_Latn	ruby \p{Word}	6832	6832
+lmo_Latn	ruby \w	10038	10990
+lmo_Latn	ruby [[:word:]]	10990	10990
+lmo_Latn	ruby \p{Word}	10990	10990
+ltg_Latn	ruby \w	4545	7048
+ltg_Latn	ruby [[:word:]]	7048	7048
+ltg_Latn	ruby \p{Word}	7048	7048
+ltz_Latn	ruby \w	7045	8357
+ltz_Latn	ruby [[:word:]]	8357	8357
+ltz_Latn	ruby \p{Word}	8357	8357
+lua_Latn	ruby \w	8800	8808
+lua_Latn	ruby [[:word:]]	8808	8808
+lua_Latn	ruby \p{Word}	8808	8808
+lug_Latn	ruby \w	6630	6635
+lug_Latn	ruby [[:word:]]	6635	6635
+lug_Latn	ruby \p{Word}	6635	6635
+luo_Latn	ruby \w	9434	9436
+luo_Latn	ruby [[:word:]]	9436	9436
+luo_Latn	ruby \p{Word}	9436	9436
+lus_Latn	ruby \w	10473	10622
+lus_Latn	ruby [[:word:]]	10622	10622
+lus_Latn	ruby \p{Word}	10622	10622
+lvs_Latn	ruby \w	3650	7286
+lvs_Latn	ruby [[:word:]]	7286	7286
+lvs_Latn	ruby \p{Word}	7286	7286
+mag_Deva	ruby \w	159	9780
+mag_Deva	ruby [[:word:]]	9780	9780
+mag_Deva	ruby \p{Word}	9780	9780
+mai_Deva	ruby \w	209	9513
+mai_Deva	ruby [[:word:]]	9513	9513
+mai_Deva	ruby \p{Word}	9513	9513
+mal_Mlym	ruby \w	186	5769
+mal_Mlym	ruby [[:word:]]	5769	5769
+mal_Mlym	ruby \p{Word}	5769	5769
+mar_Deva	ruby \w	172	7493
+mar_Deva	ruby [[:word:]]	7493	7493
+mar_Deva	ruby \p{Word}	7493	7493
+min_Arab	ruby \w	0	7998
+min_Arab	ruby [[:word:]]	7998	7998
+min_Arab	ruby \p{Word}	7998	7998
+min_Latn	ruby \w	8014	8019
+min_Latn	ruby [[:word:]]	8019	8019
+min_Latn	ruby \p{Word}	8019	8019
+mkd_Cyrl	ruby \w	214	8523
+mkd_Cyrl	ruby [[:word:]]	8523	8523
+mkd_Cyrl	ruby \p{Word}	8523	8523
+mlt_Latn	ruby \w	7296	9111
+mlt_Latn	ruby [[:word:]]	9111	9111
+mlt_Latn	ruby \p{Word}	9111	9111
+mni_Beng	ruby \w	148	7558
+mni_Beng	ruby [[:word:]]	7558	7558
+mni_Beng	ruby \p{Word}	7558	7558
+mos_Latn	ruby \w	6590	9973
+mos_Latn	ruby [[:word:]]	9973	9973
+mos_Latn	ruby \p{Word}	9973	9973
+mri_Latn	ruby \w	9275	11880
+mri_Latn	ruby [[:word:]]	11880	11880
+mri_Latn	ruby \p{Word}	11880	11880
+mya_Mymr	ruby \w	153	13734
+mya_Mymr	ruby [[:word:]]	13734	13734
+mya_Mymr	ruby \p{Word}	13734	13734
+nld_Latn	ruby \w	9028	9110
+nld_Latn	ruby [[:word:]]	9110	9110
+nld_Latn	ruby \p{Word}	9110	9110
+nno_Latn	ruby \w	7594	8518
+nno_Latn	ruby [[:word:]]	8518	8518
+nno_Latn	ruby \p{Word}	8518	8518
+nob_Latn	ruby \w	7426	8379
+nob_Latn	ruby [[:word:]]	8379	8379
+nob_Latn	ruby \p{Word}	8379	8379
+npi_Deva	ruby \w	279	7364
+npi_Deva	ruby [[:word:]]	7364	7364
+npi_Deva	ruby \p{Word}	7364	7364
+nso_Latn	ruby \w	9798	11114
+nso_Latn	ruby [[:word:]]	11114	11114
+nso_Latn	ruby \p{Word}	11114	11114
+nus_Latn	ruby \w	3233	11373
+nus_Latn	ruby [[:word:]]	11373	11373
+nus_Latn	ruby \p{Word}	11373	11373
+nya_Latn	ruby \w	7656	7660
+nya_Latn	ruby [[:word:]]	7660	7660
+nya_Latn	ruby \p{Word}	7660	7660
+oci_Latn	ruby \w	7581	8996
+oci_Latn	ruby [[:word:]]	8996	8996
+oci_Latn	ruby \p{Word}	8996	8996
+ory_Orya	ruby \w	220	7612
+ory_Orya	ruby [[:word:]]	7612	7612
+ory_Orya	ruby \p{Word}	7612	7612
+pag_Latn	ruby \w	8974	8979
+pag_Latn	ruby [[:word:]]	8979	8979
+pag_Latn	ruby \p{Word}	8979	8979
+pan_Guru	ruby \w	187	10155
+pan_Guru	ruby [[:word:]]	10155	10155
+pan_Guru	ruby \p{Word}	10155	10155
+pap_Latn	ruby \w	8825	9952
+pap_Latn	ruby [[:word:]]	9952	9952
+pap_Latn	ruby \p{Word}	9952	9952
+pbt_Arab	ruby \w	441	10436
+pbt_Arab	ruby [[:word:]]	10436	10436
+pbt_Arab	ruby \p{Word}	10436	10436
+pes_Arab	ruby \w	264	8722
+pes_Arab	ruby [[:word:]]	8722	8722
+pes_Arab	ruby \p{Word}	8722	8722
+plt_Latn	ruby \w	8180	8266
+plt_Latn	ruby [[:word:]]	8266	8266
+plt_Latn	ruby \p{Word}	8266	8266
+pol_Latn	ruby \w	5091	7680
+pol_Latn	ruby [[:word:]]	7680	7680
+pol_Latn	ruby \p{Word}	7680	7680
+por_Latn	ruby \w	7926	9201
+por_Latn	ruby [[:word:]]	9201	9201
+por_Latn	ruby \p{Word}	9201	9201
+prs_Arab	ruby \w	204	9302
+prs_Arab	ruby [[:word:]]	9302	9302
+prs_Arab	ruby \p{Word}	9302	9302
+quy_Latn	ruby \w	6004	6315
+quy_Latn	ruby [[:word:]]	6315	6315
+quy_Latn	ruby \p{Word}	6315	6315
+ron_Latn	ruby \w	7010	9551
+ron_Latn	ruby [[:word:]]	9551	9551
+ron_Latn	ruby \p{Word}	9551	9551
+run_Latn	ruby \w	7442	7459
+run_Latn	ruby [[:word:]]	7459	7459
+run_Latn	ruby \p{Word}	7459	7459
+rus_Cyrl	ruby \w	247	7863
+rus_Cyrl	ruby [[:word:]]	7863	7863
+rus_Cyrl	ruby \p{Word}	7863	7863
+sag_Latn	ruby \w	10403	12912
+sag_Latn	ruby [[:word:]]	12912	12912
+sag_Latn	ruby \p{Word}	12912	12912
+san_Deva	ruby \w	170	6226
+san_Deva	ruby [[:word:]]	6226	6226
+san_Deva	ruby \p{Word}	6226	6226
+sat_Olck	ruby \w	39	9523
+sat_Olck	ruby [[:word:]]	9523	9523
+sat_Olck	ruby \p{Word}	9523	9523
+scn_Latn	ruby \w	6447	8329
+scn_Latn	ruby [[:word:]]	8329	8329
+scn_Latn	ruby \p{Word}	8329	8329
+shn_Mymr	ruby \w	953	17246
+shn_Mymr	ruby [[:word:]]	17246	17246
+shn_Mymr	ruby \p{Word}	17246	17246
+sin_Sinh	ruby \w	188	7650
+sin_Sinh	ruby [[:word:]]	7650	7650
+sin_Sinh	ruby \p{Word}	7650	7650
+slk_Latn	ruby \w	4355	7641
+slk_Latn	ruby [[:word:]]	7641	7641
+slk_Latn	ruby \p{Word}	7641	7641
+slv_Latn	ruby \w	7032	8060
+slv_Latn	ruby [[:word:]]	8060	8060
+slv_Latn	ruby \p{Word}	8060	8060
+smo_Latn	ruby \w	11323	11657
+smo_Latn	ruby [[:word:]]	11657	11657
+smo_Latn	ruby \p{Word}	11657	11657
+sna_Latn	ruby \w	6808	6812
+sna_Latn	ruby [[:word:]]	6812	6812
+sna_Latn	ruby \p{Word}	6812	6812
+snd_Arab	ruby \w	221	9318
+snd_Arab	ruby [[:word:]]	9318	9318
+snd_Arab	ruby \p{Word}	9318	9318
+som_Latn	ruby \w	9063	9066
+som_Latn	ruby [[:word:]]	9066	9066
+som_Latn	ruby \p{Word}	9066	9066
+sot_Latn	ruby \w	11159	11165
+sot_Latn	ruby [[:word:]]	11165	11165
+sot_Latn	ruby \p{Word}	11165	11165
+spa_Latn	ruby \w	9109	10205
+spa_Latn	ruby [[:word:]]	10205	10205
+spa_Latn	ruby \p{Word}	10205	10205
+srd_Latn	ruby \w	8812	9538
+srd_Latn	ruby [[:word:]]	9538	9538
+srd_Latn	ruby \p{Word}	9538	9538
+srp_Cyrl	ruby \w	207	8254
+srp_Cyrl	ruby [[:word:]]	8254	8254
+srp_Cyrl	ruby \p{Word}	8254	8254
+ssw_Latn	ruby \w	6440	6441
+ssw_Latn	ruby [[:word:]]	6441	6441
+ssw_Latn	ruby \p{Word}	6441	6441
+sun_Latn	ruby \w	7297	7770
+sun_Latn	ruby [[:word:]]	7770	7770
+sun_Latn	ruby \p{Word}	7770	7770
+swe_Latn	ruby \w	6160	7907
+swe_Latn	ruby [[:word:]]	7907	7907
+swe_Latn	ruby \p{Word}	7907	7907
+swh_Latn	ruby \w	8285	8285
+swh_Latn	ruby [[:word:]]	8285	8285
+swh_Latn	ruby \p{Word}	8285	8285
+szl_Latn	ruby \w	5135	7617
+szl_Latn	ruby [[:word:]]	7617	7617
+szl_Latn	ruby \p{Word}	7617	7617
+tam_Taml	ruby \w	202	6612
+tam_Taml	ruby [[:word:]]	6612	6612
+tam_Taml	ruby \p{Word}	6612	6612
+taq_Latn	ruby \w	5750	8841
+taq_Latn	ruby [[:word:]]	8841	8841
+taq_Latn	ruby \p{Word}	8841	8841
+taq_Tfng	ruby \w	290	10412
+taq_Tfng	ruby [[:word:]]	10412	10412
+taq_Tfng	ruby \p{Word}	10412	10412
+tat_Cyrl	ruby \w	215	6979
+tat_Cyrl	ruby [[:word:]]	6979	6979
+tat_Cyrl	ruby \p{Word}	6979	6979
+tel_Telu	ruby \w	297	6557
+tel_Telu	ruby [[:word:]]	6557	6557
+tel_Telu	ruby \p{Word}	6557	6557
+tgk_Cyrl	ruby \w	266	8820
+tgk_Cyrl	ruby [[:word:]]	8820	8820
+tgk_Cyrl	ruby \p{Word}	8820	8820
+tgl_Latn	ruby \w	10468	10475
+tgl_Latn	ruby [[:word:]]	10475	10475
+tgl_Latn	ruby \p{Word}	10475	10475
+tha_Thai	ruby \w	391	12355
+tha_Thai	ruby [[:word:]]	12355	12355
+tha_Thai	ruby \p{Word}	12355	12355
+tir_Ethi	ruby \w	170	7489
+tir_Ethi	ruby [[:word:]]	7489	7489
+tir_Ethi	ruby \p{Word}	7489	7489
+tpi_Latn	ruby \w	12676	12680
+tpi_Latn	ruby [[:word:]]	12680	12680
+tpi_Latn	ruby \p{Word}	12680	12680
+tsn_Latn	ruby \w	11855	11864
+tsn_Latn	ruby [[:word:]]	11864	11864
+tsn_Latn	ruby \p{Word}	11864	11864
+tso_Latn	ruby \w	10413	10419
+tso_Latn	ruby [[:word:]]	10419	10419
+tso_Latn	ruby \p{Word}	10419	10419
+tuk_Latn	ruby \w	3564	7395
+tuk_Latn	ruby [[:word:]]	7395	7395
+tuk_Latn	ruby \p{Word}	7395	7395
+tum_Latn	ruby \w	8590	9531
+tum_Latn	ruby [[:word:]]	9531	9531
+tum_Latn	ruby \p{Word}	9531	9531
+tur_Latn	ruby \w	3743	6640
+tur_Latn	ruby [[:word:]]	6640	6640
+tur_Latn	ruby \p{Word}	6640	6640
+twi_Latn	ruby \w	6811	9554
+twi_Latn	ruby [[:word:]]	9554	9554
+twi_Latn	ruby \p{Word}	9554	9554
+tzm_Tfng	ruby \w	168	8691
+tzm_Tfng	ruby [[:word:]]	8691	8691
+tzm_Tfng	ruby \p{Word}	8691	8691
+uig_Arab	ruby \w	214	6655
+uig_Arab	ruby [[:word:]]	6655	6655
+uig_Arab	ruby \p{Word}	6655	6655
+ukr_Cyrl	ruby \w	170	7560
+ukr_Cyrl	ruby [[:word:]]	7560	7560
+ukr_Cyrl	ruby \p{Word}	7560	7560
+umb_Latn	ruby \w	6288	6858
+umb_Latn	ruby [[:word:]]	6858	6858
+umb_Latn	ruby \p{Word}	6858	6858
+urd_Arab	ruby \w	159	10909
+urd_Arab	ruby [[:word:]]	10909	10909
+urd_Arab	ruby \p{Word}	10909	10909
+uzn_Latn	ruby \w	6394	6400
+uzn_Latn	ruby [[:word:]]	6400	6400
+uzn_Latn	ruby \p{Word}	6400	6400
+vec_Latn	ruby \w	7343	9061
+vec_Latn	ruby [[:word:]]	9061	9061
+vec_Latn	ruby \p{Word}	9061	9061
+vie_Latn	ruby \w	2278	11936
+vie_Latn	ruby [[:word:]]	11936	11936
+vie_Latn	ruby \p{Word}	11936	11936
+war_Latn	ruby \w	10800	10803
+war_Latn	ruby [[:word:]]	10803	10803
+war_Latn	ruby \p{Word}	10803	10803
+wol_Latn	ruby \w	8135	9824
+wol_Latn	ruby [[:word:]]	9824	9824
+wol_Latn	ruby \p{Word}	9824	9824
+xho_Latn	ruby \w	6444	6446
+xho_Latn	ruby [[:word:]]	6446	6446
+xho_Latn	ruby \p{Word}	6446	6446
+ydd_Hebr	ruby \w	238	9027
+ydd_Hebr	ruby [[:word:]]	9027	9027
+ydd_Hebr	ruby \p{Word}	9027	9027
+yor_Latn	ruby \w	3301	9714
+yor_Latn	ruby [[:word:]]	9714	9714
+yor_Latn	ruby \p{Word}	9714	9714
+yue_Hant	ruby \w	303	8294
+yue_Hant	ruby [[:word:]]	8294	8294
+yue_Hant	ruby \p{Word}	8294	8294
+zho_Hans	ruby \w	391	9105
+zho_Hans	ruby [[:word:]]	9105	9105
+zho_Hans	ruby \p{Word}	9105	9105
+zho_Hant	ruby \w	271	8525
+zho_Hant	ruby [[:word:]]	8525	8525
+zho_Hant	ruby \p{Word}	8525	8525
+zsm_Latn	ruby \w	7997	8003
+zsm_Latn	ruby [[:word:]]	8003	8003
+zsm_Latn	ruby \p{Word}	8003	8003
+zul_Latn	ruby \w	6592	6598
+zul_Latn	ruby [[:word:]]	6598	6598
+zul_Latn	ruby \p{Word}	6598	6598
+ace_Arab	php preg \w (/u)	7909	7909
+ace_Arab	php preg [\p{L}\p{N}_] (/u)	7908	7909
+ace_Latn	php preg \w (/u)	8011	8011
+ace_Latn	php preg [\p{L}\p{N}_] (/u)	8011	8011
+acm_Arab	php preg \w (/u)	7344	7344
+acm_Arab	php preg [\p{L}\p{N}_] (/u)	7188	7344
+acq_Arab	php preg \w (/u)	7556	7556
+acq_Arab	php preg [\p{L}\p{N}_] (/u)	7298	7556
+aeb_Arab	php preg \w (/u)	7462	7462
+aeb_Arab	php preg [\p{L}\p{N}_] (/u)	7037	7462
+afr_Latn	php preg \w (/u)	9183	9183
+afr_Latn	php preg [\p{L}\p{N}_] (/u)	9183	9183
+ajp_Arab	php preg \w (/u)	7158	7158
+ajp_Arab	php preg [\p{L}\p{N}_] (/u)	7090	7158
+aka_Latn	php preg \w (/u)	10280	10280
+aka_Latn	php preg [\p{L}\p{N}_] (/u)	10280	10280
+als_Latn	php preg \w (/u)	9713	9713
+als_Latn	php preg [\p{L}\p{N}_] (/u)	9713	9713
+amh_Ethi	php preg \w (/u)	6691	6691
+amh_Ethi	php preg [\p{L}\p{N}_] (/u)	6691	6691
+apc_Arab	php preg \w (/u)	7059	7059
+apc_Arab	php preg [\p{L}\p{N}_] (/u)	6861	7059
+arb_Arab	php preg \w (/u)	7725	7725
+arb_Arab	php preg [\p{L}\p{N}_] (/u)	7310	7725
+arb_Latn	php preg \w (/u)	9864	9864
+arb_Latn	php preg [\p{L}\p{N}_] (/u)	9864	9864
+ars_Arab	php preg \w (/u)	7719	7719
+ars_Arab	php preg [\p{L}\p{N}_] (/u)	7300	7719
+ary_Arab	php preg \w (/u)	7595	7595
+ary_Arab	php preg [\p{L}\p{N}_] (/u)	7442	7595
+arz_Arab	php preg \w (/u)	7661	7661
+arz_Arab	php preg [\p{L}\p{N}_] (/u)	7630	7661
+asm_Beng	php preg \w (/u)	1400	7454
+asm_Beng	php preg [\p{L}\p{N}_] (/u)	573	7454
+ast_Latn	php preg \w (/u)	8207	8207
+ast_Latn	php preg [\p{L}\p{N}_] (/u)	8207	8207
+awa_Deva	php preg \w (/u)	3464	9750
+awa_Deva	php preg [\p{L}\p{N}_] (/u)	1527	9750
+ayr_Latn	php preg \w (/u)	5959	5959
+ayr_Latn	php preg [\p{L}\p{N}_] (/u)	5959	5959
+azb_Arab	php preg \w (/u)	5226	5226
+azb_Arab	php preg [\p{L}\p{N}_] (/u)	5177	5226
+azj_Latn	php preg \w (/u)	7637	7637
+azj_Latn	php preg [\p{L}\p{N}_] (/u)	7637	7637
+bak_Cyrl	php preg \w (/u)	7142	7142
+bak_Cyrl	php preg [\p{L}\p{N}_] (/u)	7142	7142
+bam_Latn	php preg \w (/u)	8814	8814
+bam_Latn	php preg [\p{L}\p{N}_] (/u)	8814	8814
+ban_Latn	php preg \w (/u)	8101	8101
+ban_Latn	php preg [\p{L}\p{N}_] (/u)	8101	8101
+bel_Cyrl	php preg \w (/u)	8346	8346
+bel_Cyrl	php preg [\p{L}\p{N}_] (/u)	8346	8346
+bem_Latn	php preg \w (/u)	8858	8858
+bem_Latn	php preg [\p{L}\p{N}_] (/u)	8858	8858
+ben_Beng	php preg \w (/u)	1184	7697
+ben_Beng	php preg [\p{L}\p{N}_] (/u)	617	7697
+bho_Deva	php preg \w (/u)	5239	10458
+bho_Deva	php preg [\p{L}\p{N}_] (/u)	1838	10458
+bjn_Arab	php preg \w (/u)	7687	7687
+bjn_Arab	php preg [\p{L}\p{N}_] (/u)	7686	7687
+bjn_Latn	php preg \w (/u)	7557	7557
+bjn_Latn	php preg [\p{L}\p{N}_] (/u)	7557	7557
+bod_Tibt	php preg \w (/u)	14448	14448
+bod_Tibt	php preg [\p{L}\p{N}_] (/u)	4161	14448
+bos_Latn	php preg \w (/u)	8174	8174
+bos_Latn	php preg [\p{L}\p{N}_] (/u)	8174	8174
+bug_Latn	php preg \w (/u)	7343	7343
+bug_Latn	php preg [\p{L}\p{N}_] (/u)	7343	7343
+bul_Cyrl	php preg \w (/u)	8442	8442
+bul_Cyrl	php preg [\p{L}\p{N}_] (/u)	8442	8442
+cat_Latn	php preg \w (/u)	9193	9193
+cat_Latn	php preg [\p{L}\p{N}_] (/u)	9193	9193
+ceb_Latn	php preg \w (/u)	10436	10436
+ceb_Latn	php preg [\p{L}\p{N}_] (/u)	10436	10436
+ces_Latn	php preg \w (/u)	7508	7508
+ces_Latn	php preg [\p{L}\p{N}_] (/u)	7508	7508
+cjk_Latn	php preg \w (/u)	8089	8089
+cjk_Latn	php preg [\p{L}\p{N}_] (/u)	8089	8089
+ckb_Arab	php preg \w (/u)	7760	7760
+ckb_Arab	php preg [\p{L}\p{N}_] (/u)	7760	7760
+crh_Latn	php preg \w (/u)	7014	7014
+crh_Latn	php preg [\p{L}\p{N}_] (/u)	7014	7014
+cym_Latn	php preg \w (/u)	8926	8926
+cym_Latn	php preg [\p{L}\p{N}_] (/u)	8926	8926
+dan_Latn	php preg \w (/u)	8350	8350
+dan_Latn	php preg [\p{L}\p{N}_] (/u)	8350	8350
+deu_Latn	php preg \w (/u)	8648	8648
+deu_Latn	php preg [\p{L}\p{N}_] (/u)	8648	8648
+dik_Latn	php preg \w (/u)	9792	9792
+dik_Latn	php preg [\p{L}\p{N}_] (/u)	9370	9792
+dyu_Latn	php preg \w (/u)	9582	9582
+dyu_Latn	php preg [\p{L}\p{N}_] (/u)	9582	9582
+dzo_Tibt	php preg \w (/u)	16765	16765
+dzo_Tibt	php preg [\p{L}\p{N}_] (/u)	4477	16765
+ell_Grek	php preg \w (/u)	9326	9326
+ell_Grek	php preg [\p{L}\p{N}_] (/u)	9326	9326
+eng_Latn	php preg \w (/u)	8438	8438
+eng_Latn	php preg [\p{L}\p{N}_] (/u)	8438	8438
+epo_Latn	php preg \w (/u)	8197	8197
+epo_Latn	php preg [\p{L}\p{N}_] (/u)	8197	8197
+est_Latn	php preg \w (/u)	6526	6526
+est_Latn	php preg [\p{L}\p{N}_] (/u)	6526	6526
+eus_Latn	php preg \w (/u)	7413	7413
+eus_Latn	php preg [\p{L}\p{N}_] (/u)	7413	7413
+ewe_Latn	php preg \w (/u)	9044	9044
+ewe_Latn	php preg [\p{L}\p{N}_] (/u)	8977	9044
+fao_Latn	php preg \w (/u)	8240	8240
+fao_Latn	php preg [\p{L}\p{N}_] (/u)	8240	8240
+fij_Latn	php preg \w (/u)	11832	11832
+fij_Latn	php preg [\p{L}\p{N}_] (/u)	11832	11832
+fin_Latn	php preg \w (/u)	6306	6306
+fin_Latn	php preg [\p{L}\p{N}_] (/u)	6306	6306
+fon_Latn	php preg \w (/u)	12011	12011
+fon_Latn	php preg [\p{L}\p{N}_] (/u)	10825	12011
+fra_Latn	php preg \w (/u)	9422	9422
+fra_Latn	php preg [\p{L}\p{N}_] (/u)	9422	9422
+fur_Latn	php preg \w (/u)	10425	10425
+fur_Latn	php preg [\p{L}\p{N}_] (/u)	10425	10425
+fuv_Latn	php preg \w (/u)	8723	8723
+fuv_Latn	php preg [\p{L}\p{N}_] (/u)	8723	8723
+gaz_Latn	php preg \w (/u)	7206	7206
+gaz_Latn	php preg [\p{L}\p{N}_] (/u)	7206	7206
+gla_Latn	php preg \w (/u)	10864	10864
+gla_Latn	php preg [\p{L}\p{N}_] (/u)	10864	10864
+gle_Latn	php preg \w (/u)	9947	9947
+gle_Latn	php preg [\p{L}\p{N}_] (/u)	9947	9947
+glg_Latn	php preg \w (/u)	9248	9248
+glg_Latn	php preg [\p{L}\p{N}_] (/u)	9248	9248
+grn_Latn	php preg \w (/u)	6445	6445
+grn_Latn	php preg [\p{L}\p{N}_] (/u)	6378	6445
+guj_Gujr	php preg \w (/u)	2654	8209
+guj_Gujr	php preg [\p{L}\p{N}_] (/u)	687	8209
+hat_Latn	php preg \w (/u)	9088	9088
+hat_Latn	php preg [\p{L}\p{N}_] (/u)	9088	9088
+hau_Latn	php preg \w (/u)	9799	9799
+hau_Latn	php preg [\p{L}\p{N}_] (/u)	9799	9799
+heb_Hebr	php preg \w (/u)	6842	6842
+heb_Hebr	php preg [\p{L}\p{N}_] (/u)	6842	6842
+hin_Deva	php preg \w (/u)	4254	10024
+hin_Deva	php preg [\p{L}\p{N}_] (/u)	1246	10024
+hne_Deva	php preg \w (/u)	5028	10026
+hne_Deva	php preg [\p{L}\p{N}_] (/u)	2330	10026
+hrv_Latn	php preg \w (/u)	7863	7863
+hrv_Latn	php preg [\p{L}\p{N}_] (/u)	7863	7863
+hun_Latn	php preg \w (/u)	7430	7430
+hun_Latn	php preg [\p{L}\p{N}_] (/u)	7430	7430
+hye_Armn	php preg \w (/u)	7649	7649
+hye_Armn	php preg [\p{L}\p{N}_] (/u)	7649	7649
+ibo_Latn	php preg \w (/u)	9430	9430
+ibo_Latn	php preg [\p{L}\p{N}_] (/u)	9428	9430
+ilo_Latn	php preg \w (/u)	10244	10244
+ilo_Latn	php preg [\p{L}\p{N}_] (/u)	10244	10244
+ind_Latn	php preg \w (/u)	7799	7799
+ind_Latn	php preg [\p{L}\p{N}_] (/u)	7799	7799
+isl_Latn	php preg \w (/u)	8007	8007
+isl_Latn	php preg [\p{L}\p{N}_] (/u)	8007	8007
+ita_Latn	php preg \w (/u)	9314	9314
+ita_Latn	php preg [\p{L}\p{N}_] (/u)	9314	9314
+jav_Latn	php preg \w (/u)	7845	7845
+jav_Latn	php preg [\p{L}\p{N}_] (/u)	7845	7845
+jpn_Jpan	php preg \w (/u)	11794	11794
+jpn_Jpan	php preg [\p{L}\p{N}_] (/u)	11794	11794
+kab_Latn	php preg \w (/u)	9334	9334
+kab_Latn	php preg [\p{L}\p{N}_] (/u)	9334	9334
+kac_Latn	php preg \w (/u)	14135	14135
+kac_Latn	php preg [\p{L}\p{N}_] (/u)	14135	14135
+kam_Latn	php preg \w (/u)	8088	8088
+kam_Latn	php preg [\p{L}\p{N}_] (/u)	8088	8088
+kan_Knda	php preg \w (/u)	1429	6283
+kan_Knda	php preg [\p{L}\p{N}_] (/u)	432	6283
+kas_Arab	php preg \w (/u)	8952	8952
+kas_Arab	php preg [\p{L}\p{N}_] (/u)	5343	8952
+kas_Deva	php preg \w (/u)	3822	9569
+kas_Deva	php preg [\p{L}\p{N}_] (/u)	1713	9569
+kat_Geor	php preg \w (/u)	6863	6863
+kat_Geor	php preg [\p{L}\p{N}_] (/u)	6863	6863
+kaz_Cyrl	php preg \w (/u)	6952	6952
+kaz_Cyrl	php preg [\p{L}\p{N}_] (/u)	6952	6952
+kbp_Latn	php preg \w (/u)	10615	10615
+kbp_Latn	php preg [\p{L}\p{N}_] (/u)	10615	10615
+kea_Latn	php preg \w (/u)	8888	8888
+kea_Latn	php preg [\p{L}\p{N}_] (/u)	8888	8888
+khk_Cyrl	php preg \w (/u)	7702	7702
+khk_Cyrl	php preg [\p{L}\p{N}_] (/u)	7702	7702
+khm_Khmr	php preg \w (/u)	4725	12258
+khm_Khmr	php preg [\p{L}\p{N}_] (/u)	1075	12258
+kik_Latn	php preg \w (/u)	9433	9433
+kik_Latn	php preg [\p{L}\p{N}_] (/u)	9433	9433
+kin_Latn	php preg \w (/u)	7304	7304
+kin_Latn	php preg [\p{L}\p{N}_] (/u)	7304	7304
+kir_Cyrl	php preg \w (/u)	6902	6902
+kir_Cyrl	php preg [\p{L}\p{N}_] (/u)	6902	6902
+kmb_Latn	php preg \w (/u)	9038	9038
+kmb_Latn	php preg [\p{L}\p{N}_] (/u)	9038	9038
+kmr_Latn	php preg \w (/u)	8919	8919
+kmr_Latn	php preg [\p{L}\p{N}_] (/u)	8919	8919
+knc_Arab	php preg \w (/u)	7601	7601
+knc_Arab	php preg [\p{L}\p{N}_] (/u)	816	7601
+knc_Latn	php preg \w (/u)	9711	9711
+knc_Latn	php preg [\p{L}\p{N}_] (/u)	9711	9711
+kon_Latn	php preg \w (/u)	10700	10700
+kon_Latn	php preg [\p{L}\p{N}_] (/u)	10700	10700
+kor_Hang	php preg \w (/u)	6390	6390
+kor_Hang	php preg [\p{L}\p{N}_] (/u)	6390	6390
+lao_Laoo	php preg \w (/u)	11213	11213
+lao_Laoo	php preg [\p{L}\p{N}_] (/u)	4008	11213
+lij_Latn	php preg \w (/u)	9725	9725
+lij_Latn	php preg [\p{L}\p{N}_] (/u)	9725	9725
+lim_Latn	php preg \w (/u)	8966	8966
+lim_Latn	php preg [\p{L}\p{N}_] (/u)	8966	8966
+lin_Latn	php preg \w (/u)	9351	9351
+lin_Latn	php preg [\p{L}\p{N}_] (/u)	9351	9351
+lit_Latn	php preg \w (/u)	6832	6832
+lit_Latn	php preg [\p{L}\p{N}_] (/u)	6832	6832
+lmo_Latn	php preg \w (/u)	10990	10990
+lmo_Latn	php preg [\p{L}\p{N}_] (/u)	10990	10990
+ltg_Latn	php preg \w (/u)	7048	7048
+ltg_Latn	php preg [\p{L}\p{N}_] (/u)	7048	7048
+ltz_Latn	php preg \w (/u)	8357	8357
+ltz_Latn	php preg [\p{L}\p{N}_] (/u)	8357	8357
+lua_Latn	php preg \w (/u)	8808	8808
+lua_Latn	php preg [\p{L}\p{N}_] (/u)	8808	8808
+lug_Latn	php preg \w (/u)	6635	6635
+lug_Latn	php preg [\p{L}\p{N}_] (/u)	6635	6635
+luo_Latn	php preg \w (/u)	9436	9436
+luo_Latn	php preg [\p{L}\p{N}_] (/u)	9436	9436
+lus_Latn	php preg \w (/u)	10622	10622
+lus_Latn	php preg [\p{L}\p{N}_] (/u)	10622	10622
+lvs_Latn	php preg \w (/u)	7286	7286
+lvs_Latn	php preg [\p{L}\p{N}_] (/u)	7286	7286
+mag_Deva	php preg \w (/u)	4980	9780
+mag_Deva	php preg [\p{L}\p{N}_] (/u)	1912	9780
+mai_Deva	php preg \w (/u)	4412	9513
+mai_Deva	php preg [\p{L}\p{N}_] (/u)	1785	9513
+mal_Mlym	php preg \w (/u)	1045	5769
+mal_Mlym	php preg [\p{L}\p{N}_] (/u)	321	5769
+mar_Deva	php preg \w (/u)	1800	7493
+mar_Deva	php preg [\p{L}\p{N}_] (/u)	460	7493
+min_Arab	php preg \w (/u)	7998	7998
+min_Arab	php preg [\p{L}\p{N}_] (/u)	7997	7998
+min_Latn	php preg \w (/u)	8019	8019
+min_Latn	php preg [\p{L}\p{N}_] (/u)	8019	8019
+mkd_Cyrl	php preg \w (/u)	8523	8523
+mkd_Cyrl	php preg [\p{L}\p{N}_] (/u)	8523	8523
+mlt_Latn	php preg \w (/u)	9111	9111
+mlt_Latn	php preg [\p{L}\p{N}_] (/u)	9111	9111
+mni_Beng	php preg \w (/u)	640	7558
+mni_Beng	php preg [\p{L}\p{N}_] (/u)	316	7558
+mos_Latn	php preg \w (/u)	9973	9973
+mos_Latn	php preg [\p{L}\p{N}_] (/u)	9973	9973
+mri_Latn	php preg \w (/u)	11880	11880
+mri_Latn	php preg [\p{L}\p{N}_] (/u)	11880	11880
+mya_Mymr	php preg \w (/u)	6884	13734
+mya_Mymr	php preg [\p{L}\p{N}_] (/u)	1116	13734
+nld_Latn	php preg \w (/u)	9110	9110
+nld_Latn	php preg [\p{L}\p{N}_] (/u)	9110	9110
+nno_Latn	php preg \w (/u)	8518	8518
+nno_Latn	php preg [\p{L}\p{N}_] (/u)	8518	8518
+nob_Latn	php preg \w (/u)	8379	8379
+nob_Latn	php preg [\p{L}\p{N}_] (/u)	8379	8379
+npi_Deva	php preg \w (/u)	2144	7364
+npi_Deva	php preg [\p{L}\p{N}_] (/u)	837	7364
+nso_Latn	php preg \w (/u)	11114	11114
+nso_Latn	php preg [\p{L}\p{N}_] (/u)	11114	11114
+nus_Latn	php preg \w (/u)	11373	11373
+nus_Latn	php preg [\p{L}\p{N}_] (/u)	8678	11373
+nya_Latn	php preg \w (/u)	7660	7660
+nya_Latn	php preg [\p{L}\p{N}_] (/u)	7660	7660
+oci_Latn	php preg \w (/u)	8996	8996
+oci_Latn	php preg [\p{L}\p{N}_] (/u)	8996	8996
+ory_Orya	php preg \w (/u)	2520	7612
+ory_Orya	php preg [\p{L}\p{N}_] (/u)	642	7612
+pag_Latn	php preg \w (/u)	8979	8979
+pag_Latn	php preg [\p{L}\p{N}_] (/u)	8979	8979
+pan_Guru	php preg \w (/u)	4404	10155
+pan_Guru	php preg [\p{L}\p{N}_] (/u)	1049	10155
+pap_Latn	php preg \w (/u)	9952	9952
+pap_Latn	php preg [\p{L}\p{N}_] (/u)	9952	9952
+pbt_Arab	php preg \w (/u)	10436	10436
+pbt_Arab	php preg [\p{L}\p{N}_] (/u)	10427	10436
+pes_Arab	php preg \w (/u)	8722	8722
+pes_Arab	php preg [\p{L}\p{N}_] (/u)	8692	8722
+plt_Latn	php preg \w (/u)	8266	8266
+plt_Latn	php preg [\p{L}\p{N}_] (/u)	8266	8266
+pol_Latn	php preg \w (/u)	7680	7680
+pol_Latn	php preg [\p{L}\p{N}_] (/u)	7680	7680
+por_Latn	php preg \w (/u)	9201	9201
+por_Latn	php preg [\p{L}\p{N}_] (/u)	9201	9201
+prs_Arab	php preg \w (/u)	9302	9302
+prs_Arab	php preg [\p{L}\p{N}_] (/u)	9255	9302
+quy_Latn	php preg \w (/u)	6315	6315
+quy_Latn	php preg [\p{L}\p{N}_] (/u)	6315	6315
+ron_Latn	php preg \w (/u)	9551	9551
+ron_Latn	php preg [\p{L}\p{N}_] (/u)	9551	9551
+run_Latn	php preg \w (/u)	7459	7459
+run_Latn	php preg [\p{L}\p{N}_] (/u)	7459	7459
+rus_Cyrl	php preg \w (/u)	7863	7863
+rus_Cyrl	php preg [\p{L}\p{N}_] (/u)	7863	7863
+sag_Latn	php preg \w (/u)	12912	12912
+sag_Latn	php preg [\p{L}\p{N}_] (/u)	12912	12912
+san_Deva	php preg \w (/u)	1867	6226
+san_Deva	php preg [\p{L}\p{N}_] (/u)	528	6226
+sat_Olck	php preg \w (/u)	9523	9523
+sat_Olck	php preg [\p{L}\p{N}_] (/u)	9523	9523
+scn_Latn	php preg \w (/u)	8329	8329
+scn_Latn	php preg [\p{L}\p{N}_] (/u)	8329	8329
+shn_Mymr	php preg \w (/u)	6118	17246
+shn_Mymr	php preg [\p{L}\p{N}_] (/u)	1878	17246
+sin_Sinh	php preg \w (/u)	3941	7650
+sin_Sinh	php preg [\p{L}\p{N}_] (/u)	1304	7650
+slk_Latn	php preg \w (/u)	7641	7641
+slk_Latn	php preg [\p{L}\p{N}_] (/u)	7641	7641
+slv_Latn	php preg \w (/u)	8060	8060
+slv_Latn	php preg [\p{L}\p{N}_] (/u)	8060	8060
+smo_Latn	php preg \w (/u)	11657	11657
+smo_Latn	php preg [\p{L}\p{N}_] (/u)	11657	11657
+sna_Latn	php preg \w (/u)	6812	6812
+sna_Latn	php preg [\p{L}\p{N}_] (/u)	6812	6812
+snd_Arab	php preg \w (/u)	9318	9318
+snd_Arab	php preg [\p{L}\p{N}_] (/u)	9114	9318
+som_Latn	php preg \w (/u)	9066	9066
+som_Latn	php preg [\p{L}\p{N}_] (/u)	9066	9066
+sot_Latn	php preg \w (/u)	11165	11165
+sot_Latn	php preg [\p{L}\p{N}_] (/u)	11165	11165
+spa_Latn	php preg \w (/u)	10205	10205
+spa_Latn	php preg [\p{L}\p{N}_] (/u)	10205	10205
+srd_Latn	php preg \w (/u)	9538	9538
+srd_Latn	php preg [\p{L}\p{N}_] (/u)	9538	9538
+srp_Cyrl	php preg \w (/u)	8254	8254
+srp_Cyrl	php preg [\p{L}\p{N}_] (/u)	8254	8254
+ssw_Latn	php preg \w (/u)	6441	6441
+ssw_Latn	php preg [\p{L}\p{N}_] (/u)	6441	6441
+sun_Latn	php preg \w (/u)	7770	7770
+sun_Latn	php preg [\p{L}\p{N}_] (/u)	7770	7770
+swe_Latn	php preg \w (/u)	7907	7907
+swe_Latn	php preg [\p{L}\p{N}_] (/u)	7907	7907
+swh_Latn	php preg \w (/u)	8285	8285
+swh_Latn	php preg [\p{L}\p{N}_] (/u)	8285	8285
+szl_Latn	php preg \w (/u)	7617	7617
+szl_Latn	php preg [\p{L}\p{N}_] (/u)	7617	7617
+tam_Taml	php preg \w (/u)	792	6612
+tam_Taml	php preg [\p{L}\p{N}_] (/u)	259	6612
+taq_Latn	php preg \w (/u)	8841	8841
+taq_Latn	php preg [\p{L}\p{N}_] (/u)	8841	8841
+taq_Tfng	php preg \w (/u)	10412	10412
+taq_Tfng	php preg [\p{L}\p{N}_] (/u)	10381	10412
+tat_Cyrl	php preg \w (/u)	6979	6979
+tat_Cyrl	php preg [\p{L}\p{N}_] (/u)	6979	6979
+tel_Telu	php preg \w (/u)	3168	6557
+tel_Telu	php preg [\p{L}\p{N}_] (/u)	571	6557
+tgk_Cyrl	php preg \w (/u)	8820	8820
+tgk_Cyrl	php preg [\p{L}\p{N}_] (/u)	8820	8820
+tgl_Latn	php preg \w (/u)	10475	10475
+tgl_Latn	php preg [\p{L}\p{N}_] (/u)	10475	10475
+tha_Thai	php preg \w (/u)	12355	12355
+tha_Thai	php preg [\p{L}\p{N}_] (/u)	4847	12355
+tir_Ethi	php preg \w (/u)	7489	7489
+tir_Ethi	php preg [\p{L}\p{N}_] (/u)	7488	7489
+tpi_Latn	php preg \w (/u)	12680	12680
+tpi_Latn	php preg [\p{L}\p{N}_] (/u)	12680	12680
+tsn_Latn	php preg \w (/u)	11864	11864
+tsn_Latn	php preg [\p{L}\p{N}_] (/u)	11864	11864
+tso_Latn	php preg \w (/u)	10419	10419
+tso_Latn	php preg [\p{L}\p{N}_] (/u)	10419	10419
+tuk_Latn	php preg \w (/u)	7395	7395
+tuk_Latn	php preg [\p{L}\p{N}_] (/u)	7395	7395
+tum_Latn	php preg \w (/u)	9531	9531
+tum_Latn	php preg [\p{L}\p{N}_] (/u)	9531	9531
+tur_Latn	php preg \w (/u)	6640	6640
+tur_Latn	php preg [\p{L}\p{N}_] (/u)	6640	6640
+twi_Latn	php preg \w (/u)	9554	9554
+twi_Latn	php preg [\p{L}\p{N}_] (/u)	9554	9554
+tzm_Tfng	php preg \w (/u)	8691	8691
+tzm_Tfng	php preg [\p{L}\p{N}_] (/u)	8691	8691
+uig_Arab	php preg \w (/u)	6655	6655
+uig_Arab	php preg [\p{L}\p{N}_] (/u)	6655	6655
+ukr_Cyrl	php preg \w (/u)	7560	7560
+ukr_Cyrl	php preg [\p{L}\p{N}_] (/u)	7560	7560
+umb_Latn	php preg \w (/u)	6858	6858
+umb_Latn	php preg [\p{L}\p{N}_] (/u)	6858	6858
+urd_Arab	php preg \w (/u)	10909	10909
+urd_Arab	php preg [\p{L}\p{N}_] (/u)	10814	10909
+uzn_Latn	php preg \w (/u)	6400	6400
+uzn_Latn	php preg [\p{L}\p{N}_] (/u)	6400	6400
+vec_Latn	php preg \w (/u)	9061	9061
+vec_Latn	php preg [\p{L}\p{N}_] (/u)	9061	9061
+vie_Latn	php preg \w (/u)	11936	11936
+vie_Latn	php preg [\p{L}\p{N}_] (/u)	11936	11936
+war_Latn	php preg \w (/u)	10803	10803
+war_Latn	php preg [\p{L}\p{N}_] (/u)	10803	10803
+wol_Latn	php preg \w (/u)	9824	9824
+wol_Latn	php preg [\p{L}\p{N}_] (/u)	9824	9824
+xho_Latn	php preg \w (/u)	6446	6446
+xho_Latn	php preg [\p{L}\p{N}_] (/u)	6446	6446
+ydd_Hebr	php preg \w (/u)	9027	9027
+ydd_Hebr	php preg [\p{L}\p{N}_] (/u)	9027	9027
+yor_Latn	php preg \w (/u)	9714	9714
+yor_Latn	php preg [\p{L}\p{N}_] (/u)	8305	9714
+yue_Hant	php preg \w (/u)	8294	8294
+yue_Hant	php preg [\p{L}\p{N}_] (/u)	8294	8294
+zho_Hans	php preg \w (/u)	9105	9105
+zho_Hans	php preg [\p{L}\p{N}_] (/u)	9105	9105
+zho_Hant	php preg \w (/u)	8525	8525
+zho_Hant	php preg [\p{L}\p{N}_] (/u)	8525	8525
+zsm_Latn	php preg \w (/u)	8003	8003
+zsm_Latn	php preg [\p{L}\p{N}_] (/u)	8003	8003
+zul_Latn	php preg \w (/u)	6598	6598
+zul_Latn	php preg [\p{L}\p{N}_] (/u)	6598	6598
+ace_Arab	perl \w	7909	7909
+ace_Latn	perl \w	8011	8011
+acm_Arab	perl \w	7344	7344
+acq_Arab	perl \w	7556	7556
+aeb_Arab	perl \w	7462	7462
+afr_Latn	perl \w	9183	9183
+ajp_Arab	perl \w	7158	7158
+aka_Latn	perl \w	10280	10280
+als_Latn	perl \w	9713	9713
+amh_Ethi	perl \w	6691	6691
+apc_Arab	perl \w	7059	7059
+arb_Arab	perl \w	7725	7725
+arb_Latn	perl \w	9864	9864
+ars_Arab	perl \w	7719	7719
+ary_Arab	perl \w	7595	7595
+arz_Arab	perl \w	7661	7661
+asm_Beng	perl \w	7454	7454
+ast_Latn	perl \w	8207	8207
+awa_Deva	perl \w	9750	9750
+ayr_Latn	perl \w	5959	5959
+azb_Arab	perl \w	5226	5226
+azj_Latn	perl \w	7637	7637
+bak_Cyrl	perl \w	7142	7142
+bam_Latn	perl \w	8814	8814
+ban_Latn	perl \w	8101	8101
+bel_Cyrl	perl \w	8346	8346
+bem_Latn	perl \w	8858	8858
+ben_Beng	perl \w	7697	7697
+bho_Deva	perl \w	10458	10458
+bjn_Arab	perl \w	7687	7687
+bjn_Latn	perl \w	7557	7557
+bod_Tibt	perl \w	14448	14448
+bos_Latn	perl \w	8174	8174
+bug_Latn	perl \w	7343	7343
+bul_Cyrl	perl \w	8442	8442
+cat_Latn	perl \w	9193	9193
+ceb_Latn	perl \w	10436	10436
+ces_Latn	perl \w	7508	7508
+cjk_Latn	perl \w	8089	8089
+ckb_Arab	perl \w	7760	7760
+crh_Latn	perl \w	7014	7014
+cym_Latn	perl \w	8926	8926
+dan_Latn	perl \w	8350	8350
+deu_Latn	perl \w	8648	8648
+dik_Latn	perl \w	9792	9792
+dyu_Latn	perl \w	9582	9582
+dzo_Tibt	perl \w	16765	16765
+ell_Grek	perl \w	9326	9326
+eng_Latn	perl \w	8438	8438
+epo_Latn	perl \w	8197	8197
+est_Latn	perl \w	6526	6526
+eus_Latn	perl \w	7413	7413
+ewe_Latn	perl \w	9044	9044
+fao_Latn	perl \w	8240	8240
+fij_Latn	perl \w	11832	11832
+fin_Latn	perl \w	6306	6306
+fon_Latn	perl \w	12011	12011
+fra_Latn	perl \w	9422	9422
+fur_Latn	perl \w	10425	10425
+fuv_Latn	perl \w	8723	8723
+gaz_Latn	perl \w	7206	7206
+gla_Latn	perl \w	10864	10864
+gle_Latn	perl \w	9947	9947
+glg_Latn	perl \w	9248	9248
+grn_Latn	perl \w	6445	6445
+guj_Gujr	perl \w	8209	8209
+hat_Latn	perl \w	9088	9088
+hau_Latn	perl \w	9799	9799
+heb_Hebr	perl \w	6842	6842
+hin_Deva	perl \w	10024	10024
+hne_Deva	perl \w	10026	10026
+hrv_Latn	perl \w	7863	7863
+hun_Latn	perl \w	7430	7430
+hye_Armn	perl \w	7649	7649
+ibo_Latn	perl \w	9430	9430
+ilo_Latn	perl \w	10244	10244
+ind_Latn	perl \w	7799	7799
+isl_Latn	perl \w	8007	8007
+ita_Latn	perl \w	9314	9314
+jav_Latn	perl \w	7845	7845
+jpn_Jpan	perl \w	11794	11794
+kab_Latn	perl \w	9334	9334
+kac_Latn	perl \w	14135	14135
+kam_Latn	perl \w	8088	8088
+kan_Knda	perl \w	6283	6283
+kas_Arab	perl \w	8952	8952
+kas_Deva	perl \w	9569	9569
+kat_Geor	perl \w	6863	6863
+kaz_Cyrl	perl \w	6952	6952
+kbp_Latn	perl \w	10615	10615
+kea_Latn	perl \w	8888	8888
+khk_Cyrl	perl \w	7702	7702
+khm_Khmr	perl \w	12258	12258
+kik_Latn	perl \w	9433	9433
+kin_Latn	perl \w	7304	7304
+kir_Cyrl	perl \w	6902	6902
+kmb_Latn	perl \w	9038	9038
+kmr_Latn	perl \w	8919	8919
+knc_Arab	perl \w	7601	7601
+knc_Latn	perl \w	9711	9711
+kon_Latn	perl \w	10700	10700
+kor_Hang	perl \w	6390	6390
+lao_Laoo	perl \w	11213	11213
+lij_Latn	perl \w	9725	9725
+lim_Latn	perl \w	8966	8966
+lin_Latn	perl \w	9351	9351
+lit_Latn	perl \w	6832	6832
+lmo_Latn	perl \w	10990	10990
+ltg_Latn	perl \w	7048	7048
+ltz_Latn	perl \w	8357	8357
+lua_Latn	perl \w	8808	8808
+lug_Latn	perl \w	6635	6635
+luo_Latn	perl \w	9436	9436
+lus_Latn	perl \w	10622	10622
+lvs_Latn	perl \w	7286	7286
+mag_Deva	perl \w	9780	9780
+mai_Deva	perl \w	9513	9513
+mal_Mlym	perl \w	5769	5769
+mar_Deva	perl \w	7493	7493
+min_Arab	perl \w	7998	7998
+min_Latn	perl \w	8019	8019
+mkd_Cyrl	perl \w	8523	8523
+mlt_Latn	perl \w	9111	9111
+mni_Beng	perl \w	7558	7558
+mos_Latn	perl \w	9973	9973
+mri_Latn	perl \w	11880	11880
+mya_Mymr	perl \w	13734	13734
+nld_Latn	perl \w	9110	9110
+nno_Latn	perl \w	8518	8518
+nob_Latn	perl \w	8379	8379
+npi_Deva	perl \w	7364	7364
+nso_Latn	perl \w	11114	11114
+nus_Latn	perl \w	11373	11373
+nya_Latn	perl \w	7660	7660
+oci_Latn	perl \w	8996	8996
+ory_Orya	perl \w	7612	7612
+pag_Latn	perl \w	8979	8979
+pan_Guru	perl \w	10155	10155
+pap_Latn	perl \w	9952	9952
+pbt_Arab	perl \w	10436	10436
+pes_Arab	perl \w	8722	8722
+plt_Latn	perl \w	8266	8266
+pol_Latn	perl \w	7680	7680
+por_Latn	perl \w	9201	9201
+prs_Arab	perl \w	9302	9302
+quy_Latn	perl \w	6315	6315
+ron_Latn	perl \w	9551	9551
+run_Latn	perl \w	7459	7459
+rus_Cyrl	perl \w	7863	7863
+sag_Latn	perl \w	12912	12912
+san_Deva	perl \w	6226	6226
+sat_Olck	perl \w	9523	9523
+scn_Latn	perl \w	8329	8329
+shn_Mymr	perl \w	17246	17246
+sin_Sinh	perl \w	7650	7650
+slk_Latn	perl \w	7641	7641
+slv_Latn	perl \w	8060	8060
+smo_Latn	perl \w	11657	11657
+sna_Latn	perl \w	6812	6812
+snd_Arab	perl \w	9318	9318
+som_Latn	perl \w	9066	9066
+sot_Latn	perl \w	11165	11165
+spa_Latn	perl \w	10205	10205
+srd_Latn	perl \w	9538	9538
+srp_Cyrl	perl \w	8254	8254
+ssw_Latn	perl \w	6441	6441
+sun_Latn	perl \w	7770	7770
+swe_Latn	perl \w	7907	7907
+swh_Latn	perl \w	8285	8285
+szl_Latn	perl \w	7617	7617
+tam_Taml	perl \w	6612	6612
+taq_Latn	perl \w	8841	8841
+taq_Tfng	perl \w	10412	10412
+tat_Cyrl	perl \w	6979	6979
+tel_Telu	perl \w	6557	6557
+tgk_Cyrl	perl \w	8820	8820
+tgl_Latn	perl \w	10475	10475
+tha_Thai	perl \w	12355	12355
+tir_Ethi	perl \w	7489	7489
+tpi_Latn	perl \w	12680	12680
+tsn_Latn	perl \w	11864	11864
+tso_Latn	perl \w	10419	10419
+tuk_Latn	perl \w	7395	7395
+tum_Latn	perl \w	9531	9531
+tur_Latn	perl \w	6640	6640
+twi_Latn	perl \w	9554	9554
+tzm_Tfng	perl \w	8691	8691
+uig_Arab	perl \w	6655	6655
+ukr_Cyrl	perl \w	7560	7560
+umb_Latn	perl \w	6858	6858
+urd_Arab	perl \w	10909	10909
+uzn_Latn	perl \w	6400	6400
+vec_Latn	perl \w	9061	9061
+vie_Latn	perl \w	11936	11936
+war_Latn	perl \w	10803	10803
+wol_Latn	perl \w	9824	9824
+xho_Latn	perl \w	6446	6446
+ydd_Hebr	perl \w	9027	9027
+yor_Latn	perl \w	9714	9714
+yue_Hant	perl \w	8294	8294
+zho_Hans	perl \w	9105	9105
+zho_Hant	perl \w	8525	8525
+zsm_Latn	perl \w	8003	8003
+zul_Latn	perl \w	6598	6598
+ace_Arab	java \w	2	7909
+ace_Arab	java \w UNICODE_CHARACTER_CLASS	7909	7909
+ace_Arab	java [\p{L}\p{N}_] (common idiom)	7908	7909
+ace_Latn	java \w	6552	8011
+ace_Latn	java \w UNICODE_CHARACTER_CLASS	8011	8011
+ace_Latn	java [\p{L}\p{N}_] (common idiom)	8011	8011
+acm_Arab	java \w	167	7344
+acm_Arab	java \w UNICODE_CHARACTER_CLASS	7344	7344
+acm_Arab	java [\p{L}\p{N}_] (common idiom)	7188	7344
+acq_Arab	java \w	158	7556
+acq_Arab	java \w UNICODE_CHARACTER_CLASS	7556	7556
+acq_Arab	java [\p{L}\p{N}_] (common idiom)	7298	7556
+aeb_Arab	java \w	162	7462
+aeb_Arab	java \w UNICODE_CHARACTER_CLASS	7462	7462
+aeb_Arab	java [\p{L}\p{N}_] (common idiom)	7037	7462
+afr_Latn	java \w	9031	9183
+afr_Latn	java \w UNICODE_CHARACTER_CLASS	9183	9183
+afr_Latn	java [\p{L}\p{N}_] (common idiom)	9183	9183
+ajp_Arab	java \w	214	7158
+ajp_Arab	java \w UNICODE_CHARACTER_CLASS	7158	7158
+ajp_Arab	java [\p{L}\p{N}_] (common idiom)	7090	7158
+aka_Latn	java \w	6938	10280
+aka_Latn	java \w UNICODE_CHARACTER_CLASS	10280	10280
+aka_Latn	java [\p{L}\p{N}_] (common idiom)	10280	10280
+als_Latn	java \w	5788	9713
+als_Latn	java \w UNICODE_CHARACTER_CLASS	9713	9713
+als_Latn	java [\p{L}\p{N}_] (common idiom)	9713	9713
+amh_Ethi	java \w	150	6691
+amh_Ethi	java \w UNICODE_CHARACTER_CLASS	6691	6691
+amh_Ethi	java [\p{L}\p{N}_] (common idiom)	6691	6691
+apc_Arab	java \w	224	7059
+apc_Arab	java \w UNICODE_CHARACTER_CLASS	7059	7059
+apc_Arab	java [\p{L}\p{N}_] (common idiom)	6861	7059
+arb_Arab	java \w	160	7725
+arb_Arab	java \w UNICODE_CHARACTER_CLASS	7725	7725
+arb_Arab	java [\p{L}\p{N}_] (common idiom)	7310	7725
+arb_Latn	java \w	9860	9864
+arb_Latn	java \w UNICODE_CHARACTER_CLASS	9864	9864
+arb_Latn	java [\p{L}\p{N}_] (common idiom)	9864	9864
+ars_Arab	java \w	121	7719
+ars_Arab	java \w UNICODE_CHARACTER_CLASS	7719	7719
+ars_Arab	java [\p{L}\p{N}_] (common idiom)	7300	7719
+ary_Arab	java \w	177	7595
+ary_Arab	java \w UNICODE_CHARACTER_CLASS	7595	7595
+ary_Arab	java [\p{L}\p{N}_] (common idiom)	7442	7595
+arz_Arab	java \w	149	7661
+arz_Arab	java \w UNICODE_CHARACTER_CLASS	7661	7661
+arz_Arab	java [\p{L}\p{N}_] (common idiom)	7630	7661
+asm_Beng	java \w	119	7454
+asm_Beng	java \w UNICODE_CHARACTER_CLASS	7454	7454
+asm_Beng	java [\p{L}\p{N}_] (common idiom)	573	7454
+ast_Latn	java \w	7107	8207
+ast_Latn	java \w UNICODE_CHARACTER_CLASS	8207	8207
+ast_Latn	java [\p{L}\p{N}_] (common idiom)	8207	8207
+awa_Deva	java \w	158	9750
+awa_Deva	java \w UNICODE_CHARACTER_CLASS	9750	9750
+awa_Deva	java [\p{L}\p{N}_] (common idiom)	1527	9750
+ayr_Latn	java \w	5190	5959
+ayr_Latn	java \w UNICODE_CHARACTER_CLASS	5959	5959
+ayr_Latn	java [\p{L}\p{N}_] (common idiom)	5959	5959
+azb_Arab	java \w	64	5226
+azb_Arab	java \w UNICODE_CHARACTER_CLASS	5226	5226
+azb_Arab	java [\p{L}\p{N}_] (common idiom)	5177	5226
+azj_Latn	java \w	2840	7637
+azj_Latn	java \w UNICODE_CHARACTER_CLASS	7637	7637
+azj_Latn	java [\p{L}\p{N}_] (common idiom)	7637	7637
+bak_Cyrl	java \w	227	7142
+bak_Cyrl	java \w UNICODE_CHARACTER_CLASS	7142	7142
+bak_Cyrl	java [\p{L}\p{N}_] (common idiom)	7142	7142
+bam_Latn	java \w	6130	8814
+bam_Latn	java \w UNICODE_CHARACTER_CLASS	8814	8814
+bam_Latn	java [\p{L}\p{N}_] (common idiom)	8814	8814
+ban_Latn	java \w	7887	8101
+ban_Latn	java \w UNICODE_CHARACTER_CLASS	8101	8101
+ban_Latn	java [\p{L}\p{N}_] (common idiom)	8101	8101
+bel_Cyrl	java \w	175	8346
+bel_Cyrl	java \w UNICODE_CHARACTER_CLASS	8346	8346
+bel_Cyrl	java [\p{L}\p{N}_] (common idiom)	8346	8346
+bem_Latn	java \w	8853	8858
+bem_Latn	java \w UNICODE_CHARACTER_CLASS	8858	8858
+bem_Latn	java [\p{L}\p{N}_] (common idiom)	8858	8858
+ben_Beng	java \w	128	7697
+ben_Beng	java \w UNICODE_CHARACTER_CLASS	7697	7697
+ben_Beng	java [\p{L}\p{N}_] (common idiom)	617	7697
+bho_Deva	java \w	216	10458
+bho_Deva	java \w UNICODE_CHARACTER_CLASS	10458	10458
+bho_Deva	java [\p{L}\p{N}_] (common idiom)	1838	10458
+bjn_Arab	java \w	0	7687
+bjn_Arab	java \w UNICODE_CHARACTER_CLASS	7687	7687
+bjn_Arab	java [\p{L}\p{N}_] (common idiom)	7686	7687
+bjn_Latn	java \w	7553	7557
+bjn_Latn	java \w UNICODE_CHARACTER_CLASS	7557	7557
+bjn_Latn	java [\p{L}\p{N}_] (common idiom)	7557	7557
+bod_Tibt	java \w	108	14448
+bod_Tibt	java \w UNICODE_CHARACTER_CLASS	14448	14448
+bod_Tibt	java [\p{L}\p{N}_] (common idiom)	4161	14448
+bos_Latn	java \w	7019	8174
+bos_Latn	java \w UNICODE_CHARACTER_CLASS	8174	8174
+bos_Latn	java [\p{L}\p{N}_] (common idiom)	8174	8174
+bug_Latn	java \w	6381	7343
+bug_Latn	java \w UNICODE_CHARACTER_CLASS	7343	7343
+bug_Latn	java [\p{L}\p{N}_] (common idiom)	7343	7343
+bul_Cyrl	java \w	242	8442
+bul_Cyrl	java \w UNICODE_CHARACTER_CLASS	8442	8442
+bul_Cyrl	java [\p{L}\p{N}_] (common idiom)	8442	8442
+cat_Latn	java \w	8266	9193
+cat_Latn	java \w UNICODE_CHARACTER_CLASS	9193	9193
+cat_Latn	java [\p{L}\p{N}_] (common idiom)	9193	9193
+ceb_Latn	java \w	10431	10436
+ceb_Latn	java \w UNICODE_CHARACTER_CLASS	10436	10436
+ceb_Latn	java [\p{L}\p{N}_] (common idiom)	10436	10436
+ces_Latn	java \w	3873	7508
+ces_Latn	java \w UNICODE_CHARACTER_CLASS	7508	7508
+ces_Latn	java [\p{L}\p{N}_] (common idiom)	7508	7508
+cjk_Latn	java \w	8008	8089
+cjk_Latn	java \w UNICODE_CHARACTER_CLASS	8089	8089
+cjk_Latn	java [\p{L}\p{N}_] (common idiom)	8089	8089
+ckb_Arab	java \w	92	7760
+ckb_Arab	java \w UNICODE_CHARACTER_CLASS	7760	7760
+ckb_Arab	java [\p{L}\p{N}_] (common idiom)	7760	7760
+crh_Latn	java \w	3726	7014
+crh_Latn	java \w UNICODE_CHARACTER_CLASS	7014	7014
+crh_Latn	java [\p{L}\p{N}_] (common idiom)	7014	7014
+cym_Latn	java \w	8722	8926
+cym_Latn	java \w UNICODE_CHARACTER_CLASS	8926	8926
+cym_Latn	java [\p{L}\p{N}_] (common idiom)	8926	8926
+dan_Latn	java \w	7326	8350
+dan_Latn	java \w UNICODE_CHARACTER_CLASS	8350	8350
+dan_Latn	java [\p{L}\p{N}_] (common idiom)	8350	8350
+deu_Latn	java \w	7860	8648
+deu_Latn	java \w UNICODE_CHARACTER_CLASS	8648	8648
+deu_Latn	java [\p{L}\p{N}_] (common idiom)	8648	8648
+dik_Latn	java \w	5761	9792
+dik_Latn	java \w UNICODE_CHARACTER_CLASS	9792	9792
+dik_Latn	java [\p{L}\p{N}_] (common idiom)	9370	9792
+dyu_Latn	java \w	7384	9582
+dyu_Latn	java \w UNICODE_CHARACTER_CLASS	9582	9582
+dyu_Latn	java [\p{L}\p{N}_] (common idiom)	9582	9582
+dzo_Tibt	java \w	2	16765
+dzo_Tibt	java \w UNICODE_CHARACTER_CLASS	16765	16765
+dzo_Tibt	java [\p{L}\p{N}_] (common idiom)	4477	16765
+ell_Grek	java \w	288	9326
+ell_Grek	java \w UNICODE_CHARACTER_CLASS	9326	9326
+ell_Grek	java [\p{L}\p{N}_] (common idiom)	9326	9326
+eng_Latn	java \w	8432	8438
+eng_Latn	java \w UNICODE_CHARACTER_CLASS	8438	8438
+eng_Latn	java [\p{L}\p{N}_] (common idiom)	8438	8438
+epo_Latn	java \w	7410	8197
+epo_Latn	java \w UNICODE_CHARACTER_CLASS	8197	8197
+epo_Latn	java [\p{L}\p{N}_] (common idiom)	8197	8197
+est_Latn	java \w	5339	6526
+est_Latn	java \w UNICODE_CHARACTER_CLASS	6526	6526
+est_Latn	java [\p{L}\p{N}_] (common idiom)	6526	6526
+eus_Latn	java \w	7407	7413
+eus_Latn	java \w UNICODE_CHARACTER_CLASS	7413	7413
+eus_Latn	java [\p{L}\p{N}_] (common idiom)	7413	7413
+ewe_Latn	java \w	5604	9044
+ewe_Latn	java \w UNICODE_CHARACTER_CLASS	9044	9044
+ewe_Latn	java [\p{L}\p{N}_] (common idiom)	8977	9044
+fao_Latn	java \w	4949	8240
+fao_Latn	java \w UNICODE_CHARACTER_CLASS	8240	8240
+fao_Latn	java [\p{L}\p{N}_] (common idiom)	8240	8240
+fij_Latn	java \w	11829	11832
+fij_Latn	java \w UNICODE_CHARACTER_CLASS	11832	11832
+fij_Latn	java [\p{L}\p{N}_] (common idiom)	11832	11832
+fin_Latn	java \w	5003	6306
+fin_Latn	java \w UNICODE_CHARACTER_CLASS	6306	6306
+fin_Latn	java [\p{L}\p{N}_] (common idiom)	6306	6306
+fon_Latn	java \w	3511	12011
+fon_Latn	java \w UNICODE_CHARACTER_CLASS	12011	12011
+fon_Latn	java [\p{L}\p{N}_] (common idiom)	10825	12011
+fra_Latn	java \w	7754	9422
+fra_Latn	java \w UNICODE_CHARACTER_CLASS	9422	9422
+fra_Latn	java [\p{L}\p{N}_] (common idiom)	9422	9422
+fur_Latn	java \w	8539	10425
+fur_Latn	java \w UNICODE_CHARACTER_CLASS	10425	10425
+fur_Latn	java [\p{L}\p{N}_] (common idiom)	10425	10425
+fuv_Latn	java \w	7975	8723
+fuv_Latn	java \w UNICODE_CHARACTER_CLASS	8723	8723
+fuv_Latn	java [\p{L}\p{N}_] (common idiom)	8723	8723
+gaz_Latn	java \w	7206	7206
+gaz_Latn	java \w UNICODE_CHARACTER_CLASS	7206	7206
+gaz_Latn	java [\p{L}\p{N}_] (common idiom)	7206	7206
+gla_Latn	java \w	9457	10864
+gla_Latn	java \w UNICODE_CHARACTER_CLASS	10864	10864
+gla_Latn	java [\p{L}\p{N}_] (common idiom)	10864	10864
+gle_Latn	java \w	6877	9947
+gle_Latn	java \w UNICODE_CHARACTER_CLASS	9947	9947
+gle_Latn	java [\p{L}\p{N}_] (common idiom)	9947	9947
+glg_Latn	java \w	8095	9248
+glg_Latn	java \w UNICODE_CHARACTER_CLASS	9248	9248
+glg_Latn	java [\p{L}\p{N}_] (common idiom)	9248	9248
+grn_Latn	java \w	4567	6445
+grn_Latn	java \w UNICODE_CHARACTER_CLASS	6445	6445
+grn_Latn	java [\p{L}\p{N}_] (common idiom)	6378	6445
+guj_Gujr	java \w	154	8209
+guj_Gujr	java \w UNICODE_CHARACTER_CLASS	8209	8209
+guj_Gujr	java [\p{L}\p{N}_] (common idiom)	687	8209
+hat_Latn	java \w	7856	9088
+hat_Latn	java \w UNICODE_CHARACTER_CLASS	9088	9088
+hat_Latn	java [\p{L}\p{N}_] (common idiom)	9088	9088
+hau_Latn	java \w	9563	9799
+hau_Latn	java \w UNICODE_CHARACTER_CLASS	9799	9799
+hau_Latn	java [\p{L}\p{N}_] (common idiom)	9799	9799
+heb_Hebr	java \w	236	6842
+heb_Hebr	java \w UNICODE_CHARACTER_CLASS	6842	6842
+heb_Hebr	java [\p{L}\p{N}_] (common idiom)	6842	6842
+hin_Deva	java \w	171	10024
+hin_Deva	java \w UNICODE_CHARACTER_CLASS	10024	10024
+hin_Deva	java [\p{L}\p{N}_] (common idiom)	1246	10024
+hne_Deva	java \w	220	10026
+hne_Deva	java \w UNICODE_CHARACTER_CLASS	10026	10026
+hne_Deva	java [\p{L}\p{N}_] (common idiom)	2330	10026
+hrv_Latn	java \w	6712	7863
+hrv_Latn	java \w UNICODE_CHARACTER_CLASS	7863	7863
+hrv_Latn	java [\p{L}\p{N}_] (common idiom)	7863	7863
+hun_Latn	java \w	3865	7430
+hun_Latn	java \w UNICODE_CHARACTER_CLASS	7430	7430
+hun_Latn	java [\p{L}\p{N}_] (common idiom)	7430	7430
+hye_Armn	java \w	174	7649
+hye_Armn	java \w UNICODE_CHARACTER_CLASS	7649	7649
+hye_Armn	java [\p{L}\p{N}_] (common idiom)	7649	7649
+ibo_Latn	java \w	6492	9430
+ibo_Latn	java \w UNICODE_CHARACTER_CLASS	9430	9430
+ibo_Latn	java [\p{L}\p{N}_] (common idiom)	9428	9430
+ilo_Latn	java \w	10241	10244
+ilo_Latn	java \w UNICODE_CHARACTER_CLASS	10244	10244
+ilo_Latn	java [\p{L}\p{N}_] (common idiom)	10244	10244
+ind_Latn	java \w	7790	7799
+ind_Latn	java \w UNICODE_CHARACTER_CLASS	7799	7799
+ind_Latn	java [\p{L}\p{N}_] (common idiom)	7799	7799
+isl_Latn	java \w	3851	8007
+isl_Latn	java \w UNICODE_CHARACTER_CLASS	8007	8007
+isl_Latn	java [\p{L}\p{N}_] (common idiom)	8007	8007
+ita_Latn	java \w	9003	9314
+ita_Latn	java \w UNICODE_CHARACTER_CLASS	9314	9314
+ita_Latn	java [\p{L}\p{N}_] (common idiom)	9314	9314
+jav_Latn	java \w	7840	7845
+jav_Latn	java \w UNICODE_CHARACTER_CLASS	7845	7845
+jav_Latn	java [\p{L}\p{N}_] (common idiom)	7845	7845
+jpn_Jpan	java \w	346	11794
+jpn_Jpan	java \w UNICODE_CHARACTER_CLASS	11794	11794
+jpn_Jpan	java [\p{L}\p{N}_] (common idiom)	11794	11794
+kab_Latn	java \w	7503	9334
+kab_Latn	java \w UNICODE_CHARACTER_CLASS	9334	9334
+kab_Latn	java [\p{L}\p{N}_] (common idiom)	9334	9334
+kac_Latn	java \w	14134	14135
+kac_Latn	java \w UNICODE_CHARACTER_CLASS	14135	14135
+kac_Latn	java [\p{L}\p{N}_] (common idiom)	14135	14135
+kam_Latn	java \w	7065	8088
+kam_Latn	java \w UNICODE_CHARACTER_CLASS	8088	8088
+kam_Latn	java [\p{L}\p{N}_] (common idiom)	8088	8088
+kan_Knda	java \w	205	6283
+kan_Knda	java \w UNICODE_CHARACTER_CLASS	6283	6283
+kan_Knda	java [\p{L}\p{N}_] (common idiom)	432	6283
+kas_Arab	java \w	189	8952
+kas_Arab	java \w UNICODE_CHARACTER_CLASS	8952	8952
+kas_Arab	java [\p{L}\p{N}_] (common idiom)	5343	8952
+kas_Deva	java \w	547	9569
+kas_Deva	java \w UNICODE_CHARACTER_CLASS	9569	9569
+kas_Deva	java [\p{L}\p{N}_] (common idiom)	1713	9569
+kat_Geor	java \w	251	6863
+kat_Geor	java \w UNICODE_CHARACTER_CLASS	6863	6863
+kat_Geor	java [\p{L}\p{N}_] (common idiom)	6863	6863
+kaz_Cyrl	java \w	281	6952
+kaz_Cyrl	java \w UNICODE_CHARACTER_CLASS	6952	6952
+kaz_Cyrl	java [\p{L}\p{N}_] (common idiom)	6952	6952
+kbp_Latn	java \w	3056	10615
+kbp_Latn	java \w UNICODE_CHARACTER_CLASS	10615	10615
+kbp_Latn	java [\p{L}\p{N}_] (common idiom)	10615	10615
+kea_Latn	java \w	7927	8888
+kea_Latn	java \w UNICODE_CHARACTER_CLASS	8888	8888
+kea_Latn	java [\p{L}\p{N}_] (common idiom)	8888	8888
+khk_Cyrl	java \w	169	7702
+khk_Cyrl	java \w UNICODE_CHARACTER_CLASS	7702	7702
+khk_Cyrl	java [\p{L}\p{N}_] (common idiom)	7702	7702
+khm_Khmr	java \w	686	12258
+khm_Khmr	java \w UNICODE_CHARACTER_CLASS	12258	12258
+khm_Khmr	java [\p{L}\p{N}_] (common idiom)	1075	12258
+kik_Latn	java \w	5039	9433
+kik_Latn	java \w UNICODE_CHARACTER_CLASS	9433	9433
+kik_Latn	java [\p{L}\p{N}_] (common idiom)	9433	9433
+kin_Latn	java \w	7297	7304
+kin_Latn	java \w UNICODE_CHARACTER_CLASS	7304	7304
+kin_Latn	java [\p{L}\p{N}_] (common idiom)	7304	7304
+kir_Cyrl	java \w	236	6902
+kir_Cyrl	java \w UNICODE_CHARACTER_CLASS	6902	6902
+kir_Cyrl	java [\p{L}\p{N}_] (common idiom)	6902	6902
+kmb_Latn	java \w	8948	9038
+kmb_Latn	java \w UNICODE_CHARACTER_CLASS	9038	9038
+kmb_Latn	java [\p{L}\p{N}_] (common idiom)	9038	9038
+kmr_Latn	java \w	4845	8919
+kmr_Latn	java \w UNICODE_CHARACTER_CLASS	8919	8919
+kmr_Latn	java [\p{L}\p{N}_] (common idiom)	8919	8919
+knc_Arab	java \w	336	7601
+knc_Arab	java \w UNICODE_CHARACTER_CLASS	7601	7601
+knc_Arab	java [\p{L}\p{N}_] (common idiom)	816	7601
+knc_Latn	java \w	6816	9711
+knc_Latn	java \w UNICODE_CHARACTER_CLASS	9711	9711
+knc_Latn	java [\p{L}\p{N}_] (common idiom)	9711	9711
+kon_Latn	java \w	10633	10700
+kon_Latn	java \w UNICODE_CHARACTER_CLASS	10700	10700
+kon_Latn	java [\p{L}\p{N}_] (common idiom)	10700	10700
+kor_Hang	java \w	429	6390
+kor_Hang	java \w UNICODE_CHARACTER_CLASS	6390	6390
+kor_Hang	java [\p{L}\p{N}_] (common idiom)	6390	6390
+lao_Laoo	java \w	740	11213
+lao_Laoo	java \w UNICODE_CHARACTER_CLASS	11213	11213
+lao_Laoo	java [\p{L}\p{N}_] (common idiom)	4008	11213
+lij_Latn	java \w	7875	9725
+lij_Latn	java \w UNICODE_CHARACTER_CLASS	9725	9725
+lij_Latn	java [\p{L}\p{N}_] (common idiom)	9725	9725
+lim_Latn	java \w	8330	8966
+lim_Latn	java \w UNICODE_CHARACTER_CLASS	8966	8966
+lim_Latn	java [\p{L}\p{N}_] (common idiom)	8966	8966
+lin_Latn	java \w	9291	9351
+lin_Latn	java \w UNICODE_CHARACTER_CLASS	9351	9351
+lin_Latn	java [\p{L}\p{N}_] (common idiom)	9351	9351
+lit_Latn	java \w	4312	6832
+lit_Latn	java \w UNICODE_CHARACTER_CLASS	6832	6832
+lit_Latn	java [\p{L}\p{N}_] (common idiom)	6832	6832
+lmo_Latn	java \w	10038	10990
+lmo_Latn	java \w UNICODE_CHARACTER_CLASS	10990	10990
+lmo_Latn	java [\p{L}\p{N}_] (common idiom)	10990	10990
+ltg_Latn	java \w	4545	7048
+ltg_Latn	java \w UNICODE_CHARACTER_CLASS	7048	7048
+ltg_Latn	java [\p{L}\p{N}_] (common idiom)	7048	7048
+ltz_Latn	java \w	7045	8357
+ltz_Latn	java \w UNICODE_CHARACTER_CLASS	8357	8357
+ltz_Latn	java [\p{L}\p{N}_] (common idiom)	8357	8357
+lua_Latn	java \w	8800	8808
+lua_Latn	java \w UNICODE_CHARACTER_CLASS	8808	8808
+lua_Latn	java [\p{L}\p{N}_] (common idiom)	8808	8808
+lug_Latn	java \w	6630	6635
+lug_Latn	java \w UNICODE_CHARACTER_CLASS	6635	6635
+lug_Latn	java [\p{L}\p{N}_] (common idiom)	6635	6635
+luo_Latn	java \w	9434	9436
+luo_Latn	java \w UNICODE_CHARACTER_CLASS	9436	9436
+luo_Latn	java [\p{L}\p{N}_] (common idiom)	9436	9436
+lus_Latn	java \w	10473	10622
+lus_Latn	java \w UNICODE_CHARACTER_CLASS	10622	10622
+lus_Latn	java [\p{L}\p{N}_] (common idiom)	10622	10622
+lvs_Latn	java \w	3650	7286
+lvs_Latn	java \w UNICODE_CHARACTER_CLASS	7286	7286
+lvs_Latn	java [\p{L}\p{N}_] (common idiom)	7286	7286
+mag_Deva	java \w	159	9780
+mag_Deva	java \w UNICODE_CHARACTER_CLASS	9780	9780
+mag_Deva	java [\p{L}\p{N}_] (common idiom)	1912	9780
+mai_Deva	java \w	209	9513
+mai_Deva	java \w UNICODE_CHARACTER_CLASS	9513	9513
+mai_Deva	java [\p{L}\p{N}_] (common idiom)	1785	9513
+mal_Mlym	java \w	186	5769
+mal_Mlym	java \w UNICODE_CHARACTER_CLASS	5769	5769
+mal_Mlym	java [\p{L}\p{N}_] (common idiom)	321	5769
+mar_Deva	java \w	172	7493
+mar_Deva	java \w UNICODE_CHARACTER_CLASS	7493	7493
+mar_Deva	java [\p{L}\p{N}_] (common idiom)	460	7493
+min_Arab	java \w	0	7998
+min_Arab	java \w UNICODE_CHARACTER_CLASS	7998	7998
+min_Arab	java [\p{L}\p{N}_] (common idiom)	7997	7998
+min_Latn	java \w	8014	8019
+min_Latn	java \w UNICODE_CHARACTER_CLASS	8019	8019
+min_Latn	java [\p{L}\p{N}_] (common idiom)	8019	8019
+mkd_Cyrl	java \w	214	8523
+mkd_Cyrl	java \w UNICODE_CHARACTER_CLASS	8523	8523
+mkd_Cyrl	java [\p{L}\p{N}_] (common idiom)	8523	8523
+mlt_Latn	java \w	7296	9111
+mlt_Latn	java \w UNICODE_CHARACTER_CLASS	9111	9111
+mlt_Latn	java [\p{L}\p{N}_] (common idiom)	9111	9111
+mni_Beng	java \w	148	7558
+mni_Beng	java \w UNICODE_CHARACTER_CLASS	7558	7558
+mni_Beng	java [\p{L}\p{N}_] (common idiom)	316	7558
+mos_Latn	java \w	6590	9973
+mos_Latn	java \w UNICODE_CHARACTER_CLASS	9973	9973
+mos_Latn	java [\p{L}\p{N}_] (common idiom)	9973	9973
+mri_Latn	java \w	9275	11880
+mri_Latn	java \w UNICODE_CHARACTER_CLASS	11880	11880
+mri_Latn	java [\p{L}\p{N}_] (common idiom)	11880	11880
+mya_Mymr	java \w	153	13734
+mya_Mymr	java \w UNICODE_CHARACTER_CLASS	13734	13734
+mya_Mymr	java [\p{L}\p{N}_] (common idiom)	1116	13734
+nld_Latn	java \w	9028	9110
+nld_Latn	java \w UNICODE_CHARACTER_CLASS	9110	9110
+nld_Latn	java [\p{L}\p{N}_] (common idiom)	9110	9110
+nno_Latn	java \w	7594	8518
+nno_Latn	java \w UNICODE_CHARACTER_CLASS	8518	8518
+nno_Latn	java [\p{L}\p{N}_] (common idiom)	8518	8518
+nob_Latn	java \w	7426	8379
+nob_Latn	java \w UNICODE_CHARACTER_CLASS	8379	8379
+nob_Latn	java [\p{L}\p{N}_] (common idiom)	8379	8379
+npi_Deva	java \w	279	7364
+npi_Deva	java \w UNICODE_CHARACTER_CLASS	7364	7364
+npi_Deva	java [\p{L}\p{N}_] (common idiom)	837	7364
+nso_Latn	java \w	9798	11114
+nso_Latn	java \w UNICODE_CHARACTER_CLASS	11114	11114
+nso_Latn	java [\p{L}\p{N}_] (common idiom)	11114	11114
+nus_Latn	java \w	3233	11373
+nus_Latn	java \w UNICODE_CHARACTER_CLASS	11373	11373
+nus_Latn	java [\p{L}\p{N}_] (common idiom)	8678	11373
+nya_Latn	java \w	7656	7660
+nya_Latn	java \w UNICODE_CHARACTER_CLASS	7660	7660
+nya_Latn	java [\p{L}\p{N}_] (common idiom)	7660	7660
+oci_Latn	java \w	7581	8996
+oci_Latn	java \w UNICODE_CHARACTER_CLASS	8996	8996
+oci_Latn	java [\p{L}\p{N}_] (common idiom)	8996	8996
+ory_Orya	java \w	220	7612
+ory_Orya	java \w UNICODE_CHARACTER_CLASS	7612	7612
+ory_Orya	java [\p{L}\p{N}_] (common idiom)	642	7612
+pag_Latn	java \w	8974	8979
+pag_Latn	java \w UNICODE_CHARACTER_CLASS	8979	8979
+pag_Latn	java [\p{L}\p{N}_] (common idiom)	8979	8979
+pan_Guru	java \w	187	10155
+pan_Guru	java \w UNICODE_CHARACTER_CLASS	10155	10155
+pan_Guru	java [\p{L}\p{N}_] (common idiom)	1049	10155
+pap_Latn	java \w	8825	9952
+pap_Latn	java \w UNICODE_CHARACTER_CLASS	9952	9952
+pap_Latn	java [\p{L}\p{N}_] (common idiom)	9952	9952
+pbt_Arab	java \w	441	10436
+pbt_Arab	java \w UNICODE_CHARACTER_CLASS	10436	10436
+pbt_Arab	java [\p{L}\p{N}_] (common idiom)	10427	10436
+pes_Arab	java \w	264	8722
+pes_Arab	java \w UNICODE_CHARACTER_CLASS	8722	8722
+pes_Arab	java [\p{L}\p{N}_] (common idiom)	8692	8722
+plt_Latn	java \w	8180	8266
+plt_Latn	java \w UNICODE_CHARACTER_CLASS	8266	8266
+plt_Latn	java [\p{L}\p{N}_] (common idiom)	8266	8266
+pol_Latn	java \w	5091	7680
+pol_Latn	java \w UNICODE_CHARACTER_CLASS	7680	7680
+pol_Latn	java [\p{L}\p{N}_] (common idiom)	7680	7680
+por_Latn	java \w	7926	9201
+por_Latn	java \w UNICODE_CHARACTER_CLASS	9201	9201
+por_Latn	java [\p{L}\p{N}_] (common idiom)	9201	9201
+prs_Arab	java \w	204	9302
+prs_Arab	java \w UNICODE_CHARACTER_CLASS	9302	9302
+prs_Arab	java [\p{L}\p{N}_] (common idiom)	9255	9302
+quy_Latn	java \w	6004	6315
+quy_Latn	java \w UNICODE_CHARACTER_CLASS	6315	6315
+quy_Latn	java [\p{L}\p{N}_] (common idiom)	6315	6315
+ron_Latn	java \w	7010	9551
+ron_Latn	java \w UNICODE_CHARACTER_CLASS	9551	9551
+ron_Latn	java [\p{L}\p{N}_] (common idiom)	9551	9551
+run_Latn	java \w	7442	7459
+run_Latn	java \w UNICODE_CHARACTER_CLASS	7459	7459
+run_Latn	java [\p{L}\p{N}_] (common idiom)	7459	7459
+rus_Cyrl	java \w	247	7863
+rus_Cyrl	java \w UNICODE_CHARACTER_CLASS	7863	7863
+rus_Cyrl	java [\p{L}\p{N}_] (common idiom)	7863	7863
+sag_Latn	java \w	10403	12912
+sag_Latn	java \w UNICODE_CHARACTER_CLASS	12912	12912
+sag_Latn	java [\p{L}\p{N}_] (common idiom)	12912	12912
+san_Deva	java \w	170	6226
+san_Deva	java \w UNICODE_CHARACTER_CLASS	6226	6226
+san_Deva	java [\p{L}\p{N}_] (common idiom)	528	6226
+sat_Olck	java \w	39	9523
+sat_Olck	java \w UNICODE_CHARACTER_CLASS	9523	9523
+sat_Olck	java [\p{L}\p{N}_] (common idiom)	9523	9523
+scn_Latn	java \w	6447	8329
+scn_Latn	java \w UNICODE_CHARACTER_CLASS	8329	8329
+scn_Latn	java [\p{L}\p{N}_] (common idiom)	8329	8329
+shn_Mymr	java \w	953	17246
+shn_Mymr	java \w UNICODE_CHARACTER_CLASS	17246	17246
+shn_Mymr	java [\p{L}\p{N}_] (common idiom)	1878	17246
+sin_Sinh	java \w	188	7650
+sin_Sinh	java \w UNICODE_CHARACTER_CLASS	7650	7650
+sin_Sinh	java [\p{L}\p{N}_] (common idiom)	1304	7650
+slk_Latn	java \w	4355	7641
+slk_Latn	java \w UNICODE_CHARACTER_CLASS	7641	7641
+slk_Latn	java [\p{L}\p{N}_] (common idiom)	7641	7641
+slv_Latn	java \w	7032	8060
+slv_Latn	java \w UNICODE_CHARACTER_CLASS	8060	8060
+slv_Latn	java [\p{L}\p{N}_] (common idiom)	8060	8060
+smo_Latn	java \w	11323	11657
+smo_Latn	java \w UNICODE_CHARACTER_CLASS	11657	11657
+smo_Latn	java [\p{L}\p{N}_] (common idiom)	11657	11657
+sna_Latn	java \w	6808	6812
+sna_Latn	java \w UNICODE_CHARACTER_CLASS	6812	6812
+sna_Latn	java [\p{L}\p{N}_] (common idiom)	6812	6812
+snd_Arab	java \w	221	9318
+snd_Arab	java \w UNICODE_CHARACTER_CLASS	9318	9318
+snd_Arab	java [\p{L}\p{N}_] (common idiom)	9114	9318
+som_Latn	java \w	9063	9066
+som_Latn	java \w UNICODE_CHARACTER_CLASS	9066	9066
+som_Latn	java [\p{L}\p{N}_] (common idiom)	9066	9066
+sot_Latn	java \w	11159	11165
+sot_Latn	java \w UNICODE_CHARACTER_CLASS	11165	11165
+sot_Latn	java [\p{L}\p{N}_] (common idiom)	11165	11165
+spa_Latn	java \w	9109	10205
+spa_Latn	java \w UNICODE_CHARACTER_CLASS	10205	10205
+spa_Latn	java [\p{L}\p{N}_] (common idiom)	10205	10205
+srd_Latn	java \w	8812	9538
+srd_Latn	java \w UNICODE_CHARACTER_CLASS	9538	9538
+srd_Latn	java [\p{L}\p{N}_] (common idiom)	9538	9538
+srp_Cyrl	java \w	207	8254
+srp_Cyrl	java \w UNICODE_CHARACTER_CLASS	8254	8254
+srp_Cyrl	java [\p{L}\p{N}_] (common idiom)	8254	8254
+ssw_Latn	java \w	6440	6441
+ssw_Latn	java \w UNICODE_CHARACTER_CLASS	6441	6441
+ssw_Latn	java [\p{L}\p{N}_] (common idiom)	6441	6441
+sun_Latn	java \w	7297	7770
+sun_Latn	java \w UNICODE_CHARACTER_CLASS	7770	7770
+sun_Latn	java [\p{L}\p{N}_] (common idiom)	7770	7770
+swe_Latn	java \w	6160	7907
+swe_Latn	java \w UNICODE_CHARACTER_CLASS	7907	7907
+swe_Latn	java [\p{L}\p{N}_] (common idiom)	7907	7907
+swh_Latn	java \w	8285	8285
+swh_Latn	java \w UNICODE_CHARACTER_CLASS	8285	8285
+swh_Latn	java [\p{L}\p{N}_] (common idiom)	8285	8285
+szl_Latn	java \w	5135	7617
+szl_Latn	java \w UNICODE_CHARACTER_CLASS	7617	7617
+szl_Latn	java [\p{L}\p{N}_] (common idiom)	7617	7617
+tam_Taml	java \w	202	6612
+tam_Taml	java \w UNICODE_CHARACTER_CLASS	6612	6612
+tam_Taml	java [\p{L}\p{N}_] (common idiom)	259	6612
+taq_Latn	java \w	5750	8841
+taq_Latn	java \w UNICODE_CHARACTER_CLASS	8841	8841
+taq_Latn	java [\p{L}\p{N}_] (common idiom)	8841	8841
+taq_Tfng	java \w	290	10412
+taq_Tfng	java \w UNICODE_CHARACTER_CLASS	10412	10412
+taq_Tfng	java [\p{L}\p{N}_] (common idiom)	10381	10412
+tat_Cyrl	java \w	215	6979
+tat_Cyrl	java \w UNICODE_CHARACTER_CLASS	6979	6979
+tat_Cyrl	java [\p{L}\p{N}_] (common idiom)	6979	6979
+tel_Telu	java \w	297	6557
+tel_Telu	java \w UNICODE_CHARACTER_CLASS	6557	6557
+tel_Telu	java [\p{L}\p{N}_] (common idiom)	571	6557
+tgk_Cyrl	java \w	266	8820
+tgk_Cyrl	java \w UNICODE_CHARACTER_CLASS	8820	8820
+tgk_Cyrl	java [\p{L}\p{N}_] (common idiom)	8820	8820
+tgl_Latn	java \w	10468	10475
+tgl_Latn	java \w UNICODE_CHARACTER_CLASS	10475	10475
+tgl_Latn	java [\p{L}\p{N}_] (common idiom)	10475	10475
+tha_Thai	java \w	391	12355
+tha_Thai	java \w UNICODE_CHARACTER_CLASS	12355	12355
+tha_Thai	java [\p{L}\p{N}_] (common idiom)	4847	12355
+tir_Ethi	java \w	170	7489
+tir_Ethi	java \w UNICODE_CHARACTER_CLASS	7489	7489
+tir_Ethi	java [\p{L}\p{N}_] (common idiom)	7488	7489
+tpi_Latn	java \w	12676	12680
+tpi_Latn	java \w UNICODE_CHARACTER_CLASS	12680	12680
+tpi_Latn	java [\p{L}\p{N}_] (common idiom)	12680	12680
+tsn_Latn	java \w	11855	11864
+tsn_Latn	java \w UNICODE_CHARACTER_CLASS	11864	11864
+tsn_Latn	java [\p{L}\p{N}_] (common idiom)	11864	11864
+tso_Latn	java \w	10413	10419
+tso_Latn	java \w UNICODE_CHARACTER_CLASS	10419	10419
+tso_Latn	java [\p{L}\p{N}_] (common idiom)	10419	10419
+tuk_Latn	java \w	3564	7395
+tuk_Latn	java \w UNICODE_CHARACTER_CLASS	7395	7395
+tuk_Latn	java [\p{L}\p{N}_] (common idiom)	7395	7395
+tum_Latn	java \w	8590	9531
+tum_Latn	java \w UNICODE_CHARACTER_CLASS	9531	9531
+tum_Latn	java [\p{L}\p{N}_] (common idiom)	9531	9531
+tur_Latn	java \w	3743	6640
+tur_Latn	java \w UNICODE_CHARACTER_CLASS	6640	6640
+tur_Latn	java [\p{L}\p{N}_] (common idiom)	6640	6640
+twi_Latn	java \w	6811	9554
+twi_Latn	java \w UNICODE_CHARACTER_CLASS	9554	9554
+twi_Latn	java [\p{L}\p{N}_] (common idiom)	9554	9554
+tzm_Tfng	java \w	168	8691
+tzm_Tfng	java \w UNICODE_CHARACTER_CLASS	8691	8691
+tzm_Tfng	java [\p{L}\p{N}_] (common idiom)	8691	8691
+uig_Arab	java \w	214	6655
+uig_Arab	java \w UNICODE_CHARACTER_CLASS	6655	6655
+uig_Arab	java [\p{L}\p{N}_] (common idiom)	6655	6655
+ukr_Cyrl	java \w	170	7560
+ukr_Cyrl	java \w UNICODE_CHARACTER_CLASS	7560	7560
+ukr_Cyrl	java [\p{L}\p{N}_] (common idiom)	7560	7560
+umb_Latn	java \w	6288	6858
+umb_Latn	java \w UNICODE_CHARACTER_CLASS	6858	6858
+umb_Latn	java [\p{L}\p{N}_] (common idiom)	6858	6858
+urd_Arab	java \w	159	10909
+urd_Arab	java \w UNICODE_CHARACTER_CLASS	10909	10909
+urd_Arab	java [\p{L}\p{N}_] (common idiom)	10814	10909
+uzn_Latn	java \w	6394	6400
+uzn_Latn	java \w UNICODE_CHARACTER_CLASS	6400	6400
+uzn_Latn	java [\p{L}\p{N}_] (common idiom)	6400	6400
+vec_Latn	java \w	7343	9061
+vec_Latn	java \w UNICODE_CHARACTER_CLASS	9061	9061
+vec_Latn	java [\p{L}\p{N}_] (common idiom)	9061	9061
+vie_Latn	java \w	2278	11936
+vie_Latn	java \w UNICODE_CHARACTER_CLASS	11936	11936
+vie_Latn	java [\p{L}\p{N}_] (common idiom)	11936	11936
+war_Latn	java \w	10800	10803
+war_Latn	java \w UNICODE_CHARACTER_CLASS	10803	10803
+war_Latn	java [\p{L}\p{N}_] (common idiom)	10803	10803
+wol_Latn	java \w	8135	9824
+wol_Latn	java \w UNICODE_CHARACTER_CLASS	9824	9824
+wol_Latn	java [\p{L}\p{N}_] (common idiom)	9824	9824
+xho_Latn	java \w	6444	6446
+xho_Latn	java \w UNICODE_CHARACTER_CLASS	6446	6446
+xho_Latn	java [\p{L}\p{N}_] (common idiom)	6446	6446
+ydd_Hebr	java \w	238	9027
+ydd_Hebr	java \w UNICODE_CHARACTER_CLASS	9027	9027
+ydd_Hebr	java [\p{L}\p{N}_] (common idiom)	9027	9027
+yor_Latn	java \w	3301	9714
+yor_Latn	java \w UNICODE_CHARACTER_CLASS	9714	9714
+yor_Latn	java [\p{L}\p{N}_] (common idiom)	8305	9714
+yue_Hant	java \w	303	8294
+yue_Hant	java \w UNICODE_CHARACTER_CLASS	8294	8294
+yue_Hant	java [\p{L}\p{N}_] (common idiom)	8294	8294
+zho_Hans	java \w	391	9105
+zho_Hans	java \w UNICODE_CHARACTER_CLASS	9105	9105
+zho_Hans	java [\p{L}\p{N}_] (common idiom)	9105	9105
+zho_Hant	java \w	271	8525
+zho_Hant	java \w UNICODE_CHARACTER_CLASS	8525	8525
+zho_Hant	java [\p{L}\p{N}_] (common idiom)	8525	8525
+zsm_Latn	java \w	7997	8003
+zsm_Latn	java \w UNICODE_CHARACTER_CLASS	8003	8003
+zsm_Latn	java [\p{L}\p{N}_] (common idiom)	8003	8003
+zul_Latn	java \w	6592	6598
+zul_Latn	java \w UNICODE_CHARACTER_CLASS	6598	6598
+zul_Latn	java [\p{L}\p{N}_] (common idiom)	6598	6598
+ace_Arab	GNU grep -P \w	7909	7909
+ace_Arab	GNU grep -P (*UCP)\w	7909	7909
+ace_Latn	GNU grep -P \w	8011	8011
+ace_Latn	GNU grep -P (*UCP)\w	8011	8011
+acm_Arab	GNU grep -P \w	7344	7344
+acm_Arab	GNU grep -P (*UCP)\w	7344	7344
+acq_Arab	GNU grep -P \w	7556	7556
+acq_Arab	GNU grep -P (*UCP)\w	7556	7556
+aeb_Arab	GNU grep -P \w	7462	7462
+aeb_Arab	GNU grep -P (*UCP)\w	7462	7462
+afr_Latn	GNU grep -P \w	9183	9183
+afr_Latn	GNU grep -P (*UCP)\w	9183	9183
+ajp_Arab	GNU grep -P \w	7158	7158
+ajp_Arab	GNU grep -P (*UCP)\w	7158	7158
+aka_Latn	GNU grep -P \w	10280	10280
+aka_Latn	GNU grep -P (*UCP)\w	10280	10280
+als_Latn	GNU grep -P \w	9713	9713
+als_Latn	GNU grep -P (*UCP)\w	9713	9713
+amh_Ethi	GNU grep -P \w	6691	6691
+amh_Ethi	GNU grep -P (*UCP)\w	6691	6691
+apc_Arab	GNU grep -P \w	7059	7059
+apc_Arab	GNU grep -P (*UCP)\w	7059	7059
+arb_Arab	GNU grep -P \w	7725	7725
+arb_Arab	GNU grep -P (*UCP)\w	7725	7725
+arb_Latn	GNU grep -P \w	9864	9864
+arb_Latn	GNU grep -P (*UCP)\w	9864	9864
+ars_Arab	GNU grep -P \w	7719	7719
+ars_Arab	GNU grep -P (*UCP)\w	7719	7719
+ary_Arab	GNU grep -P \w	7595	7595
+ary_Arab	GNU grep -P (*UCP)\w	7595	7595
+arz_Arab	GNU grep -P \w	7661	7661
+arz_Arab	GNU grep -P (*UCP)\w	7661	7661
+asm_Beng	GNU grep -P \w	1400	7454
+asm_Beng	GNU grep -P (*UCP)\w	1400	7454
+ast_Latn	GNU grep -P \w	8207	8207
+ast_Latn	GNU grep -P (*UCP)\w	8207	8207
+awa_Deva	GNU grep -P \w	3464	9750
+awa_Deva	GNU grep -P (*UCP)\w	3464	9750
+ayr_Latn	GNU grep -P \w	5959	5959
+ayr_Latn	GNU grep -P (*UCP)\w	5959	5959
+azb_Arab	GNU grep -P \w	5226	5226
+azb_Arab	GNU grep -P (*UCP)\w	5226	5226
+azj_Latn	GNU grep -P \w	7637	7637
+azj_Latn	GNU grep -P (*UCP)\w	7637	7637
+bak_Cyrl	GNU grep -P \w	7142	7142
+bak_Cyrl	GNU grep -P (*UCP)\w	7142	7142
+bam_Latn	GNU grep -P \w	8814	8814
+bam_Latn	GNU grep -P (*UCP)\w	8814	8814
+ban_Latn	GNU grep -P \w	8101	8101
+ban_Latn	GNU grep -P (*UCP)\w	8101	8101
+bel_Cyrl	GNU grep -P \w	8346	8346
+bel_Cyrl	GNU grep -P (*UCP)\w	8346	8346
+bem_Latn	GNU grep -P \w	8858	8858
+bem_Latn	GNU grep -P (*UCP)\w	8858	8858
+ben_Beng	GNU grep -P \w	1184	7697
+ben_Beng	GNU grep -P (*UCP)\w	1184	7697
+bho_Deva	GNU grep -P \w	5239	10458
+bho_Deva	GNU grep -P (*UCP)\w	5239	10458
+bjn_Arab	GNU grep -P \w	7687	7687
+bjn_Arab	GNU grep -P (*UCP)\w	7687	7687
+bjn_Latn	GNU grep -P \w	7557	7557
+bjn_Latn	GNU grep -P (*UCP)\w	7557	7557
+bod_Tibt	GNU grep -P \w	14448	14448
+bod_Tibt	GNU grep -P (*UCP)\w	14448	14448
+bos_Latn	GNU grep -P \w	8174	8174
+bos_Latn	GNU grep -P (*UCP)\w	8174	8174
+bug_Latn	GNU grep -P \w	7343	7343
+bug_Latn	GNU grep -P (*UCP)\w	7343	7343
+bul_Cyrl	GNU grep -P \w	8442	8442
+bul_Cyrl	GNU grep -P (*UCP)\w	8442	8442
+cat_Latn	GNU grep -P \w	9193	9193
+cat_Latn	GNU grep -P (*UCP)\w	9193	9193
+ceb_Latn	GNU grep -P \w	10436	10436
+ceb_Latn	GNU grep -P (*UCP)\w	10436	10436
+ces_Latn	GNU grep -P \w	7508	7508
+ces_Latn	GNU grep -P (*UCP)\w	7508	7508
+cjk_Latn	GNU grep -P \w	8089	8089
+cjk_Latn	GNU grep -P (*UCP)\w	8089	8089
+ckb_Arab	GNU grep -P \w	7760	7760
+ckb_Arab	GNU grep -P (*UCP)\w	7760	7760
+crh_Latn	GNU grep -P \w	7014	7014
+crh_Latn	GNU grep -P (*UCP)\w	7014	7014
+cym_Latn	GNU grep -P \w	8926	8926
+cym_Latn	GNU grep -P (*UCP)\w	8926	8926
+dan_Latn	GNU grep -P \w	8350	8350
+dan_Latn	GNU grep -P (*UCP)\w	8350	8350
+deu_Latn	GNU grep -P \w	8648	8648
+deu_Latn	GNU grep -P (*UCP)\w	8648	8648
+dik_Latn	GNU grep -P \w	9792	9792
+dik_Latn	GNU grep -P (*UCP)\w	9792	9792
+dyu_Latn	GNU grep -P \w	9582	9582
+dyu_Latn	GNU grep -P (*UCP)\w	9582	9582
+dzo_Tibt	GNU grep -P \w	16765	16765
+dzo_Tibt	GNU grep -P (*UCP)\w	16765	16765
+ell_Grek	GNU grep -P \w	9326	9326
+ell_Grek	GNU grep -P (*UCP)\w	9326	9326
+eng_Latn	GNU grep -P \w	8438	8438
+eng_Latn	GNU grep -P (*UCP)\w	8438	8438
+epo_Latn	GNU grep -P \w	8197	8197
+epo_Latn	GNU grep -P (*UCP)\w	8197	8197
+est_Latn	GNU grep -P \w	6526	6526
+est_Latn	GNU grep -P (*UCP)\w	6526	6526
+eus_Latn	GNU grep -P \w	7413	7413
+eus_Latn	GNU grep -P (*UCP)\w	7413	7413
+ewe_Latn	GNU grep -P \w	9044	9044
+ewe_Latn	GNU grep -P (*UCP)\w	9044	9044
+fao_Latn	GNU grep -P \w	8240	8240
+fao_Latn	GNU grep -P (*UCP)\w	8240	8240
+fij_Latn	GNU grep -P \w	11832	11832
+fij_Latn	GNU grep -P (*UCP)\w	11832	11832
+fin_Latn	GNU grep -P \w	6306	6306
+fin_Latn	GNU grep -P (*UCP)\w	6306	6306
+fon_Latn	GNU grep -P \w	12011	12011
+fon_Latn	GNU grep -P (*UCP)\w	12011	12011
+fra_Latn	GNU grep -P \w	9422	9422
+fra_Latn	GNU grep -P (*UCP)\w	9422	9422
+fur_Latn	GNU grep -P \w	10425	10425
+fur_Latn	GNU grep -P (*UCP)\w	10425	10425
+fuv_Latn	GNU grep -P \w	8723	8723
+fuv_Latn	GNU grep -P (*UCP)\w	8723	8723
+gaz_Latn	GNU grep -P \w	7206	7206
+gaz_Latn	GNU grep -P (*UCP)\w	7206	7206
+gla_Latn	GNU grep -P \w	10864	10864
+gla_Latn	GNU grep -P (*UCP)\w	10864	10864
+gle_Latn	GNU grep -P \w	9947	9947
+gle_Latn	GNU grep -P (*UCP)\w	9947	9947
+glg_Latn	GNU grep -P \w	9248	9248
+glg_Latn	GNU grep -P (*UCP)\w	9248	9248
+grn_Latn	GNU grep -P \w	6445	6445
+grn_Latn	GNU grep -P (*UCP)\w	6445	6445
+guj_Gujr	GNU grep -P \w	2654	8209
+guj_Gujr	GNU grep -P (*UCP)\w	2654	8209
+hat_Latn	GNU grep -P \w	9088	9088
+hat_Latn	GNU grep -P (*UCP)\w	9088	9088
+hau_Latn	GNU grep -P \w	9799	9799
+hau_Latn	GNU grep -P (*UCP)\w	9799	9799
+heb_Hebr	GNU grep -P \w	6842	6842
+heb_Hebr	GNU grep -P (*UCP)\w	6842	6842
+hin_Deva	GNU grep -P \w	4254	10024
+hin_Deva	GNU grep -P (*UCP)\w	4254	10024
+hne_Deva	GNU grep -P \w	5028	10026
+hne_Deva	GNU grep -P (*UCP)\w	5028	10026
+hrv_Latn	GNU grep -P \w	7863	7863
+hrv_Latn	GNU grep -P (*UCP)\w	7863	7863
+hun_Latn	GNU grep -P \w	7430	7430
+hun_Latn	GNU grep -P (*UCP)\w	7430	7430
+hye_Armn	GNU grep -P \w	7649	7649
+hye_Armn	GNU grep -P (*UCP)\w	7649	7649
+ibo_Latn	GNU grep -P \w	9430	9430
+ibo_Latn	GNU grep -P (*UCP)\w	9430	9430
+ilo_Latn	GNU grep -P \w	10244	10244
+ilo_Latn	GNU grep -P (*UCP)\w	10244	10244
+ind_Latn	GNU grep -P \w	7799	7799
+ind_Latn	GNU grep -P (*UCP)\w	7799	7799
+isl_Latn	GNU grep -P \w	8007	8007
+isl_Latn	GNU grep -P (*UCP)\w	8007	8007
+ita_Latn	GNU grep -P \w	9314	9314
+ita_Latn	GNU grep -P (*UCP)\w	9314	9314
+jav_Latn	GNU grep -P \w	7845	7845
+jav_Latn	GNU grep -P (*UCP)\w	7845	7845
+jpn_Jpan	GNU grep -P \w	11794	11794
+jpn_Jpan	GNU grep -P (*UCP)\w	11794	11794
+kab_Latn	GNU grep -P \w	9334	9334
+kab_Latn	GNU grep -P (*UCP)\w	9334	9334
+kac_Latn	GNU grep -P \w	14135	14135
+kac_Latn	GNU grep -P (*UCP)\w	14135	14135
+kam_Latn	GNU grep -P \w	8088	8088
+kam_Latn	GNU grep -P (*UCP)\w	8088	8088
+kan_Knda	GNU grep -P \w	1429	6283
+kan_Knda	GNU grep -P (*UCP)\w	1429	6283
+kas_Arab	GNU grep -P \w	8952	8952
+kas_Arab	GNU grep -P (*UCP)\w	8952	8952
+kas_Deva	GNU grep -P \w	3822	9569
+kas_Deva	GNU grep -P (*UCP)\w	3822	9569
+kat_Geor	GNU grep -P \w	6863	6863
+kat_Geor	GNU grep -P (*UCP)\w	6863	6863
+kaz_Cyrl	GNU grep -P \w	6952	6952
+kaz_Cyrl	GNU grep -P (*UCP)\w	6952	6952
+kbp_Latn	GNU grep -P \w	10615	10615
+kbp_Latn	GNU grep -P (*UCP)\w	10615	10615
+kea_Latn	GNU grep -P \w	8888	8888
+kea_Latn	GNU grep -P (*UCP)\w	8888	8888
+khk_Cyrl	GNU grep -P \w	7702	7702
+khk_Cyrl	GNU grep -P (*UCP)\w	7702	7702
+khm_Khmr	GNU grep -P \w	4725	12258
+khm_Khmr	GNU grep -P (*UCP)\w	4725	12258
+kik_Latn	GNU grep -P \w	9433	9433
+kik_Latn	GNU grep -P (*UCP)\w	9433	9433
+kin_Latn	GNU grep -P \w	7304	7304
+kin_Latn	GNU grep -P (*UCP)\w	7304	7304
+kir_Cyrl	GNU grep -P \w	6902	6902
+kir_Cyrl	GNU grep -P (*UCP)\w	6902	6902
+kmb_Latn	GNU grep -P \w	9038	9038
+kmb_Latn	GNU grep -P (*UCP)\w	9038	9038
+kmr_Latn	GNU grep -P \w	8919	8919
+kmr_Latn	GNU grep -P (*UCP)\w	8919	8919
+knc_Arab	GNU grep -P \w	7601	7601
+knc_Arab	GNU grep -P (*UCP)\w	7601	7601
+knc_Latn	GNU grep -P \w	9711	9711
+knc_Latn	GNU grep -P (*UCP)\w	9711	9711
+kon_Latn	GNU grep -P \w	10700	10700
+kon_Latn	GNU grep -P (*UCP)\w	10700	10700
+kor_Hang	GNU grep -P \w	6390	6390
+kor_Hang	GNU grep -P (*UCP)\w	6390	6390
+lao_Laoo	GNU grep -P \w	11213	11213
+lao_Laoo	GNU grep -P (*UCP)\w	11213	11213
+lij_Latn	GNU grep -P \w	9725	9725
+lij_Latn	GNU grep -P (*UCP)\w	9725	9725
+lim_Latn	GNU grep -P \w	8966	8966
+lim_Latn	GNU grep -P (*UCP)\w	8966	8966
+lin_Latn	GNU grep -P \w	9351	9351
+lin_Latn	GNU grep -P (*UCP)\w	9351	9351
+lit_Latn	GNU grep -P \w	6832	6832
+lit_Latn	GNU grep -P (*UCP)\w	6832	6832
+lmo_Latn	GNU grep -P \w	10990	10990
+lmo_Latn	GNU grep -P (*UCP)\w	10990	10990
+ltg_Latn	GNU grep -P \w	7048	7048
+ltg_Latn	GNU grep -P (*UCP)\w	7048	7048
+ltz_Latn	GNU grep -P \w	8357	8357
+ltz_Latn	GNU grep -P (*UCP)\w	8357	8357
+lua_Latn	GNU grep -P \w	8808	8808
+lua_Latn	GNU grep -P (*UCP)\w	8808	8808
+lug_Latn	GNU grep -P \w	6635	6635
+lug_Latn	GNU grep -P (*UCP)\w	6635	6635
+luo_Latn	GNU grep -P \w	9436	9436
+luo_Latn	GNU grep -P (*UCP)\w	9436	9436
+lus_Latn	GNU grep -P \w	10622	10622
+lus_Latn	GNU grep -P (*UCP)\w	10622	10622
+lvs_Latn	GNU grep -P \w	7286	7286
+lvs_Latn	GNU grep -P (*UCP)\w	7286	7286
+mag_Deva	GNU grep -P \w	4980	9780
+mag_Deva	GNU grep -P (*UCP)\w	4980	9780
+mai_Deva	GNU grep -P \w	4412	9513
+mai_Deva	GNU grep -P (*UCP)\w	4412	9513
+mal_Mlym	GNU grep -P \w	1045	5769
+mal_Mlym	GNU grep -P (*UCP)\w	1045	5769
+mar_Deva	GNU grep -P \w	1800	7493
+mar_Deva	GNU grep -P (*UCP)\w	1800	7493
+min_Arab	GNU grep -P \w	7998	7998
+min_Arab	GNU grep -P (*UCP)\w	7998	7998
+min_Latn	GNU grep -P \w	8019	8019
+min_Latn	GNU grep -P (*UCP)\w	8019	8019
+mkd_Cyrl	GNU grep -P \w	8523	8523
+mkd_Cyrl	GNU grep -P (*UCP)\w	8523	8523
+mlt_Latn	GNU grep -P \w	9111	9111
+mlt_Latn	GNU grep -P (*UCP)\w	9111	9111
+mni_Beng	GNU grep -P \w	640	7558
+mni_Beng	GNU grep -P (*UCP)\w	640	7558
+mos_Latn	GNU grep -P \w	9973	9973
+mos_Latn	GNU grep -P (*UCP)\w	9973	9973
+mri_Latn	GNU grep -P \w	11880	11880
+mri_Latn	GNU grep -P (*UCP)\w	11880	11880
+mya_Mymr	GNU grep -P \w	6884	13734
+mya_Mymr	GNU grep -P (*UCP)\w	6884	13734
+nld_Latn	GNU grep -P \w	9110	9110
+nld_Latn	GNU grep -P (*UCP)\w	9110	9110
+nno_Latn	GNU grep -P \w	8518	8518
+nno_Latn	GNU grep -P (*UCP)\w	8518	8518
+nob_Latn	GNU grep -P \w	8379	8379
+nob_Latn	GNU grep -P (*UCP)\w	8379	8379
+npi_Deva	GNU grep -P \w	2144	7364
+npi_Deva	GNU grep -P (*UCP)\w	2144	7364
+nso_Latn	GNU grep -P \w	11114	11114
+nso_Latn	GNU grep -P (*UCP)\w	11114	11114
+nus_Latn	GNU grep -P \w	11373	11373
+nus_Latn	GNU grep -P (*UCP)\w	11373	11373
+nya_Latn	GNU grep -P \w	7660	7660
+nya_Latn	GNU grep -P (*UCP)\w	7660	7660
+oci_Latn	GNU grep -P \w	8996	8996
+oci_Latn	GNU grep -P (*UCP)\w	8996	8996
+ory_Orya	GNU grep -P \w	2520	7612
+ory_Orya	GNU grep -P (*UCP)\w	2520	7612
+pag_Latn	GNU grep -P \w	8979	8979
+pag_Latn	GNU grep -P (*UCP)\w	8979	8979
+pan_Guru	GNU grep -P \w	4404	10155
+pan_Guru	GNU grep -P (*UCP)\w	4404	10155
+pap_Latn	GNU grep -P \w	9952	9952
+pap_Latn	GNU grep -P (*UCP)\w	9952	9952
+pbt_Arab	GNU grep -P \w	10436	10436
+pbt_Arab	GNU grep -P (*UCP)\w	10436	10436
+pes_Arab	GNU grep -P \w	8722	8722
+pes_Arab	GNU grep -P (*UCP)\w	8722	8722
+plt_Latn	GNU grep -P \w	8266	8266
+plt_Latn	GNU grep -P (*UCP)\w	8266	8266
+pol_Latn	GNU grep -P \w	7680	7680
+pol_Latn	GNU grep -P (*UCP)\w	7680	7680
+por_Latn	GNU grep -P \w	9201	9201
+por_Latn	GNU grep -P (*UCP)\w	9201	9201
+prs_Arab	GNU grep -P \w	9302	9302
+prs_Arab	GNU grep -P (*UCP)\w	9302	9302
+quy_Latn	GNU grep -P \w	6315	6315
+quy_Latn	GNU grep -P (*UCP)\w	6315	6315
+ron_Latn	GNU grep -P \w	9551	9551
+ron_Latn	GNU grep -P (*UCP)\w	9551	9551
+run_Latn	GNU grep -P \w	7459	7459
+run_Latn	GNU grep -P (*UCP)\w	7459	7459
+rus_Cyrl	GNU grep -P \w	7863	7863
+rus_Cyrl	GNU grep -P (*UCP)\w	7863	7863
+sag_Latn	GNU grep -P \w	12912	12912
+sag_Latn	GNU grep -P (*UCP)\w	12912	12912
+san_Deva	GNU grep -P \w	1867	6226
+san_Deva	GNU grep -P (*UCP)\w	1867	6226
+sat_Olck	GNU grep -P \w	9523	9523
+sat_Olck	GNU grep -P (*UCP)\w	9523	9523
+scn_Latn	GNU grep -P \w	8329	8329
+scn_Latn	GNU grep -P (*UCP)\w	8329	8329
+shn_Mymr	GNU grep -P \w	6118	17246
+shn_Mymr	GNU grep -P (*UCP)\w	6118	17246
+sin_Sinh	GNU grep -P \w	3941	7650
+sin_Sinh	GNU grep -P (*UCP)\w	3941	7650
+slk_Latn	GNU grep -P \w	7641	7641
+slk_Latn	GNU grep -P (*UCP)\w	7641	7641
+slv_Latn	GNU grep -P \w	8060	8060
+slv_Latn	GNU grep -P (*UCP)\w	8060	8060
+smo_Latn	GNU grep -P \w	11657	11657
+smo_Latn	GNU grep -P (*UCP)\w	11657	11657
+sna_Latn	GNU grep -P \w	6812	6812
+sna_Latn	GNU grep -P (*UCP)\w	6812	6812
+snd_Arab	GNU grep -P \w	9318	9318
+snd_Arab	GNU grep -P (*UCP)\w	9318	9318
+som_Latn	GNU grep -P \w	9066	9066
+som_Latn	GNU grep -P (*UCP)\w	9066	9066
+sot_Latn	GNU grep -P \w	11165	11165
+sot_Latn	GNU grep -P (*UCP)\w	11165	11165
+spa_Latn	GNU grep -P \w	10205	10205
+spa_Latn	GNU grep -P (*UCP)\w	10205	10205
+srd_Latn	GNU grep -P \w	9538	9538
+srd_Latn	GNU grep -P (*UCP)\w	9538	9538
+srp_Cyrl	GNU grep -P \w	8254	8254
+srp_Cyrl	GNU grep -P (*UCP)\w	8254	8254
+ssw_Latn	GNU grep -P \w	6441	6441
+ssw_Latn	GNU grep -P (*UCP)\w	6441	6441
+sun_Latn	GNU grep -P \w	7770	7770
+sun_Latn	GNU grep -P (*UCP)\w	7770	7770
+swe_Latn	GNU grep -P \w	7907	7907
+swe_Latn	GNU grep -P (*UCP)\w	7907	7907
+swh_Latn	GNU grep -P \w	8285	8285
+swh_Latn	GNU grep -P (*UCP)\w	8285	8285
+szl_Latn	GNU grep -P \w	7617	7617
+szl_Latn	GNU grep -P (*UCP)\w	7617	7617
+tam_Taml	GNU grep -P \w	792	6612
+tam_Taml	GNU grep -P (*UCP)\w	792	6612
+taq_Latn	GNU grep -P \w	8841	8841
+taq_Latn	GNU grep -P (*UCP)\w	8841	8841
+taq_Tfng	GNU grep -P \w	10412	10412
+taq_Tfng	GNU grep -P (*UCP)\w	10412	10412
+tat_Cyrl	GNU grep -P \w	6979	6979
+tat_Cyrl	GNU grep -P (*UCP)\w	6979	6979
+tel_Telu	GNU grep -P \w	3168	6557
+tel_Telu	GNU grep -P (*UCP)\w	3168	6557
+tgk_Cyrl	GNU grep -P \w	8820	8820
+tgk_Cyrl	GNU grep -P (*UCP)\w	8820	8820
+tgl_Latn	GNU grep -P \w	10475	10475
+tgl_Latn	GNU grep -P (*UCP)\w	10475	10475
+tha_Thai	GNU grep -P \w	12355	12355
+tha_Thai	GNU grep -P (*UCP)\w	12355	12355
+tir_Ethi	GNU grep -P \w	7489	7489
+tir_Ethi	GNU grep -P (*UCP)\w	7489	7489
+tpi_Latn	GNU grep -P \w	12680	12680
+tpi_Latn	GNU grep -P (*UCP)\w	12680	12680
+tsn_Latn	GNU grep -P \w	11864	11864
+tsn_Latn	GNU grep -P (*UCP)\w	11864	11864
+tso_Latn	GNU grep -P \w	10419	10419
+tso_Latn	GNU grep -P (*UCP)\w	10419	10419
+tuk_Latn	GNU grep -P \w	7395	7395
+tuk_Latn	GNU grep -P (*UCP)\w	7395	7395
+tum_Latn	GNU grep -P \w	9531	9531
+tum_Latn	GNU grep -P (*UCP)\w	9531	9531
+tur_Latn	GNU grep -P \w	6640	6640
+tur_Latn	GNU grep -P (*UCP)\w	6640	6640
+twi_Latn	GNU grep -P \w	9554	9554
+twi_Latn	GNU grep -P (*UCP)\w	9554	9554
+tzm_Tfng	GNU grep -P \w	8691	8691
+tzm_Tfng	GNU grep -P (*UCP)\w	8691	8691
+uig_Arab	GNU grep -P \w	6655	6655
+uig_Arab	GNU grep -P (*UCP)\w	6655	6655
+ukr_Cyrl	GNU grep -P \w	7560	7560
+ukr_Cyrl	GNU grep -P (*UCP)\w	7560	7560
+umb_Latn	GNU grep -P \w	6858	6858
+umb_Latn	GNU grep -P (*UCP)\w	6858	6858
+urd_Arab	GNU grep -P \w	10909	10909
+urd_Arab	GNU grep -P (*UCP)\w	10909	10909
+uzn_Latn	GNU grep -P \w	6400	6400
+uzn_Latn	GNU grep -P (*UCP)\w	6400	6400
+vec_Latn	GNU grep -P \w	9061	9061
+vec_Latn	GNU grep -P (*UCP)\w	9061	9061
+vie_Latn	GNU grep -P \w	11936	11936
+vie_Latn	GNU grep -P (*UCP)\w	11936	11936
+war_Latn	GNU grep -P \w	10803	10803
+war_Latn	GNU grep -P (*UCP)\w	10803	10803
+wol_Latn	GNU grep -P \w	9824	9824
+wol_Latn	GNU grep -P (*UCP)\w	9824	9824
+xho_Latn	GNU grep -P \w	6446	6446
+xho_Latn	GNU grep -P (*UCP)\w	6446	6446
+ydd_Hebr	GNU grep -P \w	9027	9027
+ydd_Hebr	GNU grep -P (*UCP)\w	9027	9027
+yor_Latn	GNU grep -P \w	9714	9714
+yor_Latn	GNU grep -P (*UCP)\w	9714	9714
+yue_Hant	GNU grep -P \w	8294	8294
+yue_Hant	GNU grep -P (*UCP)\w	8294	8294
+zho_Hans	GNU grep -P \w	9105	9105
+zho_Hans	GNU grep -P (*UCP)\w	9105	9105
+zho_Hant	GNU grep -P \w	8525	8525
+zho_Hant	GNU grep -P (*UCP)\w	8525	8525
+zsm_Latn	GNU grep -P \w	8003	8003
+zsm_Latn	GNU grep -P (*UCP)\w	8003	8003
+zul_Latn	GNU grep -P \w	6598	6598
+zul_Latn	GNU grep -P (*UCP)\w	6598	6598

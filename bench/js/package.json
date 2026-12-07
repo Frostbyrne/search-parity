@@ -1,0 +1,15 @@
+{
+  "name": "searchparity-bench-js",
+  "private": true,
+  "type": "module",
+  "description": "Search Parity adapters for JS client-side/static-site search libraries",
+  "dependencies": {
+    "@orama/orama": "^3.1.18",
+    "flexsearch": "^0.8.212",
+    "fuse.js": "^7.5.0",
+    "lunr": "^2.3.9",
+    "lunr-languages": "^1.24.0",
+    "minisearch": "^7.2.0",
+    "pagefind": "^1.6.0"
+  }
+}

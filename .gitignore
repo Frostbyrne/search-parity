@@ -1,0 +1,6 @@
+/data/flores200
+**/.venv/
+**/node_modules/
+bench/regex/go_re
+bench/regex/err.log
+__pycache__/
