@@ -12,7 +12,21 @@ Classification key:
 - **BUG**: the behavior contradicts the library's own stated intent or its other code paths.
 - **LIMITATION**: documented, or acknowledged by the maintainers as by design.
 
-__RESULTS__
+## Results at a glance (recall@10, `tools/evaluate.py` as of 2026-12-07)
+
+The evaluator scores Thai, Lao, Khmer, Myanmar, Han and Japanese with **substring** gold (relevant = every document containing the query string). This removes most of the Intl.Segmenter circularity from the `-seg` variants.
+
+| group (n langs) | lunr-default | minisearch-default | flexsearch-default | orama-default | pagefind-default | *-fix (a) | *-fix-seg (b) |
+|---|---|---|---|---|---|---|---|
+| Latin (127) | 0.920 | 1.000 | 0.992 | 0.876 | 0.990 | 1.000 | 1.000 |
+| other spaced non-Latin (68) | **0.000** | 0.993 | 0.864 | **0.000** | 0.966 | 1.000 | 1.000 |
+| unspaced Thai/Lao/Khmer/Myanmar/CJK (9) | 0.000 | 0.036 | 0.134 | 0.000 | 0.541 | 0.050 | 0.882 |
+
+- lunr-fix, minisearch-fix and flexsearch-fix produce identical recall to each other, as do the three -seg variants: once the tokenizer is fixed, the libraries' ranking makes no difference on this task.
+- Fix (a) fully repairs every spaced script, including all Indic scripts, Tibetan, Arabic and Ethiopic. It cannot help scripts written without spaces.
+- Fix (b) adds the unspaced scripts. Under substring gold it reaches 0.82 on Thai rather than 1.0, because ICU's dictionary segmentation does not split every substring occurrence out as a word.
+- fuse-default has a mean of 0.364 (197 of 204 languages below 0.5); see section 5. Its one strong result is CJK (zho_Hans 0.89): Han sentences are short in characters, so most matches fall within Fuse's roughly 60-character window.
+
 
 ## 1. lunr 2.3.9: the ASCII-only `\W` trimmer, applied asymmetrically
 
@@ -86,6 +100,7 @@ new Encoder().encode('می‌خواهم'); // ['می','خواهم'] (ZWNJ U+200C
 A query is encoded the same way and its fragments are intersected (AND). Recall is therefore not zero, but each word becomes a bag of one- and two-letter fragments, and precision and ranking collapse.
 Real example from hin_Deva: the query `पालतू` ("pet") becomes `['प','लत']`. The top hit is doc 822, which has no form of the word, only `प्रभावशीलता` → `प|रभ|वश|लत`.
 Across the hin_Deva run, **85.5 % of returned documents do not contain the query word at all**. survival.tsv: `flexsearch_frag` = 0.90 (Devanagari), 0.94 (Bengali), 0.96–0.98 (Kannada, Malayalam, Tamil, Telugu), 0.78 (Tibetan), 0.91 (Burmese), 0.15 (Arabic script: harakat and ZWNJ). Scripts without combining marks (Cyrillic, Greek, Hebrew, Ethiopic, Georgian, Armenian, Hangul) are unaffected.
+There is a second, Latin-side effect: NFKD plus stripping U+0300–U+036F folds Vietnamese tone and vowel diacritics, so `ma má mà mả mã mạ` all become `ma` and `tiếng` becomes `tieng`. Combined with `dedupe`, this merges many distinct Vietnamese syllables into one term. vie_Latn recall falls to 0.78, against 1.00 for minisearch-default and the fix. That folding is a documented choice (LIMITATION), but it is costly for tonal Latin orthographies.
 It also does no segmentation for Thai, Lao, Khmer or CJK. The built-in `Charset.CJK` preset is opt-in and splits into characters.
 
 Assessment: **BUG.** The default split class omits `\p{M}`. The source keeps a commented-out alternative right beside it, `// /[\p{Z}\p{S}\p{P}\p{C}]+/u`, which would keep marks inside words. Leaving out marks breaks the basic orthography of the largest non-Latin script group, which contradicts the README's "Universal Charset" framing of `Charset.Default`.
@@ -148,7 +163,22 @@ Assessment: **LIMITATION** (documented). Fuse is a fuzzy string matcher, not a w
 
 The indexer (Rust) uses `language` (ISO 639-1) to choose stemming and segmentation. Our adapter passes the canonical BCP-47 language subtag.
 The search runtime runs in Node after one shim, because Node's `fetch` cannot read `file:` URLs; see `run.mjs`.
-__PAGEFIND__
+Pagefind is the best default in this family: recall 0.990 on Latin and 0.966 on other spaced scripts. It still fails on several scripts:
+
+| code | recall@10 |
+|---|---|
+| yue_Hant (language `yue`) | 0.062 |
+| bod_Tibt (`bo`) | 0.085 |
+| khm_Khmr (`km`) | 0.108 |
+| shn_Mymr (`shn`) | 0.129 |
+| lao_Laoo (`lo`) | 0.164 |
+| dzo_Tibt (`dz`) | 0.257 |
+| mya_Mymr (`my`) | 0.576 |
+| tha_Thai (`th`) | 0.842 |
+
+By contrast zho_Hans, zho_Hant and jpn_Jpan (`zh`/`ja`) work. The pattern fits Pagefind's documented design: specialized segmentation exists only for a fixed set of languages (Chinese, Japanese, and Thai since #728, https://github.com/Pagefind/pagefind/issues/728), and every other language falls back to whitespace/punctuation splitting. Cantonese tagged `yue` therefore does not get the Chinese segmenter, and Tibetan, Khmer, Lao and Burmese get none.
+This is inferred from the results and the docs. I did not trace the Rust indexer, so treat the exact cause per language as unconfirmed.
+Assessment: **LIMITATION** (segmentation is language-gated). A `yue` → Chinese segmenter mapping would be a cheap fix. No issue found for Khmer, Lao, Burmese or Tibetan (searched khmer, burmese, lao, tibetan).
 
 Related reports:
 - Thai phrase search: index-time segmentation and query-time `Intl.Segmenter` segmentation disagree, https://github.com/Pagefind/pagefind/issues/1379 (closed)

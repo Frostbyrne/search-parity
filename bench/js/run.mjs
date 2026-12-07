@@ -194,4 +194,4 @@ const conf = [`# ${engine}`, '', `Runner: bench/js/run.mjs (\`nice -n 19 taskset
   ...E.conf().map((l) => `- ${l}`), '',
   `Doc id = array index. Queries passed verbatim; errors or empty results => []. Query errors in last run: ${errCount}.`,
   `Last run: ${new Date().toISOString()} (${codes.length} languages, ${((Date.now() - t0) / 1000).toFixed(1)} s).`, ''];
-if (!only.length) fs.writeFileSync(path.join(outDir, 'CONFIG.md'), conf.join('\n'));
+if (!only.length || process.env.SP_WRITE_CONFIG) fs.writeFileSync(path.join(outDir, 'CONFIG.md'), conf.join('\n'));

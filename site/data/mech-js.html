@@ -26,6 +26,75 @@ stated intent or its other code paths.</li>
 maintainers as by design.</li>
 </ul>
 <h3
+id="mech-js-results-at-a-glance-recall10-toolsevaluatepy-as-of-2026-12-07">Results
+at a glance (recall@10, <code>tools/evaluate.py</code> as of
+2026-12-07)</h3>
+<p>The evaluator scores Thai, Lao, Khmer, Myanmar, Han and Japanese with
+<strong>substring</strong> gold (relevant = every document containing
+the query string). This removes most of the Intl.Segmenter circularity
+from the <code>-seg</code> variants.</p>
+<table>
+<thead>
+<tr>
+<th>group (n langs)</th>
+<th>lunr-default</th>
+<th>minisearch-default</th>
+<th>flexsearch-default</th>
+<th>orama-default</th>
+<th>pagefind-default</th>
+<th>*-fix (a)</th>
+<th>*-fix-seg (b)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latin (127)</td>
+<td>0.920</td>
+<td>1.000</td>
+<td>0.992</td>
+<td>0.876</td>
+<td>0.990</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>other spaced non-Latin (68)</td>
+<td><strong>0.000</strong></td>
+<td>0.993</td>
+<td>0.864</td>
+<td><strong>0.000</strong></td>
+<td>0.966</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>unspaced Thai/Lao/Khmer/Myanmar/CJK (9)</td>
+<td>0.000</td>
+<td>0.036</td>
+<td>0.134</td>
+<td>0.000</td>
+<td>0.541</td>
+<td>0.050</td>
+<td>0.882</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>lunr-fix, minisearch-fix and flexsearch-fix produce identical recall
+to each other, as do the three -seg variants: once the tokenizer is
+fixed, the libraries' ranking makes no difference on this task.</li>
+<li>Fix (a) fully repairs every spaced script, including all Indic
+scripts, Tibetan, Arabic and Ethiopic. It cannot help scripts written
+without spaces.</li>
+<li>Fix (b) adds the unspaced scripts. Under substring gold it reaches
+0.82 on Thai rather than 1.0, because ICU's dictionary segmentation does
+not split every substring occurrence out as a word.</li>
+<li>fuse-default has a mean of 0.364 (197 of 204 languages below 0.5);
+see section 5. Its one strong result is CJK (zho_Hans 0.89): Han
+sentences are short in characters, so most matches fall within Fuse's
+roughly 60-character window.</li>
+</ul>
+<h3
 id="mech-js-1-lunr-239-the-ascii-only-w-trimmer-applied-asymmetrically">1.
 lunr 2.3.9: the ASCII-only <code>\W</code> trimmer, applied
 asymmetrically</h3>
@@ -201,9 +270,17 @@ the query word at all</strong>. survival.tsv:
 0.96–0.98 (Kannada, Malayalam, Tamil, Telugu), 0.78 (Tibetan), 0.91
 (Burmese), 0.15 (Arabic script: harakat and ZWNJ). Scripts without
 combining marks (Cyrillic, Greek, Hebrew, Ethiopic, Georgian, Armenian,
-Hangul) are unaffected. It also does no segmentation for Thai, Lao,
-Khmer or CJK. The built-in <code>Charset.CJK</code> preset is opt-in and
-splits into characters.</p>
+Hangul) are unaffected. There is a second, Latin-side effect: NFKD plus
+stripping U+0300–U+036F folds Vietnamese tone and vowel diacritics, so
+<code>ma má mà mả mã mạ</code> all become <code>ma</code> and
+<code>tiếng</code> becomes <code>tieng</code>. Combined with
+<code>dedupe</code>, this merges many distinct Vietnamese syllables into
+one term. vie_Latn recall falls to 0.78, against 1.00 for
+minisearch-default and the fix. That folding is a documented choice
+(LIMITATION), but it is costly for tonal Latin orthographies. It also
+does no segmentation for Thai, Lao, Khmer or CJK. The built-in
+<code>Charset.CJK</code> preset is opt-in and splits into
+characters.</p>
 <p>Assessment: <strong>BUG.</strong> The default split class omits
 <code>\p{M}</code>. The source keeps a commented-out alternative right
 beside it, <code>// /[\p{Z}\p{S}\p{P}\p{C}]+/u</code>, which would keep
@@ -344,7 +421,65 @@ Pagefind 1.6.0: works, with residual segmentation issues</h3>
 stemming and segmentation. Our adapter passes the canonical BCP-47
 language subtag. The search runtime runs in Node after one shim, because
 Node's <code>fetch</code> cannot read <code>file:</code> URLs; see
-<code>run.mjs</code>.</p>
+<code>run.mjs</code>. Pagefind is the best default in this family:
+recall 0.990 on Latin and 0.966 on other spaced scripts. It still fails
+on several scripts:</p>
+<table>
+<thead>
+<tr>
+<th>code</th>
+<th>recall@10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>yue_Hant (language <code>yue</code>)</td>
+<td>0.062</td>
+</tr>
+<tr>
+<td>bod_Tibt (<code>bo</code>)</td>
+<td>0.085</td>
+</tr>
+<tr>
+<td>khm_Khmr (<code>km</code>)</td>
+<td>0.108</td>
+</tr>
+<tr>
+<td>shn_Mymr (<code>shn</code>)</td>
+<td>0.129</td>
+</tr>
+<tr>
+<td>lao_Laoo (<code>lo</code>)</td>
+<td>0.164</td>
+</tr>
+<tr>
+<td>dzo_Tibt (<code>dz</code>)</td>
+<td>0.257</td>
+</tr>
+<tr>
+<td>mya_Mymr (<code>my</code>)</td>
+<td>0.576</td>
+</tr>
+<tr>
+<td>tha_Thai (<code>th</code>)</td>
+<td>0.842</td>
+</tr>
+</tbody>
+</table>
+<p>By contrast zho_Hans, zho_Hant and jpn_Jpan
+(<code>zh</code>/<code>ja</code>) work. The pattern fits Pagefind's
+documented design: specialized segmentation exists only for a fixed set
+of languages (Chinese, Japanese, and Thai since #728, <a
+href="https://github.com/Pagefind/pagefind/issues/728">https://github.com/Pagefind/pagefind/issues/728</a>),
+and every other language falls back to whitespace/punctuation splitting.
+Cantonese tagged <code>yue</code> therefore does not get the Chinese
+segmenter, and Tibetan, Khmer, Lao and Burmese get none. This is
+inferred from the results and the docs. I did not trace the Rust
+indexer, so treat the exact cause per language as unconfirmed.
+Assessment: <strong>LIMITATION</strong> (segmentation is
+language-gated). A <code>yue</code> → Chinese segmenter mapping would be
+a cheap fix. No issue found for Khmer, Lao, Burmese or Tibetan (searched
+khmer, burmese, lao, tibetan).</p>
 <p>Related reports:</p>
 <ul>
 <li>Thai phrase search: index-time segmentation and query-time

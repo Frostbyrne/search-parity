@@ -18,7 +18,7 @@
 ## Results (recall@10, 200 single-word queries × 204 languages)
 
 <!-- TABLES:START -->
-16 of 19 default configurations score below 0.5 on average across the unspaced scripts (Thai, Lao, Khmer, Burmese, Shan, Chinese, Cantonese, Japanese).
+16 of 20 default configurations score below 0.5 on average across the unspaced scripts (Thai, Lao, Khmer, Burmese, Shan, Chinese, Cantonese, Japanese).
 
 **Out-of-the-box defaults**
 
@@ -43,6 +43,7 @@
 | `rank-bm25-split` | 0.653 | 17 | 0.02 | 0.61 | 0.65 | 0.47 | 0.61 | 0.93 | 0.79 | 0.85 | 0.88 | 0.63 | 0.03 | 0.05 | 0.00 | 0.00 |
 | `lunr-default` | 0.573 | 79 | 0.00 | 0.97 | 0.93 | 0.85 | 0.48 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `orama-default` | 0.545 | 79 | 0.00 | 0.99 | 0.96 | 0.52 | 0.60 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `fuse-default` | 0.364 | 197 | 0.58 | 0.31 | 0.30 | 0.35 | 0.44 | 0.49 | 0.34 | 0.62 | 0.46 | 0.36 | 0.36 | 0.33 | 0.89 | 0.89 |
 
 **Fixes and documented alternatives**
 
@@ -64,7 +65,7 @@
 | `mysql-ngram` | 0.489 | 123 | 0.82 | 0.43 | 0.16 | 0.40 | 0.41 | 0.87 | 0.80 | 0.99 | 0.79 | 0.69 | 0.78 | 0.65 | 1.00 | 0.98 |
 <!-- TABLES:END -->
 
-Per-language numbers for every engine: [`results/metrics.json`](results/metrics.json). Engine versions and exact settings: `results/runs/<engine>/CONFIG.md`. Fuse.js (whole-string fuzzy matching, which fails for script-independent reasons) was run on a subset only.
+Per-language numbers for every engine: [`results/metrics.json`](results/metrics.json). Engine versions and exact settings: `results/runs/<engine>/CONFIG.md`. Fuse.js does whole-string fuzzy matching, and its default location penalty hides matches more than ~60 characters in, so it fails in every script (mean 0.36).
 
 ## Regex `\w`: word integrity across 204 languages
 
