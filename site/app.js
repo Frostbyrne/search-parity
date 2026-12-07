@@ -9,11 +9,12 @@ const FAMILIES = [
   { id: 'other', name: 'Other', prefixes: [] },
 ];
 // suffixes that mark a configuration as a fix (checked longest first)
-const FIX_SUFFIXES = ['-fix-seg', '-fix', '-icu', '-categories'];
+const FIX_SUFFIXES = ['-fix-seg', '-fixpkg', '-fix', '-icu', '-categories', '-ngram', '-simple', '-unicode'];
 // fixes whose name does not follow the suffix convention, or whose default is not `<base>-default`
 const FIX_OVERRIDES = {
   'rank-bm25-unicode': 'rank-bm25-re-w',
   'sqlite-fts5-fix': 'sqlite-fts5-unicode61',
+  'sqlite-fts5-unicode61-categories': 'sqlite-fts5-unicode61',
 };
 // short context shown next to well-known engines (only used when the engine exists in the data)
 const NOTES = {
