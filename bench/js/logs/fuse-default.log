@@ -166,3 +166,26 @@ fuse-default srp_Cyrl zero=0/200 15061ms
 fuse-default ssw_Latn zero=0/200 13317ms
 fuse-default sun_Latn zero=0/200 13288ms
 fuse-default swe_Latn zero=0/200 12280ms
+fuse-default swh_Latn zero=1/200 4795ms
+fuse-default szl_Latn zero=2/200 7147ms
+fuse-default tam_Taml zero=0/200 16999ms
+fuse-default taq_Latn zero=0/200 7053ms
+fuse-default taq_Tfng zero=0/200 9656ms
+fuse-default tat_Cyrl zero=0/200 14248ms
+fuse-default tel_Telu zero=0/200 18962ms
+fuse-default tgk_Cyrl zero=0/200 21960ms
+fuse-default tgl_Latn zero=1/200 12182ms
+fuse-default tha_Thai zero=0/200 16503ms
+node:fs:2430
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOSPC: no space left on device, write
+    at Object.writeFileSync (node:fs:2430:20)
+    at file:///home/frost/searchparity/bench/js/run.mjs:187:6 {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+
+Node.js v22.23.4
