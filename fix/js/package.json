@@ -1,0 +1,3 @@
+{ "name": "search-parity-tokenize", "version": "1.0.0", "type": "module", "main": "index.js", "license": "MIT",
+  "description": "Dependency-free tokenizer that makes client-side search (lunr, MiniSearch, FlexSearch, Orama) work in every script",
+  "repository": "github:Frostbyrne/search-parity" }
