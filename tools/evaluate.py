@@ -24,7 +24,8 @@ if __name__ == '__main__':
         eng = os.path.basename(d.rstrip('/')); res = {}
         for f in sorted(glob.glob(d + '*.json')):
             try: run = json.load(open(f))
-            except ValueError: continue  # being written
+            except ValueError:
+                print('WARNING: unreadable run file (skipped):', f); continue
             r, z = score(run['code'], run['top10'])
             res[run['code']] = {'recall10': r, 'zero': z}
         out[eng] = res

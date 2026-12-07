@@ -1,0 +1,330 @@
+<h2 id="mech-server-server-engines-failure-mechanisms">Server engines:
+failure mechanisms</h2>
+<p>Run on 2026-12-06/07. One container at a time
+(<code>--cpuset-cpus=7 --memory=3g</code>). Code: <code>run.py</code>
+(adapters), <code>containers.sh</code> (container lifecycle),
+<code>probe.py</code> (analyzer/behaviour probes), <code>worst.py</code>
+(worst languages per engine, scored with
+<code>tools/evaluate.py</code>). Scores below come from
+<code>tools/evaluate.py</code> as of 00:25 on 2026-12-07 (the version
+with substring gold for unspaced scripts and <code>min(|rel|,10)</code>
+as the denominator). The <code>recall10=</code> progress lines that
+<code>run.py</code> prints use the older metric and are only there to
+show progress.</p>
+<table>
+<thead>
+<tr>
+<th>engine</th>
+<th>version</th>
+<th>mean R@10</th>
+<th>worst languages (R@10)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>elasticsearch-default</td>
+<td>ES 9.5.7, <code>standard</code> analyzer</td>
+<td>0.976</td>
+<td>shn 0.02, tha 0.03, lao 0.03, mya 0.09, khm 0.17, jpn 0.89</td>
+</tr>
+<tr>
+<td>elasticsearch-icu</td>
+<td>ES 9.5.7 + analysis-icu, <code>icu_analyzer</code></td>
+<td>0.990</td>
+<td>khm 0.75, lao/vie/tha 0.81, shn/mya 0.84, fon 0.92, yor 0.94</td>
+</tr>
+<tr>
+<td>meilisearch-default</td>
+<td>Meilisearch 1.59.0</td>
+<td>0.966</td>
+<td>lao 0.13, shn 0.15, mya 0.63, tha 0.66, uig_Arab 0.66, vie 0.73,
+taq_Tfng 0.74, min_Arab 0.81, jpn 0.83</td>
+</tr>
+<tr>
+<td>typesense-default</td>
+<td>Typesense 30.2</td>
+<td>0.937</td>
+<td>zho 0.05, yue/zho_Hant/jpn 0.07, bod 0.08, tha 0.11, khm 0.12, shn
+0.13, lao 0.17, dzo 0.26, mya 0.62</td>
+</tr>
+<tr>
+<td>postgres-default</td>
+<td>PostgreSQL 18.7, <code>pg_catalog.english</code></td>
+<td>0.954</td>
+<td>shn/zho/yue/tha/lao/khm/jpn ≤0.04, mya 0.09, eng 0.97</td>
+</tr>
+<tr>
+<td>postgres-simple</td>
+<td>PostgreSQL 18.7, <code>simple</code></td>
+<td>0.957</td>
+<td>same as above without the English stopword loss</td>
+</tr>
+<tr>
+<td>mysql-default</td>
+<td>MySQL 8.4.13, InnoDB built-in parser</td>
+<td>0.939</td>
+<td><strong>sat_Olck 0.00</strong>, zho/yue 0.01, shn 0.02, tha/lao
+0.03, jpn 0.04, khm 0.17, mya 0.39, kor 0.76, vie 0.76</td>
+</tr>
+<tr>
+<td>mysql-ngram</td>
+<td>MySQL 8.4.13, <code>WITH PARSER ngram</code></td>
+<td>0.489</td>
+<td>CJK ≈1.0, but Latin-script languages 0.11–0.25</td>
+</tr>
+</tbody>
+</table>
+<p>OpenSearch was skipped. It uses the same Lucene <code>standard</code>
+analyzer as ES, so its results would match ES.</p>
+<hr />
+<h3
+id="mech-server-1-elasticsearch-957-standard-analyzer-documented-limitation">1.
+Elasticsearch 9.5.7, <code>standard</code> analyzer: documented
+limitation</h3>
+<p>Probes from <code>_analyze</code>
+(<code>python probe.py es</code>):</p>
+<pre><code>हिन्दी किताबें पढ़ीं     -&gt; [मैंने, हिन्दी, किताबें, पढ़ीं]       ok: matras, virama and nukta stay inside the token
+ภาษาไทยง่ายนิดเดียว     -&gt; [ภาษาไทยง่ายนิดเดียว]  type &lt;SOUTHEAST_ASIAN&gt;   whole run = 1 token
+မြန်မာစာဖတ်တယ်          -&gt; [မြန်မာစာဖတ်တယ်]       1 token (same for Khmer and Lao)
+አማርኛ ቋንቋ ነው።          -&gt; [አማርኛ, ቋንቋ, ነው]       ok (። is split off)
+Àwọn ọmọ ilé ẹ̀kọ́       -&gt; [àwọn, ọmọ, ilé, ẹ̀kọ́]   ok: combining tone marks kept, lowercased
+東京大学で研究しています  -&gt; [東, 京, 大, 学, で, 研, 究, し, て, い, ま, す]   unigrams
+다리의 길이는 378미터이며 -&gt; [다리의, 길이는, 378미터이며]
+İkinci                  -&gt; [ikinci]</code></pre>
+<ul>
+<li><strong>Thai, Lao, Khmer, Myanmar, Shan:</strong> Lucene's
+<code>StandardTokenizer</code> follows UAX#29. UAX#29 does not segment
+SA-class (complex-context) scripts, so a run of these scripts between
+spaces becomes one token of type <code>&lt;SOUTHEAST_ASIAN&gt;</code>. A
+query word matches only if it happens to be a whole space-delimited
+chunk. This is documented behaviour: the ES docs recommend the
+<code>thai</code> tokenizer or the <code>icu_tokenizer</code>.</li>
+<li><strong>CJK:</strong> each Han or kana character becomes its own
+unigram, and the <code>match</code> query ORs them together. Recall
+stays high for zho (0.96), but Japanese is noisier (0.89).</li>
+<li>Indic scripts, Ethiopic and Latin with combining marks all tokenize
+correctly.</li>
+</ul>
+<h3
+id="mech-server-2-elasticsearch-957--icu_analyzer-the-documented-fix-with-costs">2.
+Elasticsearch 9.5.7 + <code>icu_analyzer</code>: the documented fix,
+with costs</h3>
+<p><code>icu_analyzer</code> = <code>icu_normalizer</code> (nfkc_cf) +
+<code>icu_tokenizer</code> + <code>icu_folding</code>. Probes:</p>
+<pre><code>हिन्दी किताबें पढ़ीं  -&gt; [मैंने, हिनदी, किताबें, पढीं]      virama (U+094D) and nukta (U+093C) removed
+ภาษาไทยง่ายนิดเดียว  -&gt; [ภาษา, ไทย, งาย, นิด, เดียว]   dictionary segmentation; tone mark ่ removed
+မြန်မာစာဖတ်တယ်       -&gt; [မြနမာ, စာ, ဖတ, တယ]         segmented; asat (U+103A) removed
+ខ្ញុំចូលចិត្តភាសាខ្មែរ    -&gt; [ខញុំ, ចូលចិតត, ភាសាខមែរ]    coeng (U+17D2) removed; ភាសាខ្មែរ kept as one word
+Àwọn ọmọ ilé ẹ̀kọ́    -&gt; [awon, omo, ile, eko]          all tone marks and underdots folded away
+東京大学で研究しています -&gt; [東京, 大学, て, 研究, し, てい, ます]   で -&gt; て (dakuten removed)
+İkinci dünya         -&gt; [ikinci, dunya]</code></pre>
+<ul>
+<li>Segmentation fixes the SA scripts and CJK (tha 0.03 → 0.81, mya 0.09
+→ 0.84, zho 0.96 → 0.975).</li>
+<li><strong>Regression:</strong> <code>icu_folding</code> applies UTR#30
+diacritic folding, which deletes nonspacing marks. In Vietnamese,
+Yoruba, Fon, Dinka, Sango and other tonal Latin orthographies, it merges
+distinct words (Vietnamese
+<code>trữ</code>/<code>trừ</code>/<code>trụ</code> → <code>tru</code>).
+Those languages score <strong>lower</strong> than with the default
+analyzer (vie 1.00 → 0.81, fon → 0.92, yor → 0.94). The same folding
+removes the Indic virama and nukta, the Myanmar asat, the Khmer coeng,
+Thai tone marks and Japanese dakuten. This works by design (LUCENE-1343
+/ ICUFoldingFilter docs), but it is a poor default for these languages.
+<code>icu_tokenizer</code> + <code>icu_normalizer</code> without folding
+would avoid it.</li>
+<li>The remaining Khmer, Lao and Thai misses happen where the ICU4J
+dictionary in ES 9.5.7 segments words differently from the substring
+gold (for example <code>ភាសាខ្មែរ</code> stays one word, so a query for
+<code>ភាសា</code> misses).</li>
+<li>Upstream: no open issue about folding merging tonal or Indic words.
+The closest is <a
+href="https://github.com/elastic/elasticsearch/issues/23764">https://github.com/elastic/elasticsearch/issues/23764</a>
+("Some characters return blank tokens with standard tokenizer and
+icu_folding filter", closed).</li>
+</ul>
+<h3
+id="mech-server-3-meilisearch-1590-charabia-two-genuine-bugs-plus-missing-segmenters">3.
+Meilisearch 1.59.0 (charabia): two genuine bugs plus missing
+segmenters</h3>
+<p>Probes (<code>python probe.py meili</code>): index the sentence,
+search for the word.</p>
+<pre><code>hin किताबें HIT | tha ง่าย HIT (dictionary segmenter) | khm ភាសា HIT | amh ቋንቋ HIT | zho 北京 HIT
+mya ဖတ် MISS | lao ພາສາ MISS                      -&gt; no segmenter for Myanmar or Lao: the run stays one token
+yor ẹ̀kọ́ HIT, but highlighted as &lt;em&gt;ẹ̀kọ&lt;/em&gt;́   -&gt; the final combining acute is split off the token
+jpn 研究 MISS in &quot;東京大学で研究しています&quot;
+kor 미터이며 HIT (378 / 미터 / 이 / 며)</code></pre>
+<ul>
+<li><strong>Myanmar, Lao, Shan (documented limitation):</strong>
+charabia has segmenters for Thai, Khmer, CJK and Hebrew, but none for
+Myanmar or Lao (lao 0.13, shn 0.15, mya 0.63). Upstream has no issue
+about Myanmar or Lao. Searched meilisearch/charabia and
+meilisearch/meilisearch.</li>
+<li><strong>Japanese kanji-only queries (bug; a documented workaround
+exists):</strong> query-time language detection labels a kanji-only
+query such as <code>研究</code> or <code>大学</code> as Chinese. The
+query is then segmented and normalized as Chinese and fails to match
+documents detected as Japanese:
+<pre><code>docs: 0=&quot;東京大学で研究しています&quot;, 1=&quot;研究&quot;
+q=研究     auto -&gt; [1]   locales=[jpn] -&gt; [0]   locales=[cmn] -&gt; [1]
+q=大学     auto -&gt; []    locales=[jpn] -&gt; [0]</code></pre>
+The workaround is the <code>localizedAttributes</code> setting or the
+<code>locales</code> search parameter, which are not defaults. Related
+closed issues: <a
+href="https://github.com/meilisearch/meilisearch/issues/4146">https://github.com/meilisearch/meilisearch/issues/4146</a>,
+<a
+href="https://github.com/meilisearch/meilisearch/issues/3565">https://github.com/meilisearch/meilisearch/issues/3565</a>,
+<a
+href="https://github.com/meilisearch/meilisearch/issues/3769">https://github.com/meilisearch/meilisearch/issues/3769</a>.</li>
+<li><strong>Arabic-script minority languages (uig, min/ace/bjn Jawi,
+knc, kas, pbt): genuine bug.</strong> Normalization depends on the
+language detected for each text. For example, the Persian normalizer
+folds Arabic <code>ي</code>/<code>ى</code>/<code>ك</code> to Persian
+forms. A full document and a one-word query in the same language get
+detected differently (Arabic vs Persian), so the word is normalized two
+different ways:
+<pre><code>docs: 0=&quot;ئاتا-ئانىلار بالىغا ھامىيلىق قىلالايدۇ.&quot;, 1=&quot;ھامىيلىق&quot;
+q=ھامىيلىق  auto -&gt; [1]   locales=[ara] -&gt; [1]   locales=[pes] -&gt; [0]</code></pre>
+No single query setting finds both documents. Uyghur is not a valid
+<code>locales</code> value (<code>invalid_search_locales</code>). The
+result is uig 0.66 with 14% zero-hit queries, and min_Arab 0.81.
+Probably the same root cause: <a
+href="https://github.com/meilisearch/charabia/issues/377">https://github.com/meilisearch/charabia/issues/377</a>
+(open; Arabic word matching flips depending on the neighbouring
+words).</li>
+<li><strong>Thai (0.66):</strong> the segmenter's dictionary differs
+from the gold's substrings, and tone marks or vowels are split off.
+Known issues: <a
+href="https://github.com/meilisearch/charabia/issues/385">https://github.com/meilisearch/charabia/issues/385</a>
+and <a
+href="https://github.com/meilisearch/charabia/issues/371">https://github.com/meilisearch/charabia/issues/371</a>
+(both open).</li>
+<li><strong>Vietnamese (0.73), Yoruba, Fon:</strong> diacritic folding
+plus typo tolerance merge distinct tonal words, the same effect as
+<code>icu_folding</code>.</li>
+<li><strong>taq_Tfng (0.74):</strong> FLORES Tamasheq uses
+<code>&lt;</code> inside words. ICU (and the gold) split at
+<code>&lt;</code>, but charabia keeps <code>ⵜ&lt;ⵔⵎⴰⵙ</code> as one
+token, so a query for <code>ⵔⵎⴰⵙ</code> misses. This comes from a data
+quirk and is not a language-support problem.</li>
+</ul>
+<h3
+id="mech-server-4-typesense-302-documented-limitation-set-locale-and-case-sensitive-non-latin-search-by-default">4.
+Typesense 30.2: documented limitation (set <code>locale</code>), and
+case-sensitive non-Latin search by default</h3>
+<p>Probes (<code>python probe.py typesense</code>, plus ad-hoc
+checks):</p>
+<pre><code>hin/amh/yor: HIT
+tha ง่าย, mya ဖတ်, khm ភាសា, lao ພາສາ, jpn 研究, zho 北京: MISS   no segmentation without a locale
+kor 미터이며 in &quot;378미터이며&quot;: MISS                               digits+Hangul form one token
+tur i̇kinci vs İkinci: HIT only through typo tolerance (MISS with num_typos=0)
+Cyrillic/Greek: &quot;дтп&quot; vs &quot;ДТП&quot; MISS; &quot;массовое&quot; vs &quot;Массовое&quot; HIT only through a 1-typo match; &quot;αθηνα&quot; vs &quot;ΑΘΗΝΑ&quot; MISS
+Latin: &quot;ecole&quot; vs &quot;ÉCOLE&quot; HIT                                    lowercase + ASCII folding for Latin only
+Maltese &quot;elk&quot; in &quot;l-elk&quot;: MISS (the token becomes &quot;lelk&quot;); Tibetan &quot;རློམ&quot; in &quot;...་དང་རློམ་སེམས་...&quot;: MISS</code></pre>
+<ul>
+<li>Without <code>locale</code>, a field gets Typesense's own tokenizer.
+It splits on spaces and drops other "special characters" by joining the
+pieces instead of splitting there. It lowercases only Latin.
+Consequences:
+<ul>
+<li>No segmentation at all for CJK, Thai, Lao, Khmer or Myanmar. Prefix
+search rescues a few queries that start a chunk.</li>
+<li><strong>Tibetan and Dzongkha (bod 0.08, dzo 0.26):</strong> the
+tsheg <code>་</code> is dropped and the syllables are glued into one
+token per space-delimited phrase.</li>
+<li><strong>Hyphen and apostrophe joining:</strong> in Maltese
+<code>l-elk</code> → <code>lelk</code> (mlt 0.85), and similar for
+arb_Latn and gla.</li>
+<li><strong>Case-sensitive Cyrillic, Greek and Armenian:</strong>
+upper-case words match only when typo tolerance covers the case
+difference (two edits at most). This explains rus/kaz/bel/mkd/tat ≈
+0.93.</li>
+</ul></li>
+<li>Setting any <code>locale</code> on the field (<code>ru</code>,
+<code>el</code> and <code>bo</code> all tested) switches to the ICU
+tokenizer and fixes lowercasing and Tibetan. <code>дтп</code>,
+<code>αθηνα</code> and <code>རློམ</code> all HIT. Upstream: <a
+href="https://github.com/typesense/typesense/issues/438">https://github.com/typesense/typesense/issues/438</a>
+("Case sensitive when searching in Cyrillic", closed with "set a
+locale"), <a
+href="https://github.com/typesense/typesense/issues/228">https://github.com/typesense/typesense/issues/228</a>
+(open, "writing systems without spaces"), <a
+href="https://github.com/typesense/typesense/issues/297">https://github.com/typesense/typesense/issues/297</a>
+(open, Thai), <a
+href="https://github.com/typesense/typesense/issues/2085">https://github.com/typesense/typesense/issues/2085</a>
+(open, Chinese). These count as documented limitations, but the default
+is silently case-sensitive for every non-Latin cased script.</li>
+</ul>
+<h3 id="mech-server-5-postgresql-187-documented-limitation">5.
+PostgreSQL 18.7: documented limitation</h3>
+<p><code>default_text_search_config</code> =
+<strong><code>pg_catalog.english</code></strong>. initdb sets it from
+the image's <code>en_US.utf8</code> locale.</p>
+<pre><code>to_tsvector(&#39;english&#39;,&#39;हिन्दी किताबें पढ़ना&#39;)  = &#39;किताबें&#39;:2 &#39;पढ़ना&#39;:3 &#39;हिन्दी&#39;:1      ok
+to_tsvector(&#39;english&#39;,&#39;ภาษาไทยง่ายนิดเดียว&#39;)  = &#39;ภาษาไทยง่ายนิดเดียว&#39;:1                 1 token (Lao, Khmer, Myanmar too)
+to_tsvector(&#39;english&#39;,&#39;東京大学で研究&#39;)        = &#39;東京大学で研究&#39;:1                     1 token (simple config too)
+to_tsvector(&#39;english&#39;,&#39;አማርኛ ቋንቋ።&#39;)         = &#39;ቋንቋ&#39;:2 &#39;አማርኛ&#39;:1                       ok
+to_tsvector(&#39;english&#39;,&#39;Ọmọ ilé ẹ̀kọ́ wọ̀nyí&#39;)   = &#39;ilé&#39;:2 &#39;wọ̀nyí&#39;:4 &#39;ẹ̀kọ́&#39;:3 &#39;ọmọ&#39;:1        ok
+ts_debug(&#39;simple&#39;,&#39;높이는 330미터이며&#39;)        -&gt; word 높이는 | numword 330미터이며
+to_tsvector(&#39;simple&#39;,&#39;İkinci&#39;) = &#39;ikinci&#39;;  plainto_tsquery(&#39;simple&#39;,&#39;i̇kinci&#39;) = &#39;i̇kinci&#39;</code></pre>
+<ul>
+<li>The default parser splits only on spaces and punctuation, so
+unspaced scripts (including CJK) stay as one word. The Postgres docs say
+text search needs a dedicated parser extension for these languages
+(pg_bigm, pgroonga, zhparser).</li>
+<li>The <code>english</code> default stems and drops English stopwords
+in <strong>every</strong> language. English loses <code>above</code>,
+<code>yourself</code> and <code>starts</code> (eng 0.97). Creole and
+pidgin texts lose <code>and</code>, <code>we</code> and <code>to</code>
+(hat 0.98). <code>simple</code> avoids this (eng 1.00).</li>
+<li>Upstream: Postgres does not use GitHub issues (pgsql-bugs mailing
+list). This is documented behaviour, not a bug.</li>
+</ul>
+<h3
+id="mech-server-6-mysql-8413-innodb-fulltext-one-genuine-bug-plus-documented-limits">6.
+MySQL 8.4.13 InnoDB FULLTEXT: one genuine bug plus documented
+limits</h3>
+<p>Defaults: <code>innodb_ft_min_token_size=3</code>,
+<code>innodb_ft_max_token_size=84</code>,
+<code>ngram_token_size=2</code>,
+<code>innodb_ft_enable_stopword=ON</code> (36-word built-in English
+list), utf8mb4 / <code>utf8mb4_0900_ai_ci</code>. Tokens from
+<code>INFORMATION_SCHEMA.INNODB_FT_INDEX_CACHE</code> for a seven-row
+table:</p>
+<pre><code>ẹ̀kọ́ | ilé | ọmọ | wọ̀nyí | किताबें | पढ़ना | हिन्दी | ภาษาไทยง่าย | ቋንቋ | አማርኛ | 我们在北京大学学习 | 아이는</code></pre>
+<ul>
+<li><strong>Ol Chiki (sat_Olck 0.00, 100% zero hits): genuine
+bug.</strong> The row <code>ᱥᱟᱱᱛᱟᱲᱤ ᱯᱟᱹᱨᱥᱤ ᱫᱚ ᱵᱷᱟᱨᱚᱛ</code> produces
+<strong>no tokens at all</strong>. The built-in parser's word-character
+test (ctype letter/number) treats Ol Chiki letters (U+1C5A–U+1C7D,
+Unicode 5.1, category Lo) as separators. With
+<code>WITH PARSER ngram</code>, the same data scores 0.665. Upstream:
+MySQL tracks bugs on bugs.mysql.com, not GitHub. A web search found no
+existing report about Ol Chiki. The closest is the generic <a
+href="https://bugs.mysql.com/bug.php?id=4158">https://bugs.mysql.com/bug.php?id=4158</a>
+("Fulltext Index doesn't work for asian languages").</li>
+<li><strong>min_token_size=3 (documented):</strong> two-character words
+are never indexed. Korean (<code>시에</code>, <code>갔다</code>) gets
+kor 0.76 with 24% zero hits. Amharic and Tigrinya (<code>ነው</code>)
+score 0.94–0.95, and Tibetan, Sinhala and Urdu also lose short
+words.</li>
+<li><strong>Unspaced scripts (documented):</strong> one token per
+space-delimited run, as in Postgres. The documented CJK option is the
+ngram parser.</li>
+<li><strong>Accent-insensitive collation:</strong>
+<code>0900_ai_ci</code> makes <code>eko</code> match <code>ẹ̀kọ́</code>,
+which merges tonal words (vie 0.76).</li>
+<li><strong>mysql-ngram:</strong> CJK recovers fully (zho/yue 1.00, jpn
+0.98, kor 0.99) and SA scripts reach about 0.6–0.78. But
+natural-language mode ORs every bigram of the query, so Latin-script
+languages collapse (0.11–0.25, eng 0.43). The parser fits CJK-only
+columns, not mixed or alphabetic text.</li>
+</ul>
+<h3 id="mech-server-task-data-note-applies-to-all-engines">Task-data
+note (applies to all engines)</h3>
+<p>7 queries contain <code>i</code> + U+0307 (<code>i̇kinci</code>,
+<code>i̇ngilizce</code>, …): 3 in tur, 2 in azj, 1 each in cym and crh.
+The queries were lower-cased with full Unicode casing (<code>İ</code> →
+<code>i̇</code>), while engines lower-case <code>İ</code> to plain
+<code>i</code>. Exact-token engines (ES standard, Postgres) miss these
+queries. ICU folding and typo-tolerant engines recover them.</p>

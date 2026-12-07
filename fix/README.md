@@ -17,5 +17,5 @@ If you only need regex: replace `\w` with `[\p{L}\p{M}\p{N}\p{Pc}‌‍]` (the `
 
 ## Databases and servers (one-line configs, benchmarked)
 * **SQLite FTS5:** `tokenize="unicode61 remove_diacritics 0 categories 'L* M* N* Co'"` for space-delimited scripts. Use `tokenize='trigram'` for Thai/Lao/Khmer/Burmese/CJK, where queries need at least 3 characters.
-* **Elasticsearch / OpenSearch:** install `analysis-icu` and set `"analyzer": "icu_analyzer"`. The standard analyzer fails on Thai and Burmese.
+* **Elasticsearch / OpenSearch:** install `analysis-icu`. The `icu_analyzer` (benchmarked: 0.990 mean, Thai 0.03 → 0.81) segments Thai, Lao, Khmer and Burmese, but its `icu_folding` step deletes viramas and tone marks (Vietnamese 1.00 → 0.81). Prefer a custom analyzer: `"tokenizer": "icu_tokenizer", "filter": ["icu_normalizer"]` (no `icu_folding`).
 * **PostgreSQL:** `to_tsvector('simple', ...)` handles space-delimited scripts. For unspaced scripts use `pg_trgm` (`CREATE INDEX ... USING gin (text gin_trgm_ops)`) or an ICU/bigram parser extension.
