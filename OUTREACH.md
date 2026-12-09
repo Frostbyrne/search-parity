@@ -23,3 +23,8 @@
 * **Text:** "Same 1,012 sentences in 204 languages; 33 search configs (lunr, MiniSearch, FlexSearch, Orama, Pagefind, SQLite FTS5, Postgres, MySQL, Elasticsearch, Meilisearch, Typesense, Tantivy, sklearn, LangChain BM25…). Lunr's default (MkDocs) returns nothing for all 77 non-Latin languages; Python's re \w keeps 12% of Hindi words intact; most defaults score ~0.03 on Thai/Burmese/Chinese/Japanese. A 20-line tokenizer gets 0.995 everywhere. Filed upstream issues for the genuine bugs (PCRE2, FlexSearch, Orama, Meilisearch)."
 
 - 2026-12-07: charabia #388: olastephen (YellowMIST maintainer) offered to run their Thai/Lao/Khmer/Burmese segmenter on the bench. Replied with the BENCH.md adapter contract and invited a PR to search-parity (AI disclosed).
+
+## Responses and outcomes (maintenance pass 2026-12-07)
+- meilisearch/charabia#388: third party (olastephen, YellowMIST) offered to run their segmenter on the bench; we replied earlier today pointing them at BENCH.md and a search-parity PR. No further reply needed.
+
+| 2026-12-09 | PCRE2Project/pcre2#1145: maintainer NWilson: "sounds like a bug", triaged for investigation in the next release cycle | acknowledged |
