@@ -1,5 +1,7 @@
 # Search Parity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011748.svg)](https://doi.org/10.5281/zenodo.25011748)
+
 **Does search work in your language?** We ran the same content through 33 search configurations in **204 languages**: client-side and static-site libraries, Python/RAG retrievers, embedded databases, search servers, and regex engines. Then we measured how often a search for a word finds the document that contains it. Default settings fail many languages, and a few lines of configuration fix almost all of it.
 
 **→ Interactive results: <https://frostbyrne.github.io/search-parity/>**
