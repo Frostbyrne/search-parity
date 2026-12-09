@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Does search work in your language? Search libraries, databases and regex engines measured across 204 languages (FLORES-200), with fixes"
+authors:
+  - name: "Frostbyrne"
+version: "1.0.1"
+date-released: "2026-12-09"
+repository-code: "https://github.com/Frostbyrne/search-parity"
