@@ -28,3 +28,4 @@
 - meilisearch/charabia#388: third party (olastephen, YellowMIST) offered to run their segmenter on the bench; we replied earlier today pointing them at BENCH.md and a search-parity PR. No further reply needed.
 
 | 2026-12-09 | PCRE2Project/pcre2#1145: maintainer NWilson: "sounds like a bug", triaged for investigation in the next release cycle | acknowledged |
+| 2026-12-17 | oramasearch/orama#1061 | ayush-020198 reproduced it on @orama/orama 3.1.18 (all six settings) and asked whether to split the PR; waiting for a maintainer reply. If none in a few days, reply supporting "non-English tokenizers first, default English separately" | pending |
