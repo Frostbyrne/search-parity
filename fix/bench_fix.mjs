@@ -1,5 +1,5 @@
 import fs from 'fs'; import { createRequire } from 'module';
-const require = createRequire('/home/frost/searchparity/bench/js/package.json');
+const require = createRequire(new URL('../bench/js/package.json', import.meta.url));
 const MiniSearch = require('minisearch');
 import { miniSearchOptions } from './js/index.js';
 const E = 'minisearch-fixpkg'; fs.mkdirSync(`results/runs/${E}`, { recursive: true });

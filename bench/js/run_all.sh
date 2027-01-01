@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs engines over all 204 languages, sequentially, on one core (core 6).
 # Override the list with ENGINES="a b c" ./run_all.sh
-cd /home/frost/searchparity/bench/js || exit 1
+cd "$(dirname "$0")" || exit 1
 mkdir -p logs
 ALL="lunr-default lunr-fix lunr-fix-seg minisearch-default minisearch-fix minisearch-fix-seg
      flexsearch-default flexsearch-fix flexsearch-fix-seg orama-default pagefind-default fuse-default"
