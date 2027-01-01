@@ -29,3 +29,4 @@
 
 | 2026-12-09 | PCRE2Project/pcre2#1145: maintainer NWilson: "sounds like a bug", triaged for investigation in the next release cycle | acknowledged |
 | 2026-12-17 | oramasearch/orama#1061 | ayush-020198 reproduced it on @orama/orama 3.1.18 (all six settings) and asked whether to split the PR; waiting for a maintainer reply. If none in a few days, reply supporting "non-English tokenizers first, default English separately" | pending |
+- 2027-01-01: search-parity#1 (YellowMIST adapter, olastephen) merged with the owner's approval; shown in a separate partial-coverage table, with and without its substring fallback.

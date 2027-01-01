@@ -14,7 +14,7 @@ python3 -I - "$ROOT/results/metrics.json" "$DATA/metrics.json" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1], encoding="utf-8"))
 out = {e: {k: {"recall10": round(v["recall10"], 5), "zero": round(v.get("zero", 0), 5)}
-           for k, v in sorted(d.items())} for e, d in sorted(m.items()) if d}
+           for k, v in sorted(d.items())} for e, d in sorted(m.items()) if len(d) >= 204}  # partial-coverage engines are in the README only
 json.dump(out, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(f"metrics: {len(out)} engines with results")
 PY

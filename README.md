@@ -65,6 +65,16 @@
 | `postgres-simple` | 0.957 | 9 | 0.04 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.03 | 0.09 | 0.03 | 0.04 |
 | `sqlite-fts4-simple` | 0.921 | 11 | 0.02 | 1.00 | 0.99 | 0.99 | 0.96 | 0.98 | 1.00 | 0.87 | 0.94 | 0.85 | 0.03 | 0.07 | 0.00 | 0.00 |
 | `mysql-ngram` | 0.489 | 123 | 0.82 | 0.43 | 0.16 | 0.40 | 0.41 | 0.87 | 0.80 | 0.99 | 0.79 | 0.69 | 0.78 | 0.65 | 1.00 | 0.98 |
+
+**Partial coverage (Thai, Lao, Khmer, Burmese only)**
+
+| Engine (config) | tha | lao | khm | mya |
+|---|---|---|---|---|
+| `yellowmist-seg` | 0.78 | 0.79 | 0.87 | 0.81 |
+| `yellowmist-seg`, without its substring fallback | 0.50 | 0.65 | 0.74 | 0.61 |
+| `elasticsearch-icu`, for comparison | 0.81 | 0.81 | 0.75 | 0.84 |
+
+`yellowmist-seg` was contributed by the YellowMIST maintainer (#1). When no document has every word of the query, it falls back to substring matching, unlike `elasticsearch-icu` and the `-seg` configurations. Relevance in these languages is also defined by substring, so the fallback favours it; compare the row without it. The scores were recomputed from the submitted run files; the adapter was not independently re-run.
 <!-- TABLES:END -->
 
 Per-language numbers for every engine: [`results/metrics.json`](results/metrics.json). Engine versions and exact settings: `results/runs/<engine>/CONFIG.md`. Fuse.js does whole-string fuzzy matching, and its default location penalty hides matches more than ~60 characters in, so it fails in every script (mean 0.36).

@@ -25,7 +25,9 @@ def main():
     ap.add_argument("--langs", default="")
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "runs"))
     a = ap.parse_args()
-    names = list(ENGINES) if a.engines == ["all"] else a.engines
+    # optional engines need an extra package and a model download; run them by name
+    optional = {"yellowmist-seg"}
+    names = [e for e in ENGINES if e not in optional] if a.engines == ["all"] else a.engines
     files = sorted(glob.glob(os.path.join(ROOT, "data", "tasks", "*.json")))
     if a.langs:
         want = set(a.langs.split(","))
