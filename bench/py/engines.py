@@ -212,4 +212,6 @@ ENGINES = {
     # one-line documented config fix (chosen by screen, see CONFIG.md)
     "sqlite-fts5-unicode61-categories": lambda: SqliteFTS(
         "fts5(text, tokenize=\"unicode61 remove_diacritics 0 categories 'L* M* N* Co'\")"),
+    # FIX variant: YellowMIST word segmentation (Thai/Lao/Khmer/Myanmar scripts), see yellowmist_seg.py
+    "yellowmist-seg": lambda: __import__("yellowmist_seg").YellowMistSeg(),
 }
